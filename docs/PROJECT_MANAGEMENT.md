@@ -4,6 +4,14 @@ This document tracks project milestones, current release status, active developm
 
 ---
 
+### Active Milestone: `v1.37.5` — CI Domain Matrix Split & Test Suite Parity (Completed & Verified)
+
+- [x] **Fix CI Node Version Label, Duplicate Runs & Domain Matrix Split (BL-196, DISC-09, ADR-0036)**:
+  - Split `.github/workflows/ci.yml` into 5 parallel Node `22.x` LTS jobs: `static-and-drift`, `core-and-engine`, `editor-and-ui`, `levels-and-journeys`, and `headless-e2e`, eliminating the redundant double execution of non-E2E tests.
+  - Synced `tests/suites/{core,engine,levels}.mjs` and `tests/run-all.mjs` so 100% of registered suites run in domain CI jobs with zero omissions (`asset-catalog`, `asset-drift`, `dynamic-lighting-and-juice`, `inventory-journal-and-visual-noise`, `level-scoring-framework`, `architect-codex`, `github-issues-89-90-91`).
+
+---
+
 ### Active Milestone: `v1.37.4` — Governance Doc & Zero-CDN Static Purity Hygiene (Completed & Verified)
 
 - [x] **Governance Doc & Static Purity Hygiene (BL-201, DISC-10, DISC-12)**:
