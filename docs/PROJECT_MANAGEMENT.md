@@ -4,6 +4,14 @@ This document tracks project milestones, current release status, active developm
 
 ---
 
+### Active Milestone: `v1.37.2` — Script Hygiene & Obsolete Patch Script Purge (Completed & Verified)
+
+- [x] **Purge 32 Obsolete One-Off Build/Patch & Scratch Rigor Scripts (BL-191, DISC-01)**:
+  - Removed all 32 unreferenced one-off scripts from `scripts/` (`build-3d-bridge-puzzles.mjs`, `build-chapter-2..10-rigor.mjs`, `build-stories-rigor.mjs`, `build-tutorials-rigor.mjs`, `enrich-chapter-2.mjs`, `generate-*.mjs`, `redesign-tutorials-4-6.mjs`, `revisit-all-levels.mjs`, `sync-default-levels.mjs`, `test-ch2..10-full-rigor.mjs`).
+  - Retained the 6 active scripts: `audit-level-metrics.mjs`, `audit-levels.mjs`, `build-asset-pipeline.mjs`, `build-scoring-register.mjs`, `level-package-compiler.mjs`, `update-manifests.mjs`.
+
+---
+
 ### Active Milestone: `v1.37.1` — Historical Session Prompt Ledger & Empirical Repo Gap Audit (Completed & Verified)
 
 - [x] **Historical Session Prompt Ledger & Empirical Repo Gap Audit (BL-190, ADR-0065)**:
