@@ -4,6 +4,15 @@ This document tracks project milestones, current release status, active developm
 
 ---
 
+### Active Milestone: `v1.37.1` — Historical Session Prompt Ledger & Empirical Repo Gap Audit (Completed & Verified)
+
+- [x] **Historical Session Prompt Ledger & Empirical Repo Gap Audit (BL-190, ADR-0065)**:
+  - Audited all 6 prior `casual-maze-game` Antigravity sessions (**183 user prompts**) plus the cross-repo `repo-scoring` governance audit reference.
+  - Published authoritative ledger [`docs/USER_PROMPT_LEDGER.md`](USER_PROMPT_LEDGER.md) mapping all 183 prompts (`REQ-001`–`REQ-133` + operational prompts) against live empirical repository evidence (`158 suites / 787 tests`, `23/23 drift checks`, `scripts/audit-level-metrics.mjs`).
+  - Documented 12 verified discrepancies (`DISC-01`–`DISC-12`) and 8 remaining/deferred feature gaps (`GAP-01`–`GAP-08`), deduplicated `BL-127`, and registered remediation tickets `BL-191`–`BL-202` in [`docs/BACKLOG.md`](BACKLOG.md).
+
+---
+
 ### Active Milestone: `v1.30.0` — Architect's Codex, Visual Diversity & Rigorous Labyrinths (Active Development)
 
 - [x] **The Architect's Codex & Collectible Journal System (BL-176, ADR-0050)**:
