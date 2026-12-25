@@ -27,5 +27,6 @@ import '../unit/levels/chapter-8.test.mjs';
 import '../unit/levels/chapter-9.test.mjs';
 import '../unit/levels/chapter-10.test.mjs';
 import '../unit/levels/package-architecture.test.mjs';
+import '../unit/levels/level-scoring-framework.test.mjs';
 
 await run();

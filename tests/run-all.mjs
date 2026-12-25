@@ -109,7 +109,7 @@ import './unit/editor/editor-perspective-and-ui.test.mjs';
 import './unit/assets/asset-catalog.test.mjs';
 import './unit/assets/asset-drift.test.mjs';
 
-// 7. Modular Campaign Chapter Playthrough Tests (Levels 1–32)
+// 7. Modular Campaign Chapter Playthrough Tests (Levels 1–40)
 import './integration/campaign/chapter-1.test.mjs';
 import './integration/campaign/chapter-2.test.mjs';
 import './integration/campaign/chapter-3.test.mjs';
@@ -155,6 +155,7 @@ import './unit/ui/guide-modal.test.mjs';
 import './unit/ui/elevation-audio.test.mjs';
 import './unit/ui/hero-ambient-canvas.test.mjs';
 import './unit/ui/lore-journal.test.mjs';
+import './unit/ui/architect-codex.test.mjs';
 import './unit/ui/celestial-cipher-dials.test.mjs';
 import './unit/ui/profile-customization.test.mjs';
 import './unit/ui/mobile-feed-and-download.test.mjs';
@@ -165,6 +166,7 @@ import './unit/ui/mobile-topbar-and-minimal-exit.test.mjs';
 import './unit/ui/compact-topbar-and-menus.test.mjs';
 import './unit/ui/zoom-reset-and-mobile-controls.test.mjs';
 import './unit/ui/drag-scroll-and-dynamic-menu.test.mjs';
+import './unit/ui/github-issues-89-90-91.test.mjs';
 
 // 10. Platform Component Audited Unit Test Suites (CMP-01 to CMP-19)
 import './unit/components/cmp-01-app-shell.test.mjs';

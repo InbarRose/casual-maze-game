@@ -10,55 +10,86 @@ concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
   cancel-in-progress: true
 
+# Casual Maze Game is a 100% static client-side browser game hosted on GitHub Pages.
+# Node.js 22.x LTS is used solely for static verification and automated test suites.
+# Jobs are split into 5 parallel domains (BL-196, ADR-0036) with zero duplicate suite runs.
+
 jobs:
-  validate-and-test:
-    name: Validate & Test (Node 20 LTS)
+  static-and-drift:
+    name: Static, Drift & Syntax (Node 22.x)
     runs-on: ubuntu-latest
-
-    # Casual Maze Game is a 100% static client-side browser game hosted on GitHub Pages.
-    # Node.js is only used for local test execution and static linting.
-    # Node 20.x is pre-cached on ubuntu-latest runners for fastest build times (sub-second setup)
-    # without running redundant multi-version matrices.
-
     steps:
       - name: Checkout Repository
         uses: actions/checkout@v4
-
-      - name: Setup Node.js (LTS Runner)
+      - name: Setup Node.js 22.x
         uses: actions/setup-node@v4
         with:
           node-version: 22.x
-
-      - name: Validate Static Architecture & Assets
+      - name: Validate Static Architecture, Zero-CDN & Assets
         run: npm run validate:static
-
       - name: Validate Asset, Level & Version Drift Integrity
         run: npm run validate:drift
-
       - name: Validate ES Module & Syntax Integrity
         run: npm run validate:syntax
 
-      - name: Run Core & Engine Subsystem Tests
-        run: |
-          npm run test:core
-          npm run test:engine
-          npm run test:entities
+  core-and-engine:
+    name: Core, Assets, Engine & Entities (Node 22.x)
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+      - name: Setup Node.js 22.x
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22.x
+      - name: Run Core & Asset Integrity Suites
+        run: npm run test:core
+      - name: Run Engine Subsystem Suites
+        run: npm run test:engine
+      - name: Run Entity Subsystem Suites
+        run: npm run test:entities
 
-      - name: Run Editor Studio & UI Component Tests
-        run: |
-          npm run test:editor
-          npm run test:ui
+  editor-and-ui:
+    name: Editor Studio & UI Components (Node 22.x)
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+      - name: Setup Node.js 22.x
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22.x
+      - name: Run Editor Studio Suites
+        run: npm run test:editor
+      - name: Run UI & CMP-01..19 Component Suites
+        run: npm run test:ui
 
-      - name: Run Level Solvers & Campaign Megalabyrinth Tests
-        run: |
-          npm run test:levels
-          npm run test:campaign
-
-      - name: Run End-to-End User Journey Tests
+  levels-and-journeys:
+    name: Levels, Campaign & Journeys (Node 22.x)
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+      - name: Setup Node.js 22.x
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22.x
+      - name: Run Level, Story & Scoring Suites
+        run: npm run test:levels
+      - name: Run 40-Level Campaign Solver Suites
+        run: npm run test:campaign
+      - name: Run Integration User Journey Suites
         run: npm run test:journeys
 
-      - name: Run Headless UI & Browser E2E Tests (PR Quality Gate)
+  headless-e2e:
+    name: Headless Browser E2E Gate (Node 22.x)
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+      - name: Setup Node.js 22.x
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22.x
+      - name: Run Headless UI & Browser E2E Tests
         run: npm run test:e2e
-
-      - name: Run Full Master Test Suite & Assert 100% Pass Rate
-        run: node tests/run-all.mjs --skip-e2e
