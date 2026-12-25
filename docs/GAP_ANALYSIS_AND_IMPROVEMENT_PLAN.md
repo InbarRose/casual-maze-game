@@ -1,5 +1,7 @@
 # Gap Analysis & Improvement Remediation Plan
 
+> **Archived Historical Snapshot (`v1.19`)**: This document is preserved for historical context only. For the current authoritative audit of all 183 user prompts, active discrepancies, and remediation roadmap, see [`docs/USER_PROMPT_LEDGER.md`](USER_PROMPT_LEDGER.md) and [`docs/BACKLOG.md`](BACKLOG.md).
+
 This document details the technical root-cause investigation, architectural diagnosis, and phased remediation plan for all user-identified gaps and backlog items across the engine, editor, rendering pipeline, inputs, and level layouts.
 
 ---

@@ -4,6 +4,16 @@ This document tracks project milestones, current release status, active developm
 
 ---
 
+### Active Milestone: `v1.37.4` — Governance Doc & Zero-CDN Static Purity Hygiene (Completed & Verified)
+
+- [x] **Governance Doc & Static Purity Hygiene (BL-201, DISC-10, DISC-12)**:
+  - Removed external Google Fonts CDN `<link>` tags from `index.html`, `maze.html`, and `editor.html`; updated `css/main.css` to a crisp zero-CDN native system font stack.
+  - Added automated zero-external-CDN check across all 5 HTML pages in `tests/validate-static.mjs`.
+  - Updated `js/ui/profile-modal.js:172` button/tooltip from `"Backup File / Download save backup"` to `"Save Progress / Save Game Progress as .json file"`.
+  - Archived `docs/GAP_ANALYSIS_AND_IMPROVEMENT_PLAN.md` (`v1.19` snapshot banner) and disambiguated `BL-186a` (Ch 9) / `BL-186b` (Ch 10) below.
+
+---
+
 ### Active Milestone: `v1.37.3` — Dynamic Hub Counters & README Refresh (Completed & Verified)
 
 - [x] **Fix Hardcoded `32 / 8` Hub Counters & Refresh Outdated `README.md` (BL-193, DISC-04, DISC-08)**:
@@ -77,10 +87,10 @@ This document tracks project milestones, current release status, active developm
 - [x] **Chapter 8 Rigor & World Rotation Overhaul (Levels 29–32) (BL-185, ADR-0059)**:
   - Redesign Levels 29–32 ("The Cardinal Needle", "The Hidden Underpass", "The Four-Faced Pillar", "The Prismatic Spire"): 1-tile winding monolith labyrinths, $\ge 70\%$ corridor inertia (81%–85%), 0 dead spaces $\ge 4\times 4$, 4-way camera rotation (`allowRotation: true`), 3D occluded underpass bridge at (7, 7), 4-faced cardinal monolith carvings, branching exits contract on Level 32, North wall portals, and stone lecterns with coordinate tracking. ([PR #129](https://github.com/InbarRose/casual-maze-game/pull/129))
 
-- [x] **Chapter 9 Rigor & Grand Aqueduct Overhaul (Levels 33–36) (BL-186, ADR-0060)**:
+- [x] **Chapter 9 Rigor & Grand Aqueduct Overhaul (Levels 33–36) (BL-186a, ADR-0060)**:
   - Redesign Levels 33–36 ("The Sluice Gate", "Submerged Crossings", "The Pressure Basin", "Grand Aqueduct Reservoir"): 1-tile winding aqueduct labyrinths, $\ge 70\%$ corridor inertia (78%–81%), 0 dead spaces $\ge 4\times 4$, 3D multi-elevation bridges over flooded canals, timed water hazards, dual-key progression, North wall portals, and stone lecterns with coordinate tracking.
 
-- [x] **Chapter 10 Rigor & Prismatic Apex Overhaul (Levels 37–40) (BL-186, ADR-0061)**:
+- [x] **Chapter 10 Rigor & Prismatic Apex Overhaul (Levels 37–40) (BL-186b, ADR-0061)**:
   - Redesign and solidify Levels 37–40 ("The Spectral Gate", "Concentric Trestles", "Harmonic Mirror Seals", "Heart of the Prism"): 1-tile winding prismatic labyrinths, $\ge 70\%$ corridor inertia (80%–90%), 0 dead spaces $\ge 4\times 4$, multi-elevation crystal trestles with $\ge 35$ elevated steps at $Z=1$, resonant harmonic mirror levers, 4-quadrant chromatic key progression (Ruby, Emerald, Sapphire, Apex), North wall doorway entrances, stone folio lecterns with coordinates $(X, Y, Z)$, and 100% zero-bypass gating solvability.
 
 - [x] **Tutorials & Story Sagas Rigor & Universal Codex Overhaul (53 Levels) (BL-187, ADR-0062)**:
