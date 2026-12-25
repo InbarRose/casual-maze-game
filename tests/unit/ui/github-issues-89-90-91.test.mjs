@@ -10,6 +10,7 @@
 import fs from 'fs';
 import path from 'path';
 import { describe, it, assert, assertEqual } from '../../harness/index.mjs';
+import { readCssWithImports } from '../../harness/read-composed.mjs';
 import { getStoryline } from '../../../js/stories/storylines.js';
 import { GameLoop } from '../../../js/engine/game-loop.js';
 import { LevelLoader } from '../../../js/levels/level-loader.js';
@@ -21,7 +22,7 @@ describe('Defect Regression > GitHub Issues #89, #90, and #91', () => {
   // --------------------------------------------------------------------------
   it('Issue #91: verifies toggle switch styles, knob thumb, and checked accent in css/main.css', () => {
     const cssPath = path.resolve('css/main.css');
-    const cssContent = fs.readFileSync(cssPath, 'utf8');
+    const cssContent = readCssWithImports(cssPath);
 
     assert(cssContent.includes('.switch {'), 'Defines .switch container style');
     assert(cssContent.includes('.switch input {'), 'Hides default native checkbox in .switch input');
@@ -33,7 +34,7 @@ describe('Defect Regression > GitHub Issues #89, #90, and #91', () => {
 
   it('Issue #91: verifies .select-field uses clean inherited typography rather than wide mono font', () => {
     const cssPath = path.resolve('css/main.css');
-    const cssContent = fs.readFileSync(cssPath, 'utf8');
+    const cssContent = readCssWithImports(cssPath);
 
     const selectFieldBlock = cssContent.match(/\.input-field,\s*\.select-field\s*\{([^}]+)\}/);
     assert(selectFieldBlock !== null, 'Found .input-field, .select-field CSS rule');
@@ -57,7 +58,7 @@ describe('Defect Regression > GitHub Issues #89, #90, and #91', () => {
   // --------------------------------------------------------------------------
   it('Issue #90: verifies editor sidebar has min-height 0 and flex-shrink 0 to prevent tool crushing', () => {
     const editorCssPath = path.resolve('css/editor.css');
-    const editorCssContent = fs.readFileSync(editorCssPath, 'utf8');
+    const editorCssContent = readCssWithImports(editorCssPath);
 
     assert(editorCssContent.includes('.editor-sidebar {'), 'Defines .editor-sidebar rule');
     assert(editorCssContent.includes('min-height: 0;'), '.editor-sidebar has min-height: 0 to allow vertical flex overflow');

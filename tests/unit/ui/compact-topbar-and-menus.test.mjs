@@ -23,9 +23,10 @@ describe('UI > Compact Minimal Top Bar & Single-Button Menus (BL-121, ADR-0031)'
     const fs = await import('fs');
     const path = await import('path');
 
-    const gameCss = fs.readFileSync(path.resolve(process.cwd(), 'css/game.css'), 'utf-8');
-    const mainCss = fs.readFileSync(path.resolve(process.cwd(), 'css/main.css'), 'utf-8');
-    const editorCss = fs.readFileSync(path.resolve(process.cwd(), 'css/editor.css'), 'utf-8');
+    const { readCssWithImports } = await import('../../harness/read-composed.mjs');
+    const gameCss = readCssWithImports(path.resolve(process.cwd(), 'css/game.css'));
+    const mainCss = readCssWithImports(path.resolve(process.cwd(), 'css/main.css'));
+    const editorCss = readCssWithImports(path.resolve(process.cwd(), 'css/editor.css'));
 
     // 1. Consistent 42px top bar height
     assert(gameCss.includes('--top-bar-height: 42px;'), 'game.css defines --top-bar-height: 42px');
