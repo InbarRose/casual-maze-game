@@ -4,6 +4,15 @@ This document tracks project milestones, current release status, active developm
 
 ---
 
+### Active Milestone: `v1.38.3` — HTML Inline Script Extraction & Modular CSS Splits (Completed & Verified)
+
+- [x] **HTML & CSS Monolith Modularization (BL-192, DISC-03, ADR-0007)**:
+  - Extracted inline module scripts & styles out of `maze.html` (3,690 → 841), `test.html` (1,870 → 320 + `css/test-lab.css` 540), and `index.html` (1,346 → 941) into `js/pages/{maze,test-lab,hub}-page.js`.
+  - Split oversized CSS via standard `@import` at depth-0 boundaries preserving exact cascade order: `css/game.css` (3,087 → 10 + 4 modules ≤823 LOC), `css/main.css` (1,692 → 9 + 3 modules ≤607 LOC), `css/editor.css` (1,223 → 8 + 2 modules ≤617 LOC).
+  - Added `tests/harness/read-composed.mjs` so static-contract UI tests resolve `@import` chains and extracted page scripts without weakening any assertion.
+
+---
+
 ### Active Milestone: `v1.38.2` — True `GameLoop` Decomposition & `GamePresenter` (Completed & Verified)
 
 - [x] **True `GameLoop` Decomposition & Decoupled Presentation Layer (BL-60, BL-192a, DISC-02, ADR-0007)**:
