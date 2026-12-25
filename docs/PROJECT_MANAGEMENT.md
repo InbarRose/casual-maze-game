@@ -4,6 +4,17 @@ This document tracks project milestones, current release status, active developm
 
 ---
 
+### Active Milestone: `v1.38.0` — Core Constants, Player Renderer & Storage Modularization (Completed & Verified)
+
+- [x] **Core Constants Barrel Split (BL-192 partial, ADR-0007)**:
+  - Split `js/core/constants.js` (1,249 → 19 LOC barrel) into `js/core/constants/{tiles-and-world,entities-and-puzzles,controls,themes-and-progression}.js` (102–681 LOC, acyclic).
+- [x] **Player Entity & Sprite Rendering Separation (BL-133, ADR-0007)**:
+  - Extracted 2.5D angled & top-down sprite drawing into `js/entities/player-renderer.js` (781 LOC) and removed duplicate `addKey` definition, reducing `js/entities/player.js` from 1,358 to 611 LOC.
+- [x] **Storage Manager SRP Modularization (BL-134, ADR-0007)**:
+  - Decomposed `js/core/storage.js` (1,234 → 116 LOC facade) into `js/core/storage/{storage-keys,progression-storage,editor-and-settings-storage,codex-and-profile-storage,backup-and-migration}.js` (all ≤ 478 LOC, acyclic DAG).
+
+---
+
 ### Active Milestone: `v1.37.5` — CI Domain Matrix Split & Test Suite Parity (Completed & Verified)
 
 - [x] **Fix CI Node Version Label, Duplicate Runs & Domain Matrix Split (BL-196, DISC-09, ADR-0036)**:
