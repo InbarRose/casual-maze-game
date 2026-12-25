@@ -18,5 +18,7 @@ import '../unit/core/maze-generator.test.mjs';
 import '../unit/core/storage-metadata-snapshot.test.mjs';
 import '../unit/core/explorer-outfits.test.mjs';
 import '../unit/core/smart-test-runner.test.mjs';
+import '../unit/assets/asset-catalog.test.mjs';
+import '../unit/assets/asset-drift.test.mjs';
 
 await run();

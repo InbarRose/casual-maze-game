@@ -29,5 +29,7 @@ import '../unit/engine/interact-directions-disambiguation.test.mjs';
 import '../unit/engine/fog-expansion.test.mjs';
 import '../unit/engine/game-state-manager.test.mjs';
 import '../unit/engine/biome-surface-shaders.test.mjs';
+import '../unit/engine/dynamic-lighting-and-juice.test.mjs';
+import '../unit/engine/inventory-journal-and-visual-noise.test.mjs';
 
 await run();
