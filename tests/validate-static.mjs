@@ -32,10 +32,19 @@ check('assets/schema.json exists', existsSync(join(ROOT_DIR, 'assets', 'schema.j
 check('assets/manifest.json exists', existsSync(join(ROOT_DIR, 'assets', 'manifest.json')));
 
 // 2. Pure Static Dependency Rule
-console.log('\n[Phase 2] Enforcing Pure Static (Zero Backend) Architecture...');
+console.log('\n[Phase 2] Enforcing Pure Static (Zero Backend & Zero External CDN) Architecture...');
 const pkg = JSON.parse(readFileSync(join(ROOT_DIR, 'package.json'), 'utf8'));
 const hasProdDependencies = pkg.dependencies && Object.keys(pkg.dependencies).length > 0;
 check('Zero production runtime dependencies in package.json', !hasProdDependencies);
+
+const htmlPages = ['index.html', 'maze.html', 'editor.html', 'test.html', 'art-catalog.html'];
+for (const page of htmlPages) {
+  const pagePath = join(ROOT_DIR, page);
+  if (!existsSync(pagePath)) continue;
+  const html = readFileSync(pagePath, 'utf8');
+  const hasExternalCdn = /(href|src)=["']https?:\/\/(fonts\.googleapis\.com|fonts\.gstatic\.com|cdn\.|unpkg\.com|cdnjs\.cloudflare\.com)/i.test(html);
+  check(`Zero external CDN links in ${page}`, !hasExternalCdn);
+}
 
 // 3. Manifest & Level JSON Verification
 console.log('\n[Phase 3] Checking Level Manifest & Files...');

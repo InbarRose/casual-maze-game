@@ -169,7 +169,7 @@ export class ProfileModal {
             <div style="font-size: 0.75rem; color: var(--text-muted); font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em;">Save Data & Synchronization</div>
             <div style="display: flex; flex-wrap: wrap; gap: 0.5rem;">
               <button type="button" id="btn-profile-copy-json" class="btn btn-secondary btn-sm" style="flex: 1; min-width: 130px;" title="Copy all progress JSON to clipboard">📋 Copy Save</button>
-              <button type="button" id="btn-profile-download" class="btn btn-secondary btn-sm" style="flex: 1; min-width: 130px;" title="Download save backup as .json file">💾 Backup File</button>
+              <button type="button" id="btn-profile-download" class="btn btn-secondary btn-sm" style="flex: 1; min-width: 130px;" title="Save Game Progress as .json file">💾 Save Progress</button>
               <button type="button" id="btn-profile-import" class="btn btn-secondary btn-sm" style="flex: 1; min-width: 130px;" title="Import saved progress from .json file">📂 Import Save</button>
               <input type="file" id="profile-file-input" accept=".json" style="display: none;" />
             </div>
