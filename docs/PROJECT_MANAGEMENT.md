@@ -4,6 +4,14 @@ This document tracks project milestones, current release status, active developm
 
 ---
 
+### Active Milestone: `v1.38.2` — True `GameLoop` Decomposition & `GamePresenter` (Completed & Verified)
+
+- [x] **True `GameLoop` Decomposition & Decoupled Presentation Layer (BL-60, BL-192a, DISC-02, ADR-0007)**:
+  - Decomposed `js/engine/game-loop.js` (**3,064 → 815 LOC**) into 6 acyclic single-responsibility modules under `js/engine/loop/`: `game-presenter.js` (168), `input-binding.js` (457), `room-and-lifecycle.js` (439), `movement-and-pathfinding.js` (352), `cell-arrival-and-hazards.js` (350), and `interaction-engine.js` (725).
+  - Introduced `GamePresenter` contract with guarded notification methods and added unit tests in `tests/unit/engine/game-presenter.test.mjs`.
+
+---
+
 ### Active Milestone: `v1.38.1` — Renderer Subsystem Modularization (Completed & Verified)
 
 - [x] **Renderer Modularization & Subsystem Split (BL-131, ADR-0007)**:
