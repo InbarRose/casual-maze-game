@@ -108,10 +108,18 @@ describe('UI > maze.html Bootstrap & UI Callbacks Lifecycle', () => {
     const mazeHtmlPath = path.join(rootDir, 'maze.html');
     const htmlContent = fs.readFileSync(mazeHtmlPath, 'utf8');
 
-    // Extract the <script type="module"> contents
-    const scriptMatch = htmlContent.match(/<script\s+type=["']module["']>([\s\S]*?)<\/script>/i);
-    assert(scriptMatch !== null, 'Found <script type="module"> inside maze.html');
-    const scriptCode = scriptMatch[1];
+    // Extract inline <script type="module"> or resolve external src module (BL-192)
+    const inlineMatch = htmlContent.match(/<script\s+type=["']module["']>([\s\S]*?)<\/script>/i);
+    const srcMatch = htmlContent.match(/<script\s+type=["']module["']\s+src=["']([^"']+)["']><\/script>/i);
+    let scriptCode = null;
+    if (inlineMatch) {
+      scriptCode = inlineMatch[1];
+    } else if (srcMatch) {
+      const rawSrc = fs.readFileSync(path.join(rootDir, srcMatch[1]), 'utf8');
+      // Rewrite relative parent imports from js/pages/ to repo root for temp runner
+      scriptCode = rawSrc.replace(/from\s+(['"])\.\.\//g, 'from $1./js/');
+    }
+    assert(scriptCode !== null, 'Found module script inside or referenced by maze.html');
 
     // Build mock DOM environment
     const elements = new Map();

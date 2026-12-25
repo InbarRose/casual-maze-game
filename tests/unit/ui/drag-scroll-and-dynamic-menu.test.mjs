@@ -309,8 +309,9 @@ describe('UI > DragScroller & DynamicMenuController (BL-123, ADR-0033)', () => {
     const fs = await import('fs');
     const path = await import('path');
 
-    const mainCss = fs.readFileSync(path.resolve(process.cwd(), 'css/main.css'), 'utf-8');
-    const gameCss = fs.readFileSync(path.resolve(process.cwd(), 'css/game.css'), 'utf-8');
+    const { readCssWithImports } = await import('../../harness/read-composed.mjs');
+    const mainCss = readCssWithImports(path.resolve(process.cwd(), 'css/main.css'));
+    const gameCss = readCssWithImports(path.resolve(process.cwd(), 'css/game.css'));
 
     // main.css classes
     assert(mainCss.includes('.drag-scroll-x'), 'main.css defines .drag-scroll-x');
@@ -330,18 +331,19 @@ describe('UI > DragScroller & DynamicMenuController (BL-123, ADR-0033)', () => {
     const fs = await import('fs');
     const path = await import('path');
 
-    const mazeHtml = fs.readFileSync(path.resolve(process.cwd(), 'maze.html'), 'utf-8');
-    const indexHtml = fs.readFileSync(path.resolve(process.cwd(), 'index.html'), 'utf-8');
-    const editorHtml = fs.readFileSync(path.resolve(process.cwd(), 'editor.html'), 'utf-8');
+    const { readHtmlWithScripts } = await import('../../harness/read-composed.mjs');
+    const mazeHtml = readHtmlWithScripts(path.resolve(process.cwd(), 'maze.html'));
+    const indexHtml = readHtmlWithScripts(path.resolve(process.cwd(), 'index.html'));
+    const editorHtml = readHtmlWithScripts(path.resolve(process.cwd(), 'editor.html'));
     const appHeaderJs = fs.readFileSync(path.resolve(process.cwd(), 'js/ui/app-header.js'), 'utf-8');
 
-    // maze.html
-    assert(mazeHtml.includes("import { DynamicMenuController } from './js/ui/dynamic-menu-controller.js'"), 'maze.html imports DynamicMenuController');
+    // maze.html (controller extracted to js/pages/maze-page.js)
+    assert(mazeHtml.includes("import { DynamicMenuController } from '../ui/dynamic-menu-controller.js'"), 'maze.html imports DynamicMenuController');
     assert(mazeHtml.includes("new DynamicMenuController(firmTopBarEl"), 'maze.html attaches DynamicMenuController to firmTopBarEl');
     assert(mazeHtml.includes("new DynamicMenuController(pauseModalBodyEl"), 'maze.html attaches DynamicMenuController to pause modal body');
 
-    // index.html
-    assert(indexHtml.includes("import { DynamicMenuController } from './js/ui/dynamic-menu-controller.js'"), 'index.html imports DynamicMenuController');
+    // index.html (controller extracted to js/pages/hub-page.js)
+    assert(indexHtml.includes("import { DynamicMenuController } from '../ui/dynamic-menu-controller.js'"), 'index.html imports DynamicMenuController');
     assert(indexHtml.includes("new DynamicMenuController(modeTabsNav"), 'index.html attaches DynamicMenuController to mode tabs nav');
 
     // editor.html

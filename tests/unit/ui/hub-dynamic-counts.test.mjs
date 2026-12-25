@@ -5,12 +5,13 @@
  */
 
 import { describe, it, assert } from '../../harness/index.mjs';
+import { readHtmlWithScripts } from '../../harness/read-composed.mjs';
 import { readFileSync } from 'fs';
 import { join } from 'path';
 import { CAMPAIGN_LEVELS, ALL_LEVELS } from '../../../js/levels/default-levels.js';
 
 describe('Hub Dynamic Counts (BL-193)', () => {
-  const indexHtml = readFileSync(join(process.cwd(), 'index.html'), 'utf8');
+  const indexHtml = readHtmlWithScripts(join(process.cwd(), 'index.html'));
   const readme = readFileSync(join(process.cwd(), 'README.md'), 'utf8');
   const uniqueLevelCount = new Set(ALL_LEVELS.map(l => String(l.id))).size;
 

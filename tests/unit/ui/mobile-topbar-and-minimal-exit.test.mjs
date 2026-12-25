@@ -49,7 +49,8 @@ describe('UI > Universal Top Bar, Responsive Fit & Exit Minimal Mode (Issues #83
     if (!isNode) return;
     const fs = await import('fs');
     const path = await import('path');
-    const css = fs.readFileSync(path.resolve(process.cwd(), 'css/game.css'), 'utf-8');
+    const { readCssWithImports } = await import('../../harness/read-composed.mjs');
+    const css = readCssWithImports(path.resolve(process.cwd(), 'css/game.css'));
 
     assert(css.includes('--bottom-safe-buffer'), 'Defines --bottom-safe-buffer in game.css');
     assert(css.includes('.canvas-render-border'), 'Defines .canvas-render-border styling');
