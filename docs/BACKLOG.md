@@ -2,7 +2,7 @@
 
 This document serves as the authoritative, prioritized master backlog for all features, technical debt, level overhauls, engine enhancements, and UX improvements in the **Casual Maze Game**.
 
-* **Audited & Updated**: 2026-09-20
+* **Audited & Updated**: 2026-12-25
 * **Status**: Active & Maintained
 * **Priority Schema**:
   * **P0 (Blocker / Critical)**: Must be addressed immediately; breaks gameplay, solvability, or core architecture.
@@ -20,15 +20,16 @@ This document serves as the authoritative, prioritized master backlog for all fe
 ├──────────────────────────────────────┬──────────┬───────────┬──────────┤
 │ Epic Name                            │ Items    │ Priority  │ Status   │
 ├──────────────────────────────────────┼──────────┼───────────┼──────────┤
-│ 1. Level Design & Kishōtenketsu      │ BL-01–08,89,90│ P0/P1│ Active   │
-│ 2. Visual Engine & Vector Rendering  │ BL-09–13,33,78,80│ P1 │ Completed│
+│ 1. Level Design & Kishōtenketsu      │ BL-01–08,89–90,128–130 │ P0/P1 │ Active   │
+│ 2. Visual Engine & Vector Rendering  │ BL-09–13,33,78,80,127  │ P1    │ Completed│
 │ 3. Game Feel, Controls & Mobile UX   │ BL-14–17,40,55,63,65,67,70,72,87│ P1│ Active │
-│ 4. Map Editor Studio Overhaul        │ BL-18–22,37,39,75 │ P1 / P2 │ Completed│
-│ 5. Universal Navigation, HUD & Save  │ BL-23–26,34,36,38,53,54,64,66,68,69,71,73,74,76,81-86,88,91-100,106-107,111-123 │ P0/P1 │ Active │
-│ 6. Audio FX & Ambience Engine        │ BL-27–28,35,77 │ P2   │ Completed│
-│ 7. QA Automation & Test Scale        │ BL-29–32,45,46,79 │ P0/P1│ Completed│
-│ 8. Immediate Gameplay & UX Polish    │ BL-41–44,47–52 │ P0 / P1 │ Ready    │
-│ 9. Architecture Modernization & SOLID│ BL-56–62 │ P1        │ Planned  │
+│ 4. Map Editor Studio Overhaul        │ BL-18–22,37,39,75      │ P1/P2 │ Completed│
+│ 5. Universal Navigation, HUD & Save  │ BL-23–26,34–38,53–54,64–126 │ P0/P1 │ Active │
+│ 6. Audio FX & Ambience Engine        │ BL-27–28,35,77         │ P2    │ Completed│
+│ 7. QA Automation & Test Scale        │ BL-29–32,45,46,79      │ P0/P1 │ Completed│
+│ 8. Immediate Gameplay & UX Polish    │ BL-41–44,47–52         │ P0/P1 │ Active   │
+│ 9. Architecture Modernization & SOLID│ BL-56–62,131–189       │ P0/P1 │ Active   │
+│ 10. Prompt Ledger Audit & Remediation│ BL-190–202             │ P0–P3 │ Active   │
 └──────────────────────────────────────┴──────────┴───────────┴──────────┘
 ```
 
@@ -71,7 +72,7 @@ This document serves as the authoritative, prioritized master backlog for all fe
 | **BL-33** | **2.5D Depth-Sorting & Wall Front/Roof Occlusion** | **P1** | `v1.20.0` | Resolve visual anomaly where explorer renders over southern wall roofs. Implement unified Y-sorted or row-interleaved painter pass so character walking behind/north of a wall tile is properly occluded by its elevated front face and top cap. | **Completed** |
 | **BL-78** | **Explorer Avatar Customization & Thematic Wardrobes** | **P1** | `v1.24.0` | In-profile wardrobe picker allowing players to equip 6 distinct aesthetic adventurer outfits (`Classic Pathfinder`, `Emerald Ranger`, `Frost Nomad`, `Desert Scout`, `Obsidian Rogue`, `Arcane Scholar`) with color swatch dots, active badges, and instant event bus propagation. | **Completed** |
 | **BL-80** | **High-Polish Game Aesthetic, Dynamic Hero Canvas Backdrop & Visual Branding** | **P1** | `v1.24.0` | High-production procedural canvas hero backdrop (`HeroAmbientCanvas`), stylized crest and metallic branding title, gameplay feature spotlight strip, biome-themed campaign cards, and tactile button glows. | **Completed** |
-| **BL-127** | **Dynamic Biome Surface Shaders & Environmental Storytelling Props** | **P1** | `v1.28.0` | Animated water caustics/ripples, lava bubbles, crystalline refractive sheen, and decorative props (urns, banners, vines, sconces) raising immersion and visual delight across biomes. | **Planned** |
+| **BL-127** | **Dynamic Biome Surface Shaders & Environmental Storytelling Props** | **P1** | `v1.28.0` | Animated water caustics/ripples, lava bubbles, crystalline refractive sheen, and decorative props (urns, banners, vines, sconces) raising immersion and visual delight across biomes. | **Completed** (`28ec970`) |
 
 
 ---
@@ -176,7 +177,6 @@ This document serves as the authoritative, prioritized master backlog for all fe
 | **BL-123** | **Universal Click-and-Drag Menu Scrolling, Vertical Main Menu Scroll & Dynamic Size Detection** | **P0** | `v1.26.0` | Enable fluid mouse and touch click-and-drag horizontal scrolling on top command bars and navigation menus; enable vertical click-and-drag scrolling on main menus and pause dialogs on constrained viewports; incorporate ResizeObserver dynamic container size detection with auto-pagination controls (`‹ 1/X ›`) and visual scroll edge glow cues. | **Completed** |
 | **BL-124** | **Settings Switch Component Styling, Architect Sidebar Flex Stabilization & Whispering Citadel Gating (Issues #89, #90, #91)** | **P0** | `v1.27.0` | Resolve open defects: 1. Add complete CSS `.switch` toggle styling with animated knob thumb and active accent color in `main.css`, clean inherited dropdown typography, and update rotation shortcut text to `[Q/C]` (Issue #91). 2. Add `min-height: 0` and `flex-shrink: 0` to Architect Studio sidebar and enable vertical drag scroll to prevent tool compression (Issue #90). 3. Decouple Whispering Citadel room spawns from return exit portals to eliminate infinite ping-pong teleport loops, add central bridge chasm barriers in High Spire requiring elevated bridge traversal, and add engine-level `lastRoomSpawn` debounce guard against immediate re-trigger recursion (Issue #89). | **Completed** |
 | **BL-126** | **Visual Fidelity Overhaul: Glassmorphism, Layout Polish, Responsive Micro-Interactions & Mobile Drawer** | **P1** | `v1.28.0` | Modernize app shell, hub, game HUD, modals, and card elevation with refined glassmorphic styling, tactile button feedback, glowing accents, and a responsive ultra-compact mobile drawer for `<400px` screens. | **Completed** (`0e3a1f2`) |
-| **BL-127** | **Dynamic Biome Surface Shaders, Water Caustics & Environmental Props** | **P1** | `v1.28.0` | Add procedural biome shaders, water caustics, and ambient wall perimeter props to `BiomeSurfaceShaders` and `Renderer`. | **Completed** (`28ec970`) |
 
 
 ---
@@ -298,6 +298,27 @@ This document serves as the authoritative, prioritized master backlog for all fe
 | **BL-187** | **Tutorials & Story Sagas Rigor & Architectural Overhaul** | **P0** | `v1.36.0` | Redesign all 6 tutorials and 7 episodic story saga levels (Relics of Guardians, Whispering Citadel, Sunken Vaults): stone lectern folios #41 to #53, coordinate tracking, North wall portals, and universal codex culmination (ADR-0062). | **Completed** |
 | **BL-188** | **Interactive Note Pick-up, Despawn & Tabbed Inventory Journal Architecture** | **P0** | `v1.37.0` | Make note collection remove lecterns/notes from map upon collection and add them to a dedicated 'Folios & Journal' partition in the player inventory; level-scope active puzzle items so items from past chapters/levels are filtered from current HUD and stored cleanly in historical logs. | **Completed** (ADR-0063) |
 | **BL-189** | **Visual Noise Reduction & Procedural Biome Art Demarcation** | **P0** | `v1.37.0` | Attenuate decorative clutter across all biomes: reduce procedural floor decoration frequency to sparse distribution (e.g., 5-8% max), mute ambient decorative floor runes/symbols so they are unmistakably non-interactive, and maintain high visual clarity between decorative masonry and functional game entities. | **Completed** (ADR-0064) |
+
+---
+
+### Epic 10: Historical Prompt Ledger Audit, Remediation & Deferred Vision
+*Objective: Maintain ground-truth traceability between all 183 historical user prompts ([`docs/USER_PROMPT_LEDGER.md`](USER_PROMPT_LEDGER.md)) and live repository reality, remediating verified discrepancies (`DISC-01`–`DISC-12`) and tracking unimplemented/deferred requests (`GAP-01`–`GAP-08`).*
+
+| ID | Title | Priority | Target Milestone | Acceptance Criteria | Status |
+| :---: | :--- | :---: | :---: | :--- | :---: |
+| **BL-190** | **Historical Session Prompt Ledger & Empirical Repo Gap Audit** | **P0** | `v1.37.1` | Compile all 183 prompts from 6 prior `casual-maze-game` sessions into `docs/USER_PROMPT_LEDGER.md`, verify empirically against live repo metrics (`158 suites / 787 tests`, `23/23 drift`, `audit-level-metrics.mjs`), document `ADR-0065`, deduplicate `BL-127`, and log `BL-191`–`BL-202`. | **Completed** (ADR-0065) |
+| **BL-191** | **Purge 31 Obsolete One-Off Build/Patch & Scratch Rigor Scripts (`DISC-01`)** | **P0** | `v1.38.0` | Delete or archive obsolete one-off scripts in `scripts/` (`build-3d-bridge-puzzles.mjs`, `build-chapter-2..10-rigor.mjs`, `build-stories-rigor.mjs`, `build-tutorials-rigor.mjs`, `enrich-chapter-2.mjs`, `generate-*.mjs`, `redesign-tutorials-4-6.mjs`, `revisit-all-levels.mjs`, `sync-default-levels.mjs`) and relocate/remove scratch `test-ch2..10-full-rigor.mjs` tests in favor of modular `tests/` suites and `scripts/level-package-compiler.mjs`. | Planned |
+| **BL-192** | **True `GameLoop` Decomposition & Untracked Monolith Splitting (`DISC-02`, `DISC-03`)** | **P0** | `v1.38.0` | Re-open `BL-56` scope: genuinely delegate logic out of `js/engine/game-loop.js` (3,064 LOC) into collaborators `<= 500`–`1,000` LOC; split untracked oversized files exceeding ADR-007 1,500-LOC hard ceiling (`maze.html` 3,693, `css/game.css` 3,087, `test.html` 1,870, `css/main.css` 1,692) and warning-zone files (`index.html` 1,309, `js/core/constants.js` 1,249, `css/editor.css` 1,223). Pair with `BL-58`, `BL-60`, `BL-131`–`BL-135`. | Planned |
+| **BL-193** | **Fix Hardcoded `32 / 8` Hub Counters & Refresh Outdated `README.md` (`DISC-04`, `DISC-08`)** | **P0** | `v1.38.0` | Replace hardcoded `32 Levels / 8 Chapters` strings in `index.html` (lines 873, 1146, 1151) with dynamic `CAMPAIGN_LEVELS.length` & chapter count. Rewrite `README.md` to reflect actual 40 campaign levels / 10 chapters (53 total), browser-safe hotkeys (`E`, `Q`/`C`, `T`; remove `R`/`[`/`]`), current test suite counts, and sparse docs index. | Planned |
+| **BL-194** | **Restore 3D Multi-Elevation Across Ch 3–9 & Story Saga Rigor (`DISC-05`)** | **P1** | `v1.38.0` | Add meaningful 3D verticality (`PLATFORM`, `WALL_WALK`, bridges/underpasses) to the 25/40 campaign levels currently at 0 3D elements (including Ch 9 L33/L35/L36 contradicting ADR-0060), and bring `story_guardians_1..3` (65%/50%/30% inertia, `guardians_3` 4.5x Par/Opt) and `story_citadel_1` rooms (`courtyard` 43%, `high_spire` 0%, `catacombs` 0 3D) up to campaign rigor standard. | Planned |
+| **BL-195** | **Regenerate Level Scoring Register & Recalibrate Component Rubric (`DISC-06`, `DISC-07`)** | **P1** | `v1.38.0` | Rebuild `docs/LEVEL_SCORING_REGISTER.md` from live `scripts/audit-level-metrics.mjs` eliminating contradictory headers, stale pre-rigor inertia numbers, and chapter copy-paste scores. Upgrade `docs/COMPONENT_AUDIT_RUBRIC.md` and `docs/COMPONENT_SCORING_REGISTER.md` to critical 1–10 column-anchored AAA scale, removing inaccurate `BL-49`, `32`-level, and `BL-56` LOC claims. | Planned |
+| **BL-196** | **Fix CI Node Version Label, Duplicate Runs & Domain Matrix Split (`DISC-09`)** | **P1** | `v1.38.0` | Align `.github/workflows/ci.yml` job name/comment (`Node 20` vs `22.x`), remove redundant double-run of non-E2E tests (`node tests/run-all.mjs --skip-e2e` after running individual suites), and split into parallel domain matrix jobs matching `BL-142` / ADR-0036. | Planned |
+| **BL-197** | **Top-Down Blueprint Mouseover / Click-to-Inspect Tile Tooltip (`GAP-03`)** | **P2** | `v1.39.0` | In stripped-down Top-Down Blueprint mode (`BL-44`), add interactive mouseover / click-to-select tile inspection tooltip explaining tile symbols, mechanics, and elevation concisely. | Planned |
+| **BL-198** | **Secret Unlockable Bonus Levels & Invisible Floor-Corner Bonus Items (`GAP-04`)** | **P2** | `v1.39.0` | Add unlockable secret bonus level(s) reachable via campaign secrets and support invisible/concealed floor-corner bonus items that reveal an interaction clue when stepped on. | Planned |
+| **BL-199** | **Editor Entrance/Exit Suggestion Assistant & Citadel `exitStyle` Completion (`GAP-05`, `DISC-12`)** | **P2** | `v1.39.0` | Add interactive entrance/exit architectural style auto-creation & suggestion assistant in `js/editor/editor-ui.js` / `editor-canvas.js` (per `d9aa1a98 #74`), and populate missing explicit `exitStyle` in the 3 `story_citadel_1/rooms/*/manifest.json` files. | Planned |
+| **BL-200** | **Deploy `floor_plate` Single-Fire Trap Encounters in Campaign (`DISC-11`)** | **P2** | `v1.39.0` | Place and test explicit `floor_plate` single-fire auto-trigger trap entities (already implemented in `js/entities/lever.js` & `game-loop.js`) in appropriate campaign/saga levels rather than leaving 0/56 levels using the mechanic. | Planned |
+| **BL-201** | **Governance Doc & Static Purity Hygiene (`DISC-10`, `DISC-12`)** | **P3** | `v1.39.0` | Archive or refresh `docs/GAP_ANALYSIS_AND_IMPROVEMENT_PLAN.md` (frozen at v1.19), fix `"Download save backup"` tooltip in `js/ui/profile-modal.js:172` to `"Save Game Progress"`, reconcile `BL-186` duplicate citation in `PROJECT_MANAGEMENT.md`, and decide on self-hosting vs documenting external Google Fonts CDN links in HTML pages. | Planned |
+| **BL-202** | **Future 3D Vision: Walkable Treetop Canopies & Negative-Z Basements (`GAP-08`)** | **P3** | `v2.0.0` | Deferred long-term design ideas from `d9aa1a98 #30` & `#31`: jungle treetop canopy layer (looks like decor from Z=0, walkable floor from Z=1) and >2 elevation / negative-Z basement levels. | Planned (Deferred) |
 
 
 ---

@@ -69,6 +69,7 @@ Detailed architectural specifications and schemas are maintained in `docs/`:
 * **[Level Audit Rubric](docs/LEVEL_AUDIT_RUBRIC.md)**: 6-Chair expert panel evaluation standard for campaign levels and story chapters.
 * **[Level Scoring Register](docs/LEVEL_SCORING_REGISTER.md)**: Master quality scores across all 42 official levels.
 * **[Project Management & Backlog](docs/PROJECT_MANAGEMENT.md)**: Active roadmap, completed milestone history, and TODO backlog ([`docs/BACKLOG.md`](docs/BACKLOG.md)).
+* **[User Prompt Ledger & Gap Audit](docs/USER_PROMPT_LEDGER.md)**: Authoritative register of all 183 historical user prompts mapped against live repo status, discrepancies (`DISC-01`–`DISC-12`), and remaining gaps (`GAP-01`–`GAP-08`).
 * **[Architectural Decision Records (ADRs)](docs/adr/)**: Architectural records and rationale.
 
 ---
