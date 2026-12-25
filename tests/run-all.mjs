@@ -143,6 +143,7 @@ import './unit/ui/game-menu.test.mjs';
 import './unit/ui/app-header.test.mjs';
 import './unit/ui/touch-controls.test.mjs';
 import './unit/ui/maze-html-bootstrap.test.mjs';
+import './unit/ui/hub-dynamic-counts.test.mjs';
 import './unit/ui/victory-quick-advance.test.mjs';
 import './unit/ui/victory-modal-streamline.test.mjs';
 import './unit/ui/breadcrumbs-navigation.test.mjs';

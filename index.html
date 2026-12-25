@@ -242,7 +242,7 @@
         <h1 class="brand-title">CASUAL MAZE GAME</h1>
         <div style="display: flex; gap: 0.5rem; justify-content: center; align-items: center; margin-bottom: 1.1rem; flex-wrap: wrap;">
           <span class="badge badge-gold">Modular 2D Engine</span>
-          <span class="badge" id="hero-campaign-badge" style="background: rgba(56, 189, 248, 0.15); border: 1px solid rgba(56, 189, 248, 0.35); color: var(--accent); font-weight: 700;">🏰 0 / 32 Levels Conquered</span>
+          <span class="badge" id="hero-campaign-badge" style="background: rgba(56, 189, 248, 0.15); border: 1px solid rgba(56, 189, 248, 0.35); color: var(--accent); font-weight: 700;">🏰 0 / 40 Levels Conquered</span>
           <span class="badge" id="hero-stars-badge" style="background: rgba(251, 191, 36, 0.15); border: 1px solid rgba(251, 191, 36, 0.35); color: #fbbf24; font-weight: 700;">★ 0 Stars Earned</span>
         </div>
         <p class="hero-description">
@@ -304,12 +304,12 @@
       <button class="mode-tab active" id="tab-campaign" data-mode="campaign">
         <span>🏰</span>
         <span>Campaign Trail</span>
-        <span class="badge" id="badge-campaign-count" style="background: rgba(251, 191, 36, 0.15); color: #fbbf24; font-size: 0.72rem; padding: 0.15rem 0.5rem; border-radius: 9999px;">8 Chapters • 0 / 32 Levels</span>
+        <span class="badge" id="badge-campaign-count" style="background: rgba(251, 191, 36, 0.15); color: #fbbf24; font-size: 0.72rem; padding: 0.15rem 0.5rem; border-radius: 9999px;">10 Chapters • 0 / 40 Levels</span>
       </button>
       <button class="mode-tab" id="tab-stories" data-mode="stories">
         <span>📜</span>
         <span>Storylines ("Stories")</span>
-        <span class="badge" id="badge-stories-count" style="background: rgba(56, 189, 248, 0.15); color: var(--accent); font-size: 0.72rem; padding: 0.15rem 0.5rem; border-radius: 9999px;">3 Sagas</span>
+        <span class="badge" id="badge-stories-count" style="background: rgba(56, 189, 248, 0.15); color: var(--accent); font-size: 0.72rem; padding: 0.15rem 0.5rem; border-radius: 9999px;">4 Sagas</span>
       </button>
       <button class="mode-tab" id="tab-architect" data-mode="architect">
         <span>🛠️</span>
@@ -870,7 +870,7 @@
           <div>
             <span class="card-header-icon">🧪</span>
             <div class="card-title">Diagnostics &amp; Replay Theater</div>
-            <div class="card-desc">Watch optimal walkthroughs of all 32 levels, replay exported runs, run 60+ test suites in your browser, and inspect diagnostics.</div>
+            <div class="card-desc">Watch optimal walkthroughs of all 53 levels, replay exported runs, run 150+ test suites in your browser, and inspect diagnostics.</div>
           </div>
           <div style="display: flex; flex-direction: column; gap: 0.5rem;">
             <a href="test.html" class="btn btn-primary" style="width: 100%; justify-content: center;">🎬 Open Replay Theater</a>
@@ -940,6 +940,7 @@
 
   <script type="module">
     import { StorageManager } from './js/core/storage.js';
+    import { CAMPAIGN_LEVELS, ALL_LEVELS } from './js/levels/default-levels.js';
     import { audioFX } from './js/ui/audio-fx.js';
     import { initAppHeader, getSettingsModal } from './js/ui/app-header.js';
     import { HeroAmbientCanvas } from './js/ui/hero-ambient-canvas.js';
@@ -1084,8 +1085,38 @@
         }
       }
 
+      // Render Sunken Vaults Story Pills
+      let sunkenVaultsCompleted = 0;
+      const sunkenPills = document.querySelectorAll('#story-sunken-vaults-list .level-pill');
+      sunkenPills.forEach((pill, idx) => {
+        const oldStatus = pill.querySelector('.level-status');
+        if (oldStatus) oldStatus.remove();
+        pill.classList.remove('completed');
+
+        const chNum = idx + 1;
+        const record = storyProgress?.sunken_vaults_of_the_deep?.[String(chNum)];
+        if (record && record.completed) {
+          sunkenVaultsCompleted++;
+          pill.classList.add('completed');
+          const statusSpan = document.createElement('span');
+          statusSpan.className = 'level-status';
+          statusSpan.textContent = `★ ${record.bestTime ? (record.bestTime / 1000).toFixed(1) + 's' : 'Done'}`;
+          pill.appendChild(statusSpan);
+        }
+      });
+      const sunkenStatus = document.getElementById('story-sunken-vaults-status');
+      if (sunkenStatus) {
+        if (sunkenVaultsCompleted === 3) {
+          sunkenStatus.style.background = 'rgba(56, 189, 248, 0.2)';
+          sunkenStatus.style.color = '#38bdf8';
+          sunkenStatus.textContent = '🏆 3 / 3 Mastered!';
+        } else {
+          sunkenStatus.textContent = `★ ${sunkenVaultsCompleted} / 3 Mastered`;
+        }
+      }
+
       // 2. Load Campaign / Chapter Progress & Medals
-      let totalStars = noviceCompleted + guardiansCompleted + citadelCompleted;
+      let totalStars = noviceCompleted + guardiansCompleted + sunkenVaultsCompleted + citadelCompleted;
 
       const updateChapterCounter = (zoneListId, counterElId, maxStars) => {
         const pills = document.querySelectorAll(`${zoneListId} .level-pill`);
@@ -1127,28 +1158,37 @@
         }
       };
 
-      for (let ch = 1; ch <= 8; ch++) {
+      const totalCampaignLevels = CAMPAIGN_LEVELS.length;
+      const totalChapters = Math.ceil(totalCampaignLevels / 4);
+      const totalPlatformLevels = new Set(ALL_LEVELS.map(l => String(l.id))).size;
+
+      for (let ch = 1; ch <= totalChapters; ch++) {
         updateChapterCounter(`#chapter-${ch}-list`, `chapter-${ch}-stars`, 12);
       }
 
       // Compute Campaign conquest tally and furthest unlocked level
       let totalCompletedCampaign = 0;
       let furthestUnlockedLevel = 1;
-      for (let i = 1; i <= 32; i++) {
+      for (let i = 1; i <= totalCampaignLevels; i++) {
         if (campaignProgress[String(i)]?.completed) {
           totalCompletedCampaign++;
-          furthestUnlockedLevel = Math.min(32, i + 1);
+          furthestUnlockedLevel = Math.min(totalCampaignLevels, i + 1);
         }
       }
 
       const heroCampaignBadge = document.getElementById('hero-campaign-badge');
       if (heroCampaignBadge) {
-        heroCampaignBadge.textContent = `🏰 ${totalCompletedCampaign} / 32 Levels Conquered`;
+        heroCampaignBadge.textContent = `🏰 ${totalCompletedCampaign} / ${totalCampaignLevels} Levels Conquered`;
       }
 
       const badgeCampaignCount = document.getElementById('badge-campaign-count');
       if (badgeCampaignCount) {
-        badgeCampaignCount.textContent = `8 Chapters • ${totalCompletedCampaign} / 32 Levels`;
+        badgeCampaignCount.textContent = `${totalChapters} Chapters • ${totalCompletedCampaign} / ${totalCampaignLevels} Levels`;
+      }
+
+      const diagDesc = document.querySelector('#story-sunken-vaults-card')?.closest('.hub-container')?.querySelector('a[href="test.html"]')?.closest('.card')?.querySelector('.card-desc');
+      if (diagDesc) {
+        diagDesc.textContent = `Watch optimal walkthroughs of all ${totalPlatformLevels} levels, replay exported runs, run 150+ test suites in your browser, and inspect diagnostics.`;
       }
 
       const btnHeroPlay = document.getElementById('btn-hero-play');
