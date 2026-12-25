@@ -4,6 +4,13 @@ This document tracks project milestones, current release status, active developm
 
 ---
 
+### Active Milestone: `v1.38.1` — Renderer Subsystem Modularization (Completed & Verified)
+
+- [x] **Renderer Modularization & Subsystem Split (BL-131, ADR-0007)**:
+  - Decomposed `js/engine/renderer.js` (3,829 → 925 LOC orchestrator) into 6 cohesive, acyclic sub-renderers under `js/engine/render/`: `blueprint-renderer.js` (631), `elevation-renderer.js` (541), `wall-portal-renderer.js` (407), `stairwell-portal-renderer.js` (557), `lighting-effects-renderer.js` (553), and `perimeter-decor-renderer.js` (442).
+
+---
+
 ### Active Milestone: `v1.38.0` — Core Constants, Player Renderer & Storage Modularization (Completed & Verified)
 
 - [x] **Core Constants Barrel Split (BL-192 partial, ADR-0007)**:
