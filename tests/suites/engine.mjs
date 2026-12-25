@@ -31,5 +31,6 @@ import '../unit/engine/game-state-manager.test.mjs';
 import '../unit/engine/biome-surface-shaders.test.mjs';
 import '../unit/engine/dynamic-lighting-and-juice.test.mjs';
 import '../unit/engine/inventory-journal-and-visual-noise.test.mjs';
+import '../unit/engine/game-presenter.test.mjs';
 
 await run();
