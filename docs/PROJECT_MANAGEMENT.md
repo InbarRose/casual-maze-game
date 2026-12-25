@@ -4,6 +4,15 @@ This document tracks project milestones, current release status, active developm
 
 ---
 
+### Active Milestone: `v1.37.3` — Dynamic Hub Counters & README Refresh (Completed & Verified)
+
+- [x] **Fix Hardcoded `32 / 8` Hub Counters & Refresh Outdated `README.md` (BL-193, DISC-04, DISC-08)**:
+  - Imported `CAMPAIGN_LEVELS` and `ALL_LEVELS` into `index.html`, replacing all hardcoded `32 Levels / 8 Chapters` badges and loops with dynamic totals (40 campaign / 10 chapters / 53 platform levels) and wiring Sunken Vaults saga progress pills.
+  - Rewrote `README.md` concisely with accurate 53-level counts, browser-safe hotkeys (`E`, `Q`/`C`, `T`), test commands, and `docs/` index.
+  - Added regression test `tests/unit/ui/hub-dynamic-counts.test.mjs`.
+
+---
+
 ### Active Milestone: `v1.37.2` — Script Hygiene & Obsolete Patch Script Purge (Completed & Verified)
 
 - [x] **Purge 32 Obsolete One-Off Build/Patch & Scratch Rigor Scripts (BL-191, DISC-01)**:
