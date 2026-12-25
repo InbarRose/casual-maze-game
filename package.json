@@ -1,6 +1,6 @@
 {
   "name": "casual-maze-game",
-  "version": "1.37.3",
+  "version": "1.37.4",
   "type": "module",
   "private": true,
   "description": "Casual Maze Game - Top-Down Puzzle Labyrinth Engine",
