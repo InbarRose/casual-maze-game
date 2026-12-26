@@ -4,6 +4,13 @@ This document tracks project milestones, current release status, active developm
 
 ---
 
+### Active Milestone: `v1.40.0` — Wave 5A: Campaign Ch 3–9 3D Verticality & `floor_plate` Traps (Completed & Verified)
+
+- [x] **Campaign 3D Verticality Restoration (`BL-194` campaign, `DISC-05` partial)**: Added bidirectional elevated walkways (`R_E`/`R_W` or `R_S`/`R_N` + `PLATFORM`/`WALL_WALK`) directly to per-level directory packages for all 22 Ch 3–9 levels previously at 0 3D elements (36/36 Ch 2–10 levels now ≥ 3 3D elements; total 3D elements `201 → 296`; Ch 1 remains flat 2D).
+- [x] **Single-Fire `floor_plate` Trap Deployment (`BL-200`, `DISC-11`)**: Placed 7 validated single-fire `floor_plate` traps (`L10, L18, L22, L26, L31, L35, L38`) opening recessed alcoves with zero optimal-path/gating regressions; added `tests/unit/levels/wave5-verticality-and-traps.test.mjs` registered in both `run-all.mjs` and `suites/levels.mjs`.
+
+---
+
 ### Active Milestone: `v1.39.3` — Wave 4 Complete: Remaining Monolith Splits & ADR-007 LOC Guardrail (Completed & Verified)
 
 - [x] **Editor, UI, Engine & Page Controller Modularization (`BL-58`, `BL-132`, `BL-135`–`BL-141`, `DISC-03`, `ADR-0007`)**:
