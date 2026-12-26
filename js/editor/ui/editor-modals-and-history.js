@@ -9,6 +9,7 @@ import { CAMPAIGN_LEVELS, TUTORIAL_LEVELS } from '../../levels/default-levels.js
 import { JsonExporter } from '../json-exporter.js';
 import { LevelValidator } from '../level-validator.js';
 import { MazeGenerator } from '../../core/maze-generator.js';
+import { MultiRoomManager, refreshRoomsBar } from './multi-room-manager.js';
 
 export function initSettingsModal(ui) {
   const modal = document.getElementById('properties-modal') || document.getElementById('settings-modal');
@@ -289,6 +290,12 @@ export function runAutoFix(ui) {
 
 export function loadLevel(ui, levelData) {
   ui.level = LevelLoader.normalizeLevel(levelData);
+  ui.activeRoomId = MultiRoomManager.isMultiRoom(ui.level)
+    ? (ui.level.initialRoom || Object.keys(ui.level.rooms)[0])
+    : null;
+  if (ui.activeRoomId && ui.level.rooms[ui.activeRoomId]) {
+    MultiRoomManager.applyRoomToTopLevel(ui.level, ui.activeRoomId);
+  }
   ui.currentProjectId = ui.level.id;
   ui.editorCanvas.setLevel(ui.level);
   ui.editorCanvas.centerInViewport();
@@ -296,6 +303,7 @@ export function loadLevel(ui, levelData) {
   if (titleInput) titleInput.value = ui.level.title;
   const quickTheme = document.getElementById('quick-theme-select');
   if (quickTheme && ui.level.config?.theme) quickTheme.value = ui.level.config.theme;
+  refreshRoomsBar(ui);
   ui.pushHistory();
   ui.autoSave();
   ui.updateValidationState();

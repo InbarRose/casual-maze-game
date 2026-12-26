@@ -106,6 +106,8 @@ import './unit/editor/diagnostic-pins-validation.test.mjs';
 import './unit/editor/entrance-exit-clash.test.mjs';
 import './unit/editor/editor-perspective-and-ui.test.mjs';
 import './unit/editor/architecture-assistant.test.mjs';
+import './unit/editor/bundle-codec.test.mjs';
+import './unit/editor/multi-room-manager.test.mjs';
 
 // 6. Asset & Vector Pipeline Unit Tests
 import './unit/assets/asset-catalog.test.mjs';

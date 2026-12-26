@@ -3,6 +3,11 @@
  */
 
 import { LevelLoader } from '../levels/level-loader.js';
+import {
+  createLevelBundle,
+  parseLevelBundle,
+  exportBundleToFile as _exportBundleToFile,
+} from './bundle-codec.js';
 
 export class JsonExporter {
   /**
@@ -27,6 +32,26 @@ export class JsonExporter {
   }
 
   /**
+   * Export level (single-room or multi-room) as a .cmg.json universal bundle (BL-144)
+   * @param {object} levelData
+   * @param {object} [meta]
+   * @returns {string}
+   */
+  static exportBundleToFile(levelData, meta = {}) {
+    return _exportBundleToFile(levelData, meta);
+  }
+
+  /**
+   * Build a serializable .cmg.json bundle object with checksum
+   * @param {object} levelData
+   * @param {object} [meta]
+   * @returns {object}
+   */
+  static createBundle(levelData, meta = {}) {
+    return createLevelBundle(levelData, meta);
+  }
+
+  /**
    * Copy canonical JSON to clipboard
    * @param {object} levelData
    * @returns {Promise<boolean>}
@@ -44,11 +69,21 @@ export class JsonExporter {
   }
 
   /**
-   * Import level data from a File object
+   * Import level or .cmg.json bundle data from a File object (returns normalized level)
    * @param {File} file
    * @returns {Promise<object>}
    */
-  static importFromFile(file) {
+  static async importFromFile(file) {
+    const { level } = await this.importBundleFromFile(file);
+    return level;
+  }
+
+  /**
+   * Import level or .cmg.json bundle data from a File object with bundle metadata
+   * @param {File} file
+   * @returns {Promise<{ level: object, isBundle: boolean, bundleMeta: object|null }>}
+   */
+  static importBundleFromFile(file) {
     return new Promise((resolve, reject) => {
       if (!file) {
         return reject(new Error('No file provided'));
@@ -57,11 +92,9 @@ export class JsonExporter {
       const reader = new FileReader();
       reader.onload = (e) => {
         try {
-          const json = JSON.parse(e.target.result);
-          const normalized = LevelLoader.normalizeLevel(json);
-          resolve(normalized);
+          resolve(parseLevelBundle(e.target.result));
         } catch (err) {
-          reject(new Error('Invalid JSON format: ' + err.message));
+          reject(err);
         }
       };
       reader.onerror = () => reject(new Error('Failed to read file'));
@@ -70,12 +103,20 @@ export class JsonExporter {
   }
 
   /**
-   * Import level data from text string
+   * Import level or .cmg.json bundle data from text string (returns normalized level)
    * @param {string} text
    * @returns {object}
    */
   static importFromText(text) {
-    const json = JSON.parse(text);
-    return LevelLoader.normalizeLevel(json);
+    return parseLevelBundle(text).level;
+  }
+
+  /**
+   * Import level or .cmg.json bundle data from text string with bundle metadata
+   * @param {string} text
+   * @returns {{ level: object, isBundle: boolean, bundleMeta: object|null }}
+   */
+  static importBundleFromText(text) {
+    return parseLevelBundle(text);
   }
 }
