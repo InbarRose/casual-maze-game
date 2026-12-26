@@ -431,5 +431,23 @@ casual-maze-game/
 * **100% Zero-Bypass Gating Solvability:**
   * Automated BFS shortest-path solvers verify that every level is solvable, and omitting any required key or lever strictly returns `null`.
 
+### S. Modular Sub-Package Directory Layout (`v1.38.0`–`v1.39.3`, ADR-0007)
+All non-generated source, page, and stylesheet modules stay strictly $\le 1,500$ LOC (enforced in CI by `[Phase 4]` of `tests/validate-static.mjs`), organized into acyclic sub-folders:
+* `js/core/constants/` — Split constants barrel (`js/core/constants.js`).
+* `js/core/storage/` — Split storage facade (`js/core/storage.js`).
+* `js/engine/loop/` — `game-presenter.js`, `input-binding.js`, `room-and-lifecycle.js`, `movement-and-pathfinding.js`, `cell-arrival-and-hazards.js`, `interaction-engine.js`.
+* `js/engine/render/` — `blueprint-renderer.js`, `elevation-renderer.js`, `wall-portal-renderer.js`, `stairwell-portal-renderer.js`, `lighting-effects-renderer.js`, `perimeter-decor-renderer.js`.
+* `js/engine/replay/` — `replay-action-executor.js`.
+* `js/engine/minimap/` — `minimap-renderer.js`.
+* `js/editor/canvas/` — `editor-canvas-tools.js`, `editor-canvas-renderer.js`, `editor-minimap-renderer.js`.
+* `js/editor/ui/` — `editor-toolbar-and-sidebar.js`, `editor-modals-and-history.js`.
+* `js/editor/validator/` — `reachability-solver.js`, `level-autofix.js`.
+* `js/editor/inspector/` — `inspector-entity-forms.js`, `inspector-form-controls.js`.
+* `js/ui/settings/` — `settings-template.js`, `settings-gamepad-tester.js`.
+* `js/ui/audio/` — `audio-ambience.js`.
+* `js/ui/profile/` — `profile-template.js`.
+* `js/pages/` — `hub-page.js`, `test-lab-page.js` (+ `test-lab/test-lab-runner-and-diagnostics.js`), `maze-page.js` (+ `maze/{maze-modals,maze-hud-and-feed,maze-controls}.js`).
+* `css/` — Modular `@import` CSS bundles under `css/game/`, `css/main/`, `css/editor/`, plus `css/test-lab.css`.
+
 
 
