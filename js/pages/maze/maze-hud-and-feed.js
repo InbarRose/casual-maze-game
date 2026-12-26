@@ -7,6 +7,7 @@ import { StorageManager } from '../../core/storage.js';
 import { globalEvents } from '../../core/events.js';
 import { audioFX } from '../../ui/audio-fx.js';
 import { overlayManager, OVERLAY_CATEGORIES, OVERLAY_PRIORITIES } from '../../ui/overlay-manager.js';
+import { BlueprintTooltipController } from '../../ui/blueprint-tooltip.js';
 
 export function createMazeHudAndFeedController(ctx) {
   // Activity Log & Telemetry Modal Elements
@@ -383,7 +384,12 @@ export function createMazeHudAndFeedController(ctx) {
   });
   
   const btnPerspective = document.getElementById('btn-perspective');
+  const blueprintTooltip = new BlueprintTooltipController({
+    canvas: document.getElementById('game-canvas'),
+    getGameLoop: ctx.getGameLoop,
+  });
   function updatePerspectiveButton(mode) {
+    if (mode !== 'topdown') blueprintTooltip.hide();
     if (!btnPerspective) return;
     const isAngled = mode === 'angled';
     btnPerspective.innerHTML = isAngled
