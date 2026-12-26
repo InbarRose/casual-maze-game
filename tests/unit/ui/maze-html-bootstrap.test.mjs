@@ -116,8 +116,10 @@ describe('UI > maze.html Bootstrap & UI Callbacks Lifecycle', () => {
       scriptCode = inlineMatch[1];
     } else if (srcMatch) {
       const rawSrc = fs.readFileSync(path.join(rootDir, srcMatch[1]), 'utf8');
-      // Rewrite relative parent imports from js/pages/ to repo root for temp runner
-      scriptCode = rawSrc.replace(/from\s+(['"])\.\.\//g, 'from $1./js/');
+      // Rewrite relative imports from js/pages/ to repo root for temp runner
+      scriptCode = rawSrc
+        .replace(/from\s+(['"])\.\.\//g, 'from $1./js/')
+        .replace(/from\s+(['"])\.\/maze\//g, 'from $1./js/pages/maze/');
     }
     assert(scriptCode !== null, 'Found module script inside or referenced by maze.html');
 
