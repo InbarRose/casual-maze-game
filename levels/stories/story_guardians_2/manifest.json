@@ -39,8 +39,8 @@
     "style": "portal",
     "wallDirection": "none"
   },
-  "parSteps": 32,
-  "parTime": 19,
+  "parSteps": 29,
+  "parTime": 18,
   "architectNote": "**Chapter**: The Falcon's Plinth  \n**Zone**: Default  \n**Dimensions**: 11 × 11  \n**Par Steps**: 32 | **Par Time**: 19s  \n**Theme**: temple  ",
   "packageSource": "story_guardians_2",
   "package": {

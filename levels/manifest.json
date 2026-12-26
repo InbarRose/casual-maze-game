@@ -957,8 +957,8 @@
     "file": "levels/stories/story_guardians_1.json",
     "theme": "temple",
     "version": 1,
-    "hash": "602450bb02801d06a818b64ecf70d0cef870fae02900a6571e9989c8c9f2d61c",
-    "size": 7439,
+    "hash": "cb8ac84506708ed33b4c8a6040fa28a9ff056bf7ea8c7862befb55e160e4971e",
+    "size": 7456,
     "dimensions": {
       "width": 11,
       "height": 11
@@ -977,8 +977,8 @@
     "file": "levels/stories/story_guardians_2.json",
     "theme": "temple",
     "version": 1,
-    "hash": "67c218cdfeed962e29e4690accb98c108de4ad87d8b1ef13553649bab92ed988",
-    "size": 7413,
+    "hash": "730aad7f43e42a6aeb501aef28f4e7c2f6d761164693491b5c61bd40ca5bcd33",
+    "size": 7427,
     "dimensions": {
       "width": 11,
       "height": 11
@@ -997,8 +997,8 @@
     "file": "levels/stories/story_guardians_3.json",
     "theme": "temple",
     "version": 1,
-    "hash": "4a9ca9c62892514f7ee4fa081a95a8024d010e40da7b55ab07749497fa72ce0c",
-    "size": 11656,
+    "hash": "804699786dc34ab45694edfa8b762424a1c367d04d9f8bfc86bf83a2a7979549",
+    "size": 11672,
     "dimensions": {
       "width": 15,
       "height": 15
@@ -1017,8 +1017,8 @@
     "file": "levels/stories/story_citadel_1.json",
     "theme": "temple",
     "version": 1,
-    "hash": "5b236f08159dc5a66fdefcb0bf42f0a5e540ffc3d3b1bb6a115baac1b9ef3105",
-    "size": 50889,
+    "hash": "f8b6c40edf44fbab3dca9117606e929e5af207154429223e6fe3acc2876b0229",
+    "size": 51083,
     "dimensions": {
       "width": 13,
       "height": 13
