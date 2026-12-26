@@ -185,7 +185,35 @@ export function handleCellArrival(loop) {
     }
   }
 
-  // 6. Check Collectible pickup (bonus points or carriable utility)
+  // 6. Check Concealed Floor-Corner Bonus Items (BL-198): reveal clue when adjacent (Manhattan dist === 1)
+  for (const ent of loop.entities) {
+    if (
+      ent.type === ENTITY_TYPES.COLLECTIBLE &&
+      !ent.isCollected &&
+      ent.concealed &&
+      !ent.revealed &&
+      (ent.elevation ?? ELEVATION.GROUND) === pe
+    ) {
+      const dist = Math.abs(ent.x - px) + Math.abs(ent.y - py);
+      if (dist <= 1) {
+        ent.revealed = true;
+        const tileSize = loop.camera?.tileSize || 32;
+        const ix = ent.x * tileSize + tileSize / 2;
+        const iy = ent.y * tileSize + tileSize / 2;
+        loop.renderer?.spawnParticles?.(ix, iy, ent.color || '#fde047', 16);
+        loop.renderer?.spawnFloatingText?.(ix, iy, '✨ Hidden Glint!', ent.color || '#fde047');
+        globalEvents.emit('secret:clue', {
+          id: ent.id,
+          x: ent.x,
+          y: ent.y,
+          elevation: pe,
+          clueText: ent.clueText || 'A faint shimmer catches your eye in a nearby corner...',
+        });
+      }
+    }
+  }
+
+  // 6b. Check Collectible pickup (bonus points or carriable utility)
   const collectible = loop.entities.find(
     e => e.type === ENTITY_TYPES.COLLECTIBLE && !e.isCollected && e.x === px && e.y === py && (e.elevation ?? ELEVATION.GROUND) === pe
   );

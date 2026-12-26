@@ -3192,6 +3192,20 @@ export const CAMPAIGN_CH6_LEVELS = Object.freeze([
         "x": 18,
         "y": 1,
         "elevation": 0
+      },
+      {
+        "id": "concealed_corner_24",
+        "type": "collectible",
+        "itemType": "relic",
+        "name": "Archived Star Prism",
+        "scoreValue": 250,
+        "color": "#fde047",
+        "concealed": true,
+        "clueText": "A pale violet shimmer pulses from the shadowed corner.",
+        "x": 5,
+        "y": 1,
+        "z": 0,
+        "elevation": 0
       }
     ],
     "packageSource": "level_24"
