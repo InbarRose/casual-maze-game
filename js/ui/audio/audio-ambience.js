@@ -3,6 +3,12 @@
  * Synthesizes dungeon, jungle, magma, glacial, and temple ambience via Web Audio API.
  */
 
+import { buildBiomeReverbChain, getReverbProfileForBiome } from './audio-reverb.js';
+
+export function getReverbProfile(fx) {
+  return fx._activeReverbProfile || getReverbProfileForBiome(fx._currentAmbienceBiome || 'dungeon');
+}
+
 export function normalizeBiome(fx, theme = 'dungeon') {
   const raw = String(theme || 'dungeon').toLowerCase().trim();
   if (raw.includes('lava') || raw.includes('magma') || raw.includes('volcan')) return 'magma';
@@ -65,17 +71,25 @@ export function startAmbience(fx, theme = 'dungeon') {
     fx._ambienceGain = ambienceGain;
     fx._ambienceNodes.push(ambienceGain);
 
+    // Route ambience through procedural biome convolution reverb (BL-171)
+    const reverbChain = buildBiomeReverbChain(ctx, biome, ambienceGain);
+    fx._activeReverbProfile = reverbChain.profile;
+    if (reverbChain.nodes.length > 0) {
+      fx._ambienceNodes.push(...reverbChain.nodes);
+    }
+    const synthDest = reverbChain.input || ambienceGain;
+
     // Procedural synthesizers per biome:
     if (biome === 'dungeon') {
-      fx._buildDungeonAmbience(ctx, ambienceGain);
+      fx._buildDungeonAmbience(ctx, synthDest);
     } else if (biome === 'jungle') {
-      fx._buildJungleAmbience(ctx, ambienceGain);
+      fx._buildJungleAmbience(ctx, synthDest);
     } else if (biome === 'magma') {
-      fx._buildMagmaAmbience(ctx, ambienceGain);
+      fx._buildMagmaAmbience(ctx, synthDest);
     } else if (biome === 'glacial') {
-      fx._buildGlacialAmbience(ctx, ambienceGain);
+      fx._buildGlacialAmbience(ctx, synthDest);
     } else if (biome === 'temple') {
-      fx._buildTempleAmbience(ctx, ambienceGain);
+      fx._buildTempleAmbience(ctx, synthDest);
     }
   } catch {
     // Graceful fallback

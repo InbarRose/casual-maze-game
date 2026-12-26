@@ -6,7 +6,9 @@
 import { TILES, THEMES, ELEVATION, FOG_STATE, ENTITY_TYPES } from '../core/constants.js';
 import { assetLoader } from '../core/asset-loader.js';
 import { StorageManager } from '../core/storage.js';
+import { globalEvents } from '../core/events.js';
 import { BiomeSurfaceShaders } from './biome-surface-shaders.js';
+import { WeatherParticleSystem } from './render/weather-particles.js';
 import {
   renderClassicPipeline,
   renderBlueprintBackdrop,
@@ -91,6 +93,18 @@ export class GameRenderer {
     this.floatingTexts = [];
     this.shockwaves = [];
     this.exitPulseTimer = 0;
+
+    // Atmospheric weather particle overlay (BL-172)
+    let weatherEnabled = true;
+    try {
+      weatherEnabled = StorageManager.getSetting('weatherParticles', true) !== false;
+    } catch (_) {
+      weatherEnabled = true;
+    }
+    this.weather = new WeatherParticleSystem({ enabled: weatherEnabled });
+    this._unsubWeather = globalEvents.on('weather:toggled', ({ enabled } = {}) => {
+      this.weather.setEnabled(enabled !== false);
+    });
   }
 
   /**
@@ -272,6 +286,13 @@ export class GameRenderer {
 
     // Render Particle Effects, Shockwaves, and In-World Floating Text
     this.renderWorldEffects(ctx, camera);
+
+    // Atmospheric weather overlay (BL-172; suppressed in topdown & prefers-reduced-motion)
+    if (this.weather) {
+      this.weather.setTheme(level.config?.theme || 'dungeon');
+      this.weather.update(dt, this.canvas.width, this.canvas.height, this.perspective);
+      this.weather.render(ctx, this.canvas.width, this.canvas.height, this.perspective);
+    }
 
     if (isRotating) {
       ctx.restore();
