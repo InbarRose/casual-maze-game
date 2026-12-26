@@ -4,6 +4,16 @@ This document tracks project milestones, current release status, active developm
 
 ---
 
+### Active Milestone: `v1.39.3` — Wave 4 Complete: Remaining Monolith Splits & ADR-007 LOC Guardrail (Completed & Verified)
+
+- [x] **Editor, UI, Engine & Page Controller Modularization (`BL-58`, `BL-132`, `BL-135`–`BL-141`, `DISC-03`, `ADR-0007`)**:
+  - `v1.39.0` (PR #146): Split `editor-canvas.js` (1,868 → 669) and `editor-ui.js` (1,504 → 311) into `js/editor/canvas/` and `js/editor/ui/`.
+  - `v1.39.1` (PR #147): Split `level-validator.js` (1,076 → 616) and `entity-inspector.js` (957 → 271) into `js/editor/validator/` and `js/editor/inspector/`.
+  - `v1.39.2` (PR #148): Split `settings-modal.js`, `audio-fx.js`, `profile-modal.js`, `replay-player.js`, and `minimap.js` into modular sub-folders; removed shadowed duplicate `playMove()` and `togglePerspective()`.
+  - `v1.39.3` (PR #149): Split `test-lab-page.js` (1,020 → 814) into `js/pages/test-lab/` and `maze-page.js` (2,854 → 1,394) into `js/pages/maze/`; fixed stale `tests/browser-test-runner.js` dynamic import path; added `[Phase 4]` ADR-007 1,500-LOC non-generated file ceiling guardrail in `tests/validate-static.mjs`. **`DISC-03` fully resolved.**
+
+---
+
 ### Active Milestone: `v1.38.3` — HTML Inline Script Extraction & Modular CSS Splits (Completed & Verified)
 
 - [x] **HTML & CSS Monolith Modularization (BL-192, DISC-03, ADR-0007)**:

@@ -3,7 +3,7 @@
  * Verifies critical static assets, manifest consistency, and ensures zero production runtime dependencies.
  */
 
-import { existsSync, readFileSync } from 'fs';
+import { existsSync, readFileSync, readdirSync } from 'fs';
 import { join } from 'path';
 
 const ROOT_DIR = process.cwd();
@@ -74,6 +74,47 @@ if (existsSync(manifestPath)) {
     }
   }
 }
+
+// 4. ADR-007 Source File Size Guardrail (<= 1,500 LOC ceiling for non-generated files)
+console.log('\n[Phase 4] Enforcing ADR-007 Source File Size Guardrail (<= 1,500 LOC)...');
+const MAX_SOURCE_LINES = 1500;
+const GENERATED_ALLOWLIST = [
+  /^js\/levels\/campaign-ch\d+\.js$/,
+  /^js\/levels\/tutorials\.js$/,
+  /^js\/stories\/.+\.js$/,
+];
+function walkSourceFiles(dir) {
+  let results = [];
+  if (!existsSync(dir)) return results;
+  for (const entry of readdirSync(dir, { withFileTypes: true })) {
+    const rel = `${dir}/${entry.name}`.replace(/\\/g, '/');
+    if (entry.isDirectory()) {
+      results = results.concat(walkSourceFiles(rel));
+    } else if (/\.(js|mjs|css)$/.test(entry.name)) {
+      results.push(rel);
+    }
+  }
+  return results;
+}
+const auditedSourceFiles = [
+  ...htmlPages.filter(p => existsSync(join(ROOT_DIR, p))),
+  ...walkSourceFiles('js'),
+  ...walkSourceFiles('css'),
+  ...walkSourceFiles('scripts'),
+];
+const oversizedFiles = [];
+for (const rel of auditedSourceFiles) {
+  if (GENERATED_ALLOWLIST.some(re => re.test(rel))) continue;
+  const lineCount = readFileSync(join(ROOT_DIR, rel), 'utf8').split('\n').length;
+  if (lineCount > MAX_SOURCE_LINES) {
+    oversizedFiles.push(`${rel} (${lineCount} LOC)`);
+  }
+}
+check(
+  `All ${auditedSourceFiles.length} non-generated source files are <= ${MAX_SOURCE_LINES} LOC` +
+    (oversizedFiles.length ? ` — offending: ${oversizedFiles.join(', ')}` : ''),
+  oversizedFiles.length === 0
+);
 
 console.log('\n----------------------------------------');
 if (failed) {
