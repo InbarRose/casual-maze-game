@@ -5,6 +5,7 @@
 
 import { TILES, LAYERS, ENTITY_TYPES } from '../../core/constants.js';
 import { PREFABS, stampPrefab, getCustomPrefab } from '../prefabs.js';
+import { applySuggestedPortalArchitecture } from '../inspector/architecture-assistant.js';
 
 export function getBrushCoordinates(canvas, centerX, centerY, size = canvas.brushSize) {
   const coords = [];
@@ -185,10 +186,14 @@ export function applyToolAt(canvas, gridX, gridY, shouldRender = true) {
   if (canvas.selectedEntity) {
     if (canvas.selectedEntity === 'spawn') {
       canvas.level.spawn = { x: gridX, y: gridY, elevation: canvas.activeLayer === LAYERS.OVERHEAD ? 1 : 0 };
+      const suggestion = applySuggestedPortalArchitecture(canvas.level, canvas.level.spawn, 'spawn');
+      canvas.onArchitectureSuggested?.({ kind: 'spawn', x: gridX, y: gridY, suggestion });
     } else if (canvas.selectedEntity === 'test_spawn') {
       canvas.level.testSpawn = { x: gridX, y: gridY, elevation: canvas.activeLayer === LAYERS.OVERHEAD ? 1 : 0 };
     } else if (canvas.selectedEntity === 'exit') {
       canvas.level.exit = { x: gridX, y: gridY };
+      const suggestion = applySuggestedPortalArchitecture(canvas.level, canvas.level.exit, 'exit');
+      canvas.onArchitectureSuggested?.({ kind: 'exit', x: gridX, y: gridY, suggestion });
     } else if (
       canvas.selectedEntity.startsWith('key') ||
       canvas.selectedEntity.startsWith('door') ||

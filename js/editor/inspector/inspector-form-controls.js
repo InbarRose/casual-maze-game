@@ -11,6 +11,7 @@ import {
   INTERACT_APPROACHES,
   formatXYZ,
 } from '../../core/constants.js';
+import { applySuggestedPortalArchitecture } from './architecture-assistant.js';
 
 export function createStyleSelectorRow(inspector, label, currentStyle, stylePresets, onSelect) {
   const row = document.createElement('div');
@@ -381,22 +382,7 @@ export function applySmartArchitectureSuggestion(inspector, entity, kind, contai
   const level = inspector.levelRef;
   if (!level) return;
 
-  const ground = level.layers?.ground || [];
-  const entities = level.entities || [];
-  const isWall = (x, y) => ground[y]?.[x] === TILES.WALL || ground[y]?.[x] === TILES.SECRET_WALL;
-
-  const hasNorthWall = isWall(entity.x, entity.y - 1);
-  const hasClashOnNorth = entities.some(e => (e.x === entity.x && e.y === entity.y - 1) || (e.x === entity.x && e.y === entity.y && e.id !== entity.id));
-
-  if (hasNorthWall && !hasClashOnNorth) {
-    // Clean North wall available -> Wall Doorway / Archway
-    entity.wallDirection = 'north';
-    entity.style = kind === 'spawn' ? 'wall_doorway' : 'wall_archway';
-  } else {
-    // Surrounded by open air or wall face occupied -> Freestanding
-    entity.wallDirection = 'none';
-    entity.style = kind === 'spawn' ? 'stairs_down' : 'portal';
-  }
+  applySuggestedPortalArchitecture(level, entity, kind);
 
   // Refresh UI controls
   const wallDirSelect = container.querySelector('#entity-wall-direction');

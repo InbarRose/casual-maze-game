@@ -32,6 +32,7 @@ export class EditorCanvas {
     onObjectMoved,
     onTargetTilePicked,
     onHoverCoord,
+    onArchitectureSuggested,
   }) {
     this.canvas = canvas;
     this.ctx = canvas.getContext('2d');
@@ -42,6 +43,7 @@ export class EditorCanvas {
     this.onObjectMoved = onObjectMoved;
     this.onTargetTilePicked = onTargetTilePicked;
     this.onHoverCoord = onHoverCoord;
+    this.onArchitectureSuggested = onArchitectureSuggested;
 
     // View state
     this.activeLayer = LAYERS.GROUND;
