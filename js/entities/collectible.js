@@ -24,6 +24,9 @@ export class Collectible {
     this.color = config.color || (this.itemType === 'gem' ? '#f43f5e' : (this.itemType === 'torch' ? '#f97316' : (this.itemType === 'relic' ? '#a855f7' : '#fbbf24')));
     this.isCarriable = config.isCarriable !== undefined ? !!config.isCarriable : (this.itemType === 'torch');
     this.isCollected = !!config.isCollected;
+    this.concealed = Boolean(config.concealed);
+    this.revealed = config.revealed !== undefined ? Boolean(config.revealed) : !this.concealed;
+    this.clueText = config.clueText || 'A faint shimmer catches your eye in a nearby corner...';
 
     // Animation bobbing and sparkle timers
     this.bobTimer = Math.random() * Math.PI * 2;
@@ -52,6 +55,7 @@ export class Collectible {
    * @returns {{ id: string, name: string, itemType: string, scoreValue: number, isCarriable: boolean, color: string }}
    */
   collect(player) {
+    this.revealed = true;
     this.isCollected = true;
     if (player && typeof player.addScore === 'function') {
       player.addScore(this.scoreValue);
@@ -94,7 +98,7 @@ export class Collectible {
    * @param {string} [perspective='topdown']
    */
   render(ctx, screenX, screenY, tileSize, perspective = 'topdown') {
-    if (this.isCollected) return;
+    if (this.isCollected || (this.concealed && !this.revealed)) return;
 
     const bob = Math.sin(this.bobTimer) * (tileSize * 0.08);
     const pulse = Math.sin(this.bobTimer * 1.5) * 0.15 + 0.85;

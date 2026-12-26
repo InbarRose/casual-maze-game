@@ -4,6 +4,13 @@ This document tracks project milestones, current release status, active developm
 
 ---
 
+### Active Milestone: `v1.41.1` — Wave 7B: Concealed Floor-Corner Items & Secret Bonus Vaults (Completed & Verified)
+
+- [x] **Concealed Corner Bonus Items (`BL-198`, `GAP-04`)**: Added `concealed`/`revealed`/`clueText` support on `Collectible` (invisible until adjacent discovery emits `secret:clue` + sparkle FX) and deployed 3 concealed relics in `L4, L12, L24` via per-level packages.
+- [x] **Unlockable Secret Bonus Vaults (`BL-198`, `GAP-04`)**: Added `js/levels/secret-levels.js` (`secret_vault_1`, `secret_vault_2` — both 100% valid, 3D, 0 dead 4×4, 81–85% inertia), wired into `LevelLoader` and Hub UI (`index.html`, `hub-page.js`), with automated tests in `secret-bonus-levels.test.mjs`.
+
+---
+
 ### Active Milestone: `v1.41.0` — Wave 7A: Blueprint Tile Tooltip & Editor Architecture Assistant (Completed & Verified)
 
 - [x] **Top-Down Blueprint Interactive Tile Tooltip (`BL-197`, `GAP-03`)**: Added `js/ui/blueprint-tooltip.js` wired into `js/pages/maze/maze-hud-and-feed.js` and `css/game/hud-and-layout.css`, active strictly in `'topdown'` mode with secret-wall masking and concealed-item protection.

@@ -2697,6 +2697,20 @@ export const CAMPAIGN_CH1_LEVELS = Object.freeze([
         "x": 17,
         "y": 10,
         "elevation": 0
+      },
+      {
+        "id": "concealed_corner_4",
+        "type": "collectible",
+        "itemType": "relic",
+        "name": "Hidden Signet Shard",
+        "scoreValue": 250,
+        "color": "#fde047",
+        "concealed": true,
+        "clueText": "Warm dust glints faintly in a quiet stone corner.",
+        "x": 1,
+        "y": 1,
+        "z": 0,
+        "elevation": 0
       }
     ],
     "packageSource": "level_4"

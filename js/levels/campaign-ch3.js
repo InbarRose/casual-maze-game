@@ -2896,6 +2896,20 @@ export const CAMPAIGN_CH3_LEVELS = Object.freeze([
         "x": 18,
         "y": 1,
         "elevation": 0
+      },
+      {
+        "id": "concealed_corner_12",
+        "type": "collectible",
+        "itemType": "relic",
+        "name": "Clockwork Whisper Gear",
+        "scoreValue": 250,
+        "color": "#fde047",
+        "concealed": true,
+        "clueText": "A brass tick echoes softly beneath the corner flagstones.",
+        "x": 1,
+        "y": 2,
+        "z": 0,
+        "elevation": 0
       }
     ],
     "packageSource": "level_12"

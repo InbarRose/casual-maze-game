@@ -181,13 +181,13 @@
     "parSteps": 68,
     "parTime": 40,
     "version": 1,
-    "hash": "2ec8785b7091687d66d2c9f106ae1842c1c68d2439fd0b90f33c4b91ecbc1314",
-    "size": 11616,
+    "hash": "9d9bfc570ccfd0e68ea9bdf9ca1dc3e394dbe660155d5fe359794c66e409f7ec",
+    "size": 11966,
     "dimensions": {
       "width": 19,
       "height": 17
     },
-    "entityCount": 15,
+    "entityCount": 16,
     "hasMultiRoom": false,
     "exitCount": 1
   },
@@ -349,13 +349,13 @@
     "parSteps": 78,
     "parTime": 48,
     "version": 1,
-    "hash": "cc0bdab35edfae604e23a83073f9d452fa993d0a961260ccf38cdbd51e4b02dd",
-    "size": 11354,
+    "hash": "6a6fc86440585a0b1cdf3d1dd3f3df6da3a86b956c1e4e5991afd04b57daaa94",
+    "size": 11716,
     "dimensions": {
       "width": 19,
       "height": 17
     },
-    "entityCount": 9,
+    "entityCount": 10,
     "hasMultiRoom": false,
     "exitCount": 1
   },
@@ -601,13 +601,13 @@
     "parSteps": 82,
     "parTime": 52,
     "version": 1,
-    "hash": "5f512c37f46971ac812f688adface810cb3ba62acc6352b6ade6543762b78830",
-    "size": 13876,
+    "hash": "169b1d8ba0163035e1647168ee7b48472522d4e307227749ae2229a3ec3d1342",
+    "size": 14232,
     "dimensions": {
       "width": 21,
       "height": 19
     },
-    "entityCount": 12,
+    "entityCount": 13,
     "hasMultiRoom": false,
     "exitCount": 1
   },
