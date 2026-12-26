@@ -134,6 +134,16 @@ export class SettingsModal {
       };
     }
 
+    // Atmospheric Weather Particles Toggle (BL-172)
+    const weatherToggle = this.modalEl.querySelector('#setting-weather-particles');
+    if (weatherToggle) {
+      weatherToggle.onchange = () => {
+        const enabled = weatherToggle.checked;
+        StorageManager.setSetting('weatherParticles', enabled);
+        globalEvents.emit('weather:toggled', { enabled });
+      };
+    }
+
     // Note & Lore Presentation Mode (BL-81)
     const noteModeSelect = this.modalEl.querySelector('#setting-note-mode-select');
     if (noteModeSelect) {
@@ -400,6 +410,7 @@ export class SettingsModal {
     const perspSelect = this.modalEl.querySelector('#setting-perspective-select');
     const smoothRotToggle = this.modalEl.querySelector('#setting-smooth-rotation');
     const contrastToggle = this.modalEl.querySelector('#setting-high-contrast');
+    const weatherToggle = this.modalEl.querySelector('#setting-weather-particles');
     const noteModeSelect = this.modalEl.querySelector('#setting-note-mode-select');
     const hotkeysToggleEl = this.modalEl.querySelector('#setting-hotkeys-toggle');
     const simpleModeCbEl = this.modalEl.querySelector('#setting-simple-mode');
@@ -413,6 +424,7 @@ export class SettingsModal {
     if (bgmLabel) bgmLabel.textContent = `${volBgm}%`;
     if (perspSelect) perspSelect.value = perspective;
     if (smoothRotToggle) smoothRotToggle.checked = smoothRot;
+    if (weatherToggle) weatherToggle.checked = StorageManager.getSetting('weatherParticles', true) !== false;
 
     if (noteModeSelect) noteModeSelect.value = noteMode;
     if (hotkeysToggleEl) hotkeysToggleEl.checked = effectiveHotkeys;

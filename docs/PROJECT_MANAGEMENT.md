@@ -4,6 +4,15 @@ This document tracks project milestones, current release status, active developm
 
 ---
 
+### Active Milestone: `v1.43.0` — Wave 8: Biome Reverb Acoustics, Weather Particles & Branching Dialogue (Completed & Verified)
+
+- [x] **Procedural Web Audio Biome Reverb (`BL-171`, `GAP-07`, `ADR-0067`)**: Added `js/ui/audio/audio-reverb.js` with deterministic stereo decaying noise impulse responses across 5 biomes (`dungeon`, `temple`, `glacial`, `jungle`, `magma`) wired into `audio-ambience.js`.
+- [x] **Toggleable Canvas Weather Particles (`BL-172`, `GAP-07`, `ADR-0067`)**: Added `js/engine/render/weather-particles.js` (capped `<= 28` particles, alpha `<= 0.38`, suppressed in `'topdown'` and `prefers-reduced-motion`) wired into `renderer.js` and `#setting-weather-particles` in Settings Modal.
+- [x] **Multi-Branch NPC / Lectern Dialogue Nodes (`BL-173`, `GAP-07`, `ADR-0067`)**: Added `js/ui/dialogue-tree.js` (`DialogueTreeSession`) wired into `openInspectModal` and `openLoreCard` in `js/pages/maze/maze-modals.js` with full linear-note backward compatibility.
+- [x] **All Actionable Remediation Waves Complete**: All 12 discrepancies (`DISC-01`–`DISC-12`) and 7 actionable gaps (`GAP-01`–`GAP-07`) resolved; `BL-202` (`GAP-08`) remains explicitly deferred to `v2.0.0`.
+
+---
+
 ### Active Milestone: `v1.42.0` — Wave 7C: Universal `.cmg.json` Bundles & Multi-Room Story Authoring (Completed & Verified)
 
 - [x] **Universal `.cmg.json` Bundle Codec (`BL-144`, `GAP-02`, `ADR-0066`)**: Added `js/editor/bundle-codec.js` (pure-JS FNV-1a 64-bit checksummed `cmg.level.bundle` export/import), extended `JsonExporter` with backward-compatible legacy `.json` support, added `#btn-export-bundle` and `accept=".json,.cmg.json"` in `editor.html`, and added `tests/unit/editor/bundle-codec.test.mjs`.

@@ -15,6 +15,7 @@ import '../unit/engine/perspective-renderer.test.mjs';
 import '../unit/engine/depth-sorting.test.mjs';
 import '../unit/renderer/vector-rendering.test.mjs';
 import '../unit/renderer/particles-lighting.test.mjs';
+import '../unit/renderer/weather-particles.test.mjs';
 import '../unit/engine/solver.test.mjs';
 import '../unit/engine/replay-player.test.mjs';
 import '../unit/engine/click-to-move-and-hotkeys.test.mjs';

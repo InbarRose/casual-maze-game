@@ -8,6 +8,53 @@ import { globalEvents } from '../../core/events.js';
 import { getKeyColorblindShape } from '../../core/constants.js';
 import { getFeedbackModal } from '../../ui/app-header.js';
 import { audioFX } from '../../ui/audio-fx.js';
+import { hasBranchingDialogue, createDialogueSession } from '../../ui/dialogue-tree.js';
+
+function renderDialogueChoices(containerParent, anchorEl, data, bodyEl, responseEl) {
+  if (!containerParent) return;
+  let choicesBox = containerParent.querySelector('.dialogue-choices');
+  if (choicesBox) choicesBox.remove();
+  if (!hasBranchingDialogue(data)) return;
+
+  const session = createDialogueSession(data);
+  choicesBox = document.createElement('div');
+  choicesBox.className = 'dialogue-choices';
+  choicesBox.style.cssText = 'display:flex;flex-direction:column;gap:0.4rem;margin-top:0.65rem;';
+
+  const renderStep = () => {
+    choicesBox.innerHTML = '';
+    const node = session.getCurrentNode();
+    if (node && bodyEl) bodyEl.textContent = node.text || bodyEl.textContent;
+    const choices = session.getChoices();
+    if (choices.length === 0) {
+      choicesBox.remove();
+      return;
+    }
+    choices.forEach((choice, idx) => {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'btn btn-secondary btn-sm dialogue-choice-btn';
+      btn.style.cssText = 'text-align:left;justify-content:flex-start;font-size:0.8rem;';
+      btn.textContent = `▸ ${choice.label}`;
+      btn.addEventListener('click', () => {
+        const res = session.selectChoice(idx);
+        if (responseEl && res.responseText) {
+          responseEl.textContent = `"${res.responseText}"`;
+          responseEl.style.display = 'block';
+        }
+        renderStep();
+      });
+      choicesBox.appendChild(btn);
+    });
+  };
+
+  if (anchorEl && anchorEl.parentNode) {
+    anchorEl.parentNode.insertBefore(choicesBox, anchorEl.nextSibling);
+  } else {
+    containerParent.appendChild(choicesBox);
+  }
+  renderStep();
+}
 
 export function createMazeModalsController(ctx) {
   // Inspection Dialog Elements & Logic
@@ -27,6 +74,7 @@ export function createMazeModalsController(ctx) {
     if (inspectMetaEl) inspectMetaEl.textContent = `Facing ${data.facing || 'wall'} • ${data.author || 'Artisan'}`;
     if (inspectTextEl) inspectTextEl.textContent = data.text || '';
     if (inspectResponseEl) inspectResponseEl.textContent = data.response ? `"${data.response}"` : '';
+    renderDialogueChoices(inspectModal, inspectResponseEl || inspectTextEl, data, inspectTextEl, inspectResponseEl);
     inspectModal.classList.add('active');
     ctx.setViewObscured(true, 'inspect_modal');
   }
@@ -75,6 +123,7 @@ export function createMazeModalsController(ctx) {
         hudLoreResponse.style.display = 'none';
       }
     }
+    renderDialogueChoices(hudLoreCard, hudLoreResponse || hudLoreBody, data, hudLoreBody, hudLoreResponse);
     loreCardOpenedAtSteps = window.gameLoop ? (window.gameLoop.steps ?? window.gameLoop.player?.stepsTaken ?? 0) : 0;
     hudLoreCard.classList.remove('hidden');
   }

@@ -128,6 +128,18 @@ export function ensureSettingsDom(modalInstance) {
             </label>
           </div>
 
+          <!-- Atmospheric Weather Particles (BL-172) -->
+          <div style="display: flex; align-items: center; justify-content: space-between; margin-top: 0.8rem;">
+            <div>
+              <div style="font-size: 0.85rem; font-weight: 600;">Weather Particles</div>
+              <div style="font-size: 0.75rem; color: var(--text-muted);">Subtle snow, embers, spores &amp; dust (respects reduced motion)</div>
+            </div>
+            <label class="switch">
+              <input type="checkbox" id="setting-weather-particles" checked />
+              <span class="slider"></span>
+            </label>
+          </div>
+
           <!-- Note & Lore Presentation Mode (BL-81) -->
           <div style="display: flex; align-items: center; justify-content: space-between; margin-top: 0.8rem; padding-top: 0.75rem; border-top: 1px solid rgba(255,255,255,0.06);">
             <div>

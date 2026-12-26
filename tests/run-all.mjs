@@ -37,6 +37,7 @@ import './unit/engine/perspective-renderer.test.mjs';
 import './unit/engine/depth-sorting.test.mjs';
 import './unit/renderer/vector-rendering.test.mjs';
 import './unit/renderer/particles-lighting.test.mjs';
+import './unit/renderer/weather-particles.test.mjs';
 import './unit/engine/solver.test.mjs';
 import './unit/engine/replay-player.test.mjs';
 import './unit/engine/click-to-move-and-hotkeys.test.mjs';
@@ -145,6 +146,8 @@ import './integration/journeys/multi-room-dungeon.journey.test.mjs';
 // 9. Modern UI & Audio Engine Subsystem Unit Tests
 import './unit/ui/audio-fx.test.mjs';
 import './unit/ui/audio-ambience.test.mjs';
+import './unit/ui/audio-reverb.test.mjs';
+import './unit/ui/dialogue-tree.test.mjs';
 import './unit/ui/game-menu.test.mjs';
 import './unit/ui/app-header.test.mjs';
 import './unit/ui/touch-controls.test.mjs';

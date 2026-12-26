@@ -8,6 +8,8 @@ import { run } from '../harness/index.mjs';
 // UI
 import '../unit/ui/audio-fx.test.mjs';
 import '../unit/ui/audio-ambience.test.mjs';
+import '../unit/ui/audio-reverb.test.mjs';
+import '../unit/ui/dialogue-tree.test.mjs';
 import '../unit/ui/game-menu.test.mjs';
 import '../unit/ui/app-header.test.mjs';
 import '../unit/ui/hero-ambient-canvas.test.mjs';

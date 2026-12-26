@@ -52,9 +52,9 @@ This document records the honest, calibrated baseline evaluations for all **19 p
   * `BL-198` (`CMP-14`): Concealed invisible floor-corner bonus items + 2 unlockable secret bonus levels — **Done**.
   * `BL-144` (`CMP-08`, `CMP-09`, `CMP-13`): Universal `.cmg.json` level bundle export/import with FNV-1a checksum — **Done**.
   * `BL-49` (`CMP-08`): Multi-room Story authoring bar inside Map Editor — **Done**.
-* **Wave 8 Targets (Atmospheric & Narrative Polish)**:
-  * `BL-171` (`CMP-12`): Procedural Web Audio biome reverb/echo convolution node.
-  * `BL-172` (`CMP-02`, `CMP-15`): Toggleable canvas weather particles obeying ADR-0064 decor cap and `prefers-reduced-motion`.
-  * `BL-173` (`CMP-07`): Multi-branch NPC/lectern dialogue nodes.
+* **Wave 8 Completed (`v1.43.0`, `ADR-0067`)**:
+  * `BL-171` (`CMP-12`): Procedural Web Audio biome reverb/echo convolution node — **Done**.
+  * `BL-172` (`CMP-02`, `CMP-15`): Toggleable canvas weather particles obeying ADR-0064 decor cap and `prefers-reduced-motion` — **Done**.
+  * `BL-173` (`CMP-07`): Multi-branch NPC/lectern dialogue nodes — **Done**.
 * **Deferred (`v2.0.0`)**:
   * `BL-202` (`CMP-11`): Walkable jungle treetop canopies & negative-Z basements.
