@@ -43,7 +43,8 @@ describe('Defect Regression > GitHub Issues #89, #90, and #91', () => {
 
   it('Issue #91: verifies settings modal and footer strip display Q/C camera rotation shortcuts', () => {
     const settingsPath = path.resolve('js/ui/settings-modal.js');
-    const settingsContent = fs.readFileSync(settingsPath, 'utf8');
+    const settingsTemplatePath = path.resolve('js/ui/settings/settings-template.js');
+    const settingsContent = fs.readFileSync(settingsPath, 'utf8') + '\n' + fs.readFileSync(settingsTemplatePath, 'utf8');
     assert(settingsContent.includes('[Q/C]'), 'Settings modal mentions [Q/C] camera rotation');
     assert(settingsContent.includes('Allow Q/C (Rotate)'), 'Settings hotkey toggle mentions Q/C');
     assert(/Q<\/kbd>\s*\/\s*<kbd[^>]*>C<\/kbd>\s*:\s*Rotate Camera 90°/.test(settingsContent), 'Settings table displays Q/C');
