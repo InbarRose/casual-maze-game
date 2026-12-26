@@ -133,6 +133,11 @@ export class EditorUI {
       onEntityClick: (entity) => {
         this.inspector.open(entity, this.level);
       },
+      onArchitectureSuggested: ({ suggestion }) => {
+        if (suggestion?.reason) {
+          this.showToast(suggestion.reason, suggestion.hasClash ? 'warning' : 'info');
+        }
+      },
       onObjectMoved: (type, ref, fromX, fromY, toX, toY, targetZ) => {
         this.pushHistory();
         this.autoSave();
