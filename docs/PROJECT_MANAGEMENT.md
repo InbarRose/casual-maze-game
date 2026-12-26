@@ -1072,6 +1072,7 @@ This document tracks project milestones, current release status, active developm
   - Refactor procedural entity switch/case blocks into object-oriented classes (`KeyEntity`, `DoorEntity`, `LeverEntity`, `PedestalEntity`, `HazardEntity`) implementing an explicit `Interactable` / `Collidable` contract (`canInteract()`, `onInteract()`, `onCollide()`, `getPrompt()`).
   - Upholds Open/Closed Principle: new entity types can be added without mutating core engine files.
 - [x] **Editor Studio Modularization (`BL-58`, `BL-132`, `v1.39.0`)**: Split `editor-canvas.js` (1,868 → 669 LOC) and `editor-ui.js` (1,504 → 311 LOC) into acyclic submodules under `js/editor/canvas/` and `js/editor/ui/`.
+- [x] **Validator & Inspector Modularization (`BL-135`, `BL-137`, `v1.39.1`)**: Split `level-validator.js` (1,076 → 616 LOC) and `entity-inspector.js` (957 → 271 LOC) into acyclic submodules under `js/editor/validator/` and `js/editor/inspector/`.
   - Split `js/editor/editor-ui.js` (1,800+ lines) into cohesive controllers: `ToolbarController`, `ProjectModalManager`, `DiagnosticsController`, and `EditorShortcutHandler`.
 - [ ] **Clean Input Handling & Command Pattern (`BL-59`)**:
   - Extract input listeners from `GameLoop` and HTML pages into a standalone `InputManager` emitting semantic `GameCommand` objects (`MoveCommand`, `InteractCommand`, `RotateCommand`).
