@@ -105,5 +105,23 @@ describe('Levels > Ground-Truth Empirical Level Scoring Framework & Rubric v5.0.
 
     assert(minOverhauledScore >= 40.00, `Minimum level score (${minOverhauledScore}) reflects B- tier graduation`);
     assert(maxOverhauledScore <= 60.00, `Maximum level score (${maxOverhauledScore}) reflects commercial indie standard within B tier`);
+
+    // Wave 6 (BL-195, DISC-06): No stale contradictions & individualized live-telemetry scores
+    assert(!content.includes('27 unoverhauled'), 'No stale "27 unoverhauled" contradiction');
+    assert(!content.includes('< 50% Ceiling'), 'No stale "< 50% Ceiling" contradiction');
+    const distinctScores = new Set(tableLines.map(r => r.split('|')[17].match(/([0-9]+\.[0-9]+)/)[1]));
+    assert(distinctScores.size >= 15, `At least 15 distinct individualized level scores (got ${distinctScores.size})`);
+  });
+
+  it('verifies Component Audit Rubric & Register v2.0.0 calibration and factual accuracy (BL-195, DISC-07)', () => {
+    const rubric = fs.readFileSync(path.join(rootDir, 'docs', 'COMPONENT_AUDIT_RUBRIC.md'), 'utf8');
+    assert(rubric.includes('2.0.0'), 'Component rubric defines Version 2.0.0');
+    assert(rubric.includes('5 (MSP)'), 'Component rubric anchors Score 5 to MSP');
+    assert(rubric.includes('10 (AAA)'), 'Component rubric anchors Score 10 to AAA');
+
+    const register = fs.readFileSync(path.join(rootDir, 'docs', 'COMPONENT_SCORING_REGISTER.md'), 'utf8');
+    assert(register.includes('v2.0.0'), 'Component register uses Rubric v2.0.0');
+    assert(!register.includes('X / 32 Levels Conquered'), 'Component register removes stale 32-level counter');
+    assert(register.includes('**CMP-08**') && register.includes('**Open**: Multi-room authoring (`BL-49`)'), 'CMP-08 marks BL-49 honestly as Open');
   });
 });
