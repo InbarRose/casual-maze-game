@@ -8,14 +8,15 @@
 
 import { GameLoop } from './game-loop.js';
 import { ENTITY_TYPES } from '../core/constants.js';
-
-export const REPLAY_STATES = Object.freeze({
-  IDLE: 'IDLE',
-  PLAYING: 'PLAYING',
-  PAUSED: 'PAUSED',
-  COMPLETED: 'COMPLETED',
-});
-
+import {
+  REPLAY_STATES,
+  initReplayGameLoop,
+  executeReplayAction,
+  stepReplayForward,
+  stepReplayBackward,
+  seekReplayTo,
+} from './replay/replay-action-executor.js';
+export { REPLAY_STATES };
 export class ReplayPlayer {
   /**
    * @param {object} options
@@ -81,40 +82,7 @@ export class ReplayPlayer {
    * Initialize internal GameLoop instance
    * @private
    */
-  _initGameLoop() {
-    if (this.gameLoop) {
-      this.gameLoop.destroy();
-      this.gameLoop = null;
-    }
-
-    if (!this.canvas || !this.level) return;
-
-    // Never default minimap to this.canvas! Minimap constructor modifies canvas.width & height to 180,
-    // which mutates the main viewport resolution and overwrites the main render with the radar.
-    const minimap = this.minimapCanvas || null;
-    this.gameLoop = new GameLoop({
-      mainCanvas: this.canvas,
-      minimapCanvas: minimap,
-      level: JSON.parse(JSON.stringify(this.level)),
-      uiCallbacks: this.uiCallbacks || {},
-    });
-
-    // Calibrate camera viewport bounds to main canvas size
-    if (this.gameLoop.camera && this.canvas.width && this.canvas.height) {
-      this.gameLoop.camera.resize(this.canvas.width, this.canvas.height);
-    }
-
-    // Start renderer and initial paint
-    if (typeof requestAnimationFrame !== 'undefined') {
-      this.gameLoop.start();
-    } else {
-      this.gameLoop.isRunning = true;
-    }
-    if (this.gameLoop.renderer && typeof this.gameLoop.renderer.render === 'function') {
-      this.gameLoop.render();
-    }
-  }
-
+  _initGameLoop() { return initReplayGameLoop(this); }
   /**
    * Transition playback state
    * @private
@@ -275,120 +243,7 @@ export class ReplayPlayer {
    * @private
    * @param {object} action
    */
-  _executeAction(action) {
-    if (!this.gameLoop || !action) return;
-
-    const ts = this.gameLoop.tileSize || 36;
-
-    // Determine movement direction and cardinal orientation (BL-116)
-    let facing = null;
-    if (action.to && (action.from || this.gameLoop.player.gridX !== undefined)) {
-      const fromX = action.from?.x ?? this.gameLoop.player.gridX;
-      const fromY = action.from?.y ?? this.gameLoop.player.gridY;
-      const dx = action.to.x - fromX;
-      const dy = action.to.y - fromY;
-      if (dx > 0) facing = 'east';
-      else if (dx < 0) facing = 'west';
-      else if (dy > 0) facing = 'south';
-      else if (dy < 0) facing = 'north';
-    }
-    if (!facing && action.direction && action.direction !== 'none') {
-      const map = {
-        up: 'north',
-        down: 'south',
-        left: 'west',
-        right: 'east',
-        north: 'north',
-        south: 'south',
-        east: 'east',
-        west: 'west',
-      };
-      facing = map[String(action.direction).toLowerCase()] || null;
-    }
-
-    if (action.action === 'teleport' || action.isWarp) {
-      this.gameLoop.player.gridX = action.to.x;
-      this.gameLoop.player.gridY = action.to.y;
-      this.gameLoop.player.elevation = action.to.elevation || 0;
-      this.gameLoop.player.worldX = action.to.x * ts + ts / 2;
-      this.gameLoop.player.worldY = action.to.y * ts + ts / 2;
-      this.gameLoop.player.isMoving = false;
-      this.gameLoop.player.moveProgress = 0;
-      if (action.direction && action.direction !== 'none') {
-        this.gameLoop.player.facing = action.direction;
-      } else if (facing) {
-        if (typeof this.gameLoop.player.setFacing === 'function') {
-          this.gameLoop.player.setFacing(facing);
-        } else {
-          this.gameLoop.player.facing = facing;
-        }
-      }
-      this.gameLoop.handleCellArrival();
-    } else if (action.action === 'move') {
-      // Auto-unlock puzzle gate if encountering one during playback
-      const targetPuzzle = this.gameLoop.entities.find(
-        e => e.type === ENTITY_TYPES.PUZZLE_GATE && e.x === action.to.x && e.y === action.to.y
-      );
-      if (targetPuzzle && !targetPuzzle.isUnlocked) {
-        targetPuzzle.unlock();
-      }
-
-      this.gameLoop.tryMove(action.to.x, action.to.y);
-      this.gameLoop.player.gridX = action.to.x;
-      this.gameLoop.player.gridY = action.to.y;
-      this.gameLoop.player.elevation = action.to.elevation || 0;
-      this.gameLoop.player.worldX = action.to.x * ts + ts / 2;
-      this.gameLoop.player.worldY = action.to.y * ts + ts / 2;
-      this.gameLoop.player.isMoving = false;
-      this.gameLoop.player.moveProgress = 0;
-      if (action.direction && action.direction !== 'none') {
-        this.gameLoop.player.facing = action.direction;
-      } else if (facing) {
-        if (typeof this.gameLoop.player.setFacing === 'function') {
-          this.gameLoop.player.setFacing(facing);
-        } else {
-          this.gameLoop.player.facing = facing;
-        }
-      }
-      // Animate walking stride cadence via pulseTimer
-      this.gameLoop.player.pulseTimer = (this.gameLoop.player.pulseTimer || 0) + 0.45;
-      this.gameLoop.handleCellArrival();
-    } else if (action.action === 'rotate') {
-      if (this.gameLoop.camera) {
-        const targetAngle = action.toAngle !== undefined ? action.toAngle : action.angle;
-        if (targetAngle !== undefined) {
-          this.gameLoop.camera.setRotation(targetAngle, true);
-        } else if (action.direction === 'left' || action.direction === 'ccw') {
-          this.gameLoop.rotateLeft();
-        } else {
-          this.gameLoop.rotateRight();
-        }
-      }
-    } else if (action.action === 'interact') {
-      if (action.target === 'lever') {
-        const lever = this.gameLoop.entities.find(e => e.type === 'lever' && (action.leverId ? e.id === action.leverId : (e.x === action.x && e.y === action.y)));
-        if (lever) {
-          lever.toggle(this.gameLoop.level);
-        }
-      } else {
-        this.gameLoop.handleManualInteract();
-      }
-    }
-
-    if (this.gameLoop.camera) {
-      this.gameLoop.camera.snapTo(
-        this.gameLoop.player.worldX,
-        this.gameLoop.player.worldY,
-        this.gameLoop.level.dimensions.width,
-        this.gameLoop.level.dimensions.height
-      );
-    }
-
-    this.gameLoop.update(0.016);
-    if (this.gameLoop.render) {
-      this.gameLoop.render();
-    }
-  }
+  _executeAction(action) { return executeReplayAction(this, action); }
 
   /**
    * Set perspective mode ('angled' | 'topdown')
@@ -404,20 +259,6 @@ export class ReplayPlayer {
   }
 
   /**
-   * Toggle between 2.5D angled and top-down blueprint view
-   * @returns {'angled'|'topdown'}
-   */
-  togglePerspective() {
-    if (this.gameLoop?.renderer) {
-      const current = this.gameLoop.renderer.perspective || 'angled';
-      const next = current === 'angled' ? 'topdown' : 'angled';
-      this.setPerspective(next);
-      return next;
-    }
-    return 'angled';
-  }
-
-  /**
    * Get current perspective mode
    * @returns {'angled'|'topdown'}
    */
@@ -429,66 +270,18 @@ export class ReplayPlayer {
    * Advance one step forward
    * @returns {boolean} Whether step was executed
    */
-  stepForward() {
-    if (!this.replay || this.currentStep >= this.totalSteps) {
-      this.pause();
-      this._setState(REPLAY_STATES.COMPLETED);
-      return false;
-    }
-
-    const action = this.replay.actions[this.currentStep];
-    this.currentStep++;
-    this._executeAction(action);
-    this._notifyStep();
-
-    if (this.currentStep >= this.totalSteps) {
-      this._setState(REPLAY_STATES.COMPLETED);
-      if (this.isLooping) {
-        if (this._loopTimer) clearTimeout(this._loopTimer);
-        this._loopTimer = setTimeout(() => {
-          if (this.isLooping && this.state === REPLAY_STATES.COMPLETED) {
-            this.restart();
-            this.play();
-          }
-        }, 900);
-      } else {
-        this.pause();
-      }
-    }
-
-    return true;
-  }
+  stepForward() { return stepReplayForward(this); }
 
   /**
    * Step backward one step
    */
-  stepBackward() {
-    if (this.currentStep <= 0) return;
-    this.seekTo(this.currentStep - 1);
-  }
+  stepBackward() { return stepReplayBackward(this); }
 
   /**
    * Seek to arbitrary step index
    * @param {number} targetIndex
    */
-  seekTo(targetIndex) {
-    if (!this.replay) return;
-
-    this.pause();
-    this.isSeeking = true;
-    const clamped = Math.max(0, Math.min(this.totalSteps, Math.round(targetIndex)));
-
-    // Re-initialize clean loop and fast-forward actions
-    this._initGameLoop();
-    for (let i = 0; i < clamped; i++) {
-      this._executeAction(this.replay.actions[i]);
-    }
-
-    this.currentStep = clamped;
-    this.isSeeking = false;
-    this._setState(clamped >= this.totalSteps ? REPLAY_STATES.COMPLETED : REPLAY_STATES.PAUSED);
-    this._notifyStep();
-  }
+  seekTo(targetIndex) { return seekReplayTo(this, targetIndex); }
 
   /**
    * Jump directly to final step
