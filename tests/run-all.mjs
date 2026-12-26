@@ -123,6 +123,7 @@ import './integration/campaign/chapter-8.test.mjs';
 import './integration/campaign/chapter-9.test.mjs';
 import './integration/campaign/chapter-10.test.mjs';
 import './unit/levels/wave5-verticality-and-traps.test.mjs';
+import './unit/levels/secret-bonus-levels.test.mjs';
 
 // 8. End-to-End User Journey Tests
 import './integration/journeys/tutorial-progression.journey.test.mjs';

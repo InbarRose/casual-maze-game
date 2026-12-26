@@ -6,6 +6,7 @@ import { TILES, DEFAULTS, LAYERS } from '../core/constants.js';
 import { LEVEL_SCHEMA_VERSION, validateLevelVersion } from '../core/version.js';
 import { StorageManager } from '../core/storage.js';
 import { CAMPAIGN_LEVELS, TUTORIAL_LEVELS, getStoryline, getStoryChapter, getAllStoryLevels } from './default-levels.js';
+import { getSecretLevelById } from './secret-levels.js';
 
 export class LevelLoader {
   /**
@@ -89,6 +90,13 @@ export class LevelLoader {
     } else {
       targetId = String(rawId ?? '1');
       cleanId = targetId;
+    }
+
+    // Check unlockable secret bonus levels (BL-198)
+    const secretMatch = getSecretLevelById(targetId) || (rawId ? getSecretLevelById(rawId) : null);
+    if (secretMatch) {
+      console.info(`[MazeGame:LevelLoader] Loaded secret bonus vault: "${secretMatch.id}" ("${secretMatch.title}")`);
+      return this.normalizeLevel(JSON.parse(JSON.stringify(secretMatch)));
     }
 
     // Check story level match by targetId directly (e.g. story_guardians_1)

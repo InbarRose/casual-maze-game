@@ -5,6 +5,7 @@
 
 import { StorageManager } from '../core/storage.js';
 import { CAMPAIGN_LEVELS, ALL_LEVELS } from '../levels/default-levels.js';
+import { SECRET_BONUS_LEVELS, isSecretLevelUnlocked } from '../levels/secret-levels.js';
 import { audioFX } from '../ui/audio-fx.js';
 import { initAppHeader, getSettingsModal } from '../ui/app-header.js';
 import { HeroAmbientCanvas } from '../ui/hero-ambient-canvas.js';
@@ -176,6 +177,38 @@ function renderAllProgress() {
       sunkenStatus.textContent = '🏆 3 / 3 Mastered!';
     } else {
       sunkenStatus.textContent = `★ ${sunkenVaultsCompleted} / 3 Mastered`;
+    }
+  }
+
+  // Render Unlockable Secret Bonus Vaults (BL-198)
+  const secretListEl = document.getElementById('secret-bonus-vaults-list');
+  const secretStatusEl = document.getElementById('secret-vaults-status');
+  if (secretListEl) {
+    const completedCampaign = Object.values(campaignProgress).filter(r => r && r.completed).length;
+    const secretsFound = Object.values(campaignProgress).reduce((sum, r) => sum + Number(r?.bestSecrets || 0), 0);
+    let unlockedCount = 0;
+    secretListEl.innerHTML = '';
+    for (const vault of SECRET_BONUS_LEVELS) {
+      const unlocked = isSecretLevelUnlocked(vault, { completedCampaign, secretsFound });
+      if (unlocked) unlockedCount++;
+      const el = document.createElement(unlocked ? 'a' : 'div');
+      el.className = `level-pill${unlocked ? '' : ' locked'}`;
+      el.setAttribute('data-secret-id', vault.id);
+      if (unlocked) {
+        el.href = `maze.html?id=${vault.id}`;
+        el.innerHTML = `<span class="level-number">🗝️ Bonus</span><span class="level-name">${vault.title}</span>`;
+      } else {
+        const c = vault.unlockCondition;
+        el.style.opacity = '0.55';
+        el.style.cursor = 'not-allowed';
+        el.innerHTML = `<span class="level-number">🔒 Locked</span><span class="level-name">${vault.title}</span><span class="level-status">${c.minCampaignCompleted} clears or ${c.minSecrets} secret${c.minSecrets > 1 ? 's' : ''}</span>`;
+      }
+      secretListEl.appendChild(el);
+    }
+    if (secretStatusEl) {
+      secretStatusEl.textContent = unlockedCount === SECRET_BONUS_LEVELS.length
+        ? `🏆 ${unlockedCount} / ${SECRET_BONUS_LEVELS.length} Unlocked!`
+        : `🔒 ${unlockedCount} / ${SECRET_BONUS_LEVELS.length} Unlocked`;
     }
   }
 
