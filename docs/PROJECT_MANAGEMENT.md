@@ -4,6 +4,13 @@ This document tracks project milestones, current release status, active developm
 
 ---
 
+### Active Milestone: `v1.40.2` — Wave 6: Live-Telemetry Scoring Register & Component Rubric v2.0.0 (Completed & Verified)
+
+- [x] **Live-Telemetry Level Scoring Register (`BL-195`, `DISC-06`)**: Refactored `scripts/build-scoring-register.mjs` to eliminate chapter copy-paste scores and contradictory headers; regenerated `docs/LEVEL_SCORING_REGISTER.md` with **45/53 distinct individualized scores** (`40.00–48.07 / 80.00`, avg `54.4%`, live `308` 3D elements, `7` `floor_plate` traps, `79%` avg inertia, `0` dead 4×4).
+- [x] **Component Audit Rubric & Register v2.0.0 (`BL-195`, `DISC-07`)**: Upgraded `docs/COMPONENT_AUDIT_RUBRIC.md` to column-anchored 1–10 AAA scale and honestly re-audited all 19 components in `docs/COMPONENT_SCORING_REGISTER.md` (`40.27 / 60`, `67.1%` B Tier), fixing `CMP-01`, `CMP-03`, and `CMP-08` factual errors. Added regression checks in `tests/unit/levels/level-scoring-framework.test.mjs`.
+
+---
+
 ### Active Milestone: `v1.40.1` — Wave 5B: Story Saga Rigor & Citadel `exitStyle` (Completed & Verified)
 
 - [x] **Story Saga Verticality, Inertia & Par Calibration (`BL-194`, `DISC-05`)**: Overhauled `story_guardians_1..3` (76–81% inertia, 3D=3, Par/Opt `1.21–1.25x`, 0 dead 4×4, strict gating & folios #47–#49 preserved).
