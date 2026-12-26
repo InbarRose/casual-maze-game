@@ -39,8 +39,8 @@
     "style": "portal",
     "wallDirection": "none"
   },
-  "parSteps": 54,
-  "parTime": 33,
+  "parSteps": 15,
+  "parTime": 9,
   "architectNote": "**Chapter**: Sanctum of the Four Guardians  \n**Zone**: Default  \n**Dimensions**: 15 × 15  \n**Par Steps**: 54 | **Par Time**: 33s  \n**Theme**: temple  ",
   "packageSource": "story_guardians_3",
   "package": {

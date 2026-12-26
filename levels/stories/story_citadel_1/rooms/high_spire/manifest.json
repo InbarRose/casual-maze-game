@@ -44,5 +44,6 @@
       "label": "Secret Monolith Tunnel",
       "targetLevel": "29"
     }
-  ]
+  ],
+  "exitStyle": "portal"
 }

@@ -4,6 +4,13 @@ This document tracks project milestones, current release status, active developm
 
 ---
 
+### Active Milestone: `v1.40.1` — Wave 5B: Story Saga Rigor & Citadel `exitStyle` (Completed & Verified)
+
+- [x] **Story Saga Verticality, Inertia & Par Calibration (`BL-194`, `DISC-05`)**: Overhauled `story_guardians_1..3` (76–81% inertia, 3D=3, Par/Opt `1.21–1.25x`, 0 dead 4×4, strict gating & folios #47–#49 preserved).
+- [x] **Whispering Citadel Room Rigor & Explicit `exitStyle` (`BL-194`, `BL-199` partial, `DISC-12`)**: Overhauled `courtyard` (83%/3D=3), `catacombs` (75%/3D=5), and `high_spire` (76%/3D=7) with 0 dead 4×4 and explicit `exitStyle` (`stairs`, `stairs`, `portal`). Portfolio total: **308 3D elements, 0 dead 4×4, 79% avg inertia**.
+
+---
+
 ### Active Milestone: `v1.40.0` — Wave 5A: Campaign Ch 3–9 3D Verticality & `floor_plate` Traps (Completed & Verified)
 
 - [x] **Campaign 3D Verticality Restoration (`BL-194` campaign, `DISC-05` partial)**: Added bidirectional elevated walkways (`R_E`/`R_W` or `R_S`/`R_N` + `PLATFORM`/`WALL_WALK`) directly to per-level directory packages for all 22 Ch 3–9 levels previously at 0 3D elements (36/36 Ch 2–10 levels now ≥ 3 3D elements; total 3D elements `201 → 296`; Ch 1 remains flat 2D).

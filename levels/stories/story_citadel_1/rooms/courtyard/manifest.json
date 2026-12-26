@@ -41,5 +41,6 @@
         "elevation": 0
       }
     }
-  ]
+  ],
+  "exitStyle": "stairs"
 }
