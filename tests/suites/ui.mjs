@@ -36,6 +36,7 @@ import '../unit/ui/mobile-feed-and-download.test.mjs';
 import '../unit/ui/replay-theater-and-feed.test.mjs';
 import '../unit/ui/maze-html-bootstrap.test.mjs';
 import '../unit/ui/hub-dynamic-counts.test.mjs';
+import '../unit/ui/blueprint-tooltip.test.mjs';
 
 // Platform Component Audited Suites (CMP-01 to CMP-19)
 import '../unit/components/cmp-01-app-shell.test.mjs';

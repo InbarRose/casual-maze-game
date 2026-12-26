@@ -17,5 +17,6 @@ import '../unit/editor/custom-prefabs.test.mjs';
 import '../unit/editor/diagnostic-pins-validation.test.mjs';
 import '../unit/editor/entrance-exit-clash.test.mjs';
 import '../unit/editor/editor-perspective-and-ui.test.mjs';
+import '../unit/editor/architecture-assistant.test.mjs';
 
 await run();

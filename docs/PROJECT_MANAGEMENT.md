@@ -4,6 +4,13 @@ This document tracks project milestones, current release status, active developm
 
 ---
 
+### Active Milestone: `v1.41.0` — Wave 7A: Blueprint Tile Tooltip & Editor Architecture Assistant (Completed & Verified)
+
+- [x] **Top-Down Blueprint Interactive Tile Tooltip (`BL-197`, `GAP-03`)**: Added `js/ui/blueprint-tooltip.js` wired into `js/pages/maze/maze-hud-and-feed.js` and `css/game/hud-and-layout.css`, active strictly in `'topdown'` mode with secret-wall masking and concealed-item protection.
+- [x] **Editor Spawn/Exit Architecture Suggestion Assistant (`BL-199`, `GAP-05`)**: Extracted shared `js/editor/inspector/architecture-assistant.js`, delegated `EntityInspector`'s smart suggestion to it, and wired auto-application + toast feedback on spawn/exit placement in `editor-canvas-tools.js` / `editor-ui.js`.
+
+---
+
 ### Active Milestone: `v1.40.2` — Wave 6: Live-Telemetry Scoring Register & Component Rubric v2.0.0 (Completed & Verified)
 
 - [x] **Live-Telemetry Level Scoring Register (`BL-195`, `DISC-06`)**: Refactored `scripts/build-scoring-register.mjs` to eliminate chapter copy-paste scores and contradictory headers; regenerated `docs/LEVEL_SCORING_REGISTER.md` with **45/53 distinct individualized scores** (`40.00–48.07 / 80.00`, avg `54.4%`, live `308` 3D elements, `7` `floor_plate` traps, `79%` avg inertia, `0` dead 4×4).
