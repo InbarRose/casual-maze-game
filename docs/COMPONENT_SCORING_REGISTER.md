@@ -46,12 +46,12 @@ This document records the honest, calibrated baseline evaluations for all **19 p
 
 ## 3. Granular Component Notes & Remaining Directives
 
-* **Wave 7 Targets (Core Functional Gaps)**:
-  * `BL-197` (`CMP-02`, `CMP-04`, `CMP-16`): Interactive Top-Down Blueprint hover/click tile tooltip.
-  * `BL-199` (`CMP-08`, `CMP-10`): Editor canvas auto-prompt & architecture suggestion assistant on spawn/exit placement (reusing `inspector-form-controls.js`).
-  * `BL-198` (`CMP-14`): Concealed invisible floor-corner bonus items + 2–3 unlockable secret bonus levels.
-  * `BL-144` (`CMP-08`, `CMP-09`, `CMP-13`): Universal `.cmg.json` level bundle export/import.
-  * `BL-49` (`CMP-08`): Multi-room Story authoring tab inside Map Editor.
+* **Wave 7 Completed (`v1.41.0`–`v1.42.0`, `ADR-0066`)**:
+  * `BL-197` (`CMP-02`, `CMP-04`, `CMP-16`): Interactive Top-Down Blueprint hover/click tile tooltip — **Done**.
+  * `BL-199` (`CMP-08`, `CMP-10`): Editor canvas auto-prompt & architecture suggestion assistant on spawn/exit placement — **Done**.
+  * `BL-198` (`CMP-14`): Concealed invisible floor-corner bonus items + 2 unlockable secret bonus levels — **Done**.
+  * `BL-144` (`CMP-08`, `CMP-09`, `CMP-13`): Universal `.cmg.json` level bundle export/import with FNV-1a checksum — **Done**.
+  * `BL-49` (`CMP-08`): Multi-room Story authoring bar inside Map Editor — **Done**.
 * **Wave 8 Targets (Atmospheric & Narrative Polish)**:
   * `BL-171` (`CMP-12`): Procedural Web Audio biome reverb/echo convolution node.
   * `BL-172` (`CMP-02`, `CMP-15`): Toggleable canvas weather particles obeying ADR-0064 decor cap and `prefers-reduced-motion`.

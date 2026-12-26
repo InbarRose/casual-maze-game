@@ -4,6 +4,7 @@
 
 import { TILES, LAYERS } from '../../core/constants.js';
 import { getCustomPrefabs, deleteCustomPrefab, captureLevelRegionAsPrefab } from '../prefabs.js';
+import { bindMultiRoomControls, MultiRoomManager } from './multi-room-manager.js';
 
 export function initUI(ui) {
   // 1. Level Title Input
@@ -49,6 +50,7 @@ export function initUI(ui) {
   }
 
   // 3. Layer Switcher Tabs & Floating HUD (BL-22)
+  bindMultiRoomControls(ui);
   const tabGround = document.getElementById('tab-layer-ground');
   const tabOverhead = document.getElementById('tab-layer-overhead');
   const statusLayer = document.getElementById('status-layer');
@@ -210,6 +212,7 @@ export function initUI(ui) {
   });
 
   document.getElementById('btn-export-json')?.addEventListener('click', () => {
+    MultiRoomManager.snapshotActiveRoom(ui.level, ui.activeRoomId);
     const report = LevelValidator.validate(ui.level);
     if (!report.valid) {
       console.warn('[MazeGame:Editor] Export requested on invalid level:', report.errors);
@@ -221,6 +224,13 @@ export function initUI(ui) {
     console.info('[MazeGame:Editor] Exporting level JSON to file:', ui.level.title);
     const filename = JsonExporter.exportToFile(ui.level);
     ui.showToast(`📥 Exported ${filename} (saved to Downloads folder)!`, 'success');
+  });
+
+  document.getElementById('btn-export-bundle')?.addEventListener('click', () => {
+    MultiRoomManager.snapshotActiveRoom(ui.level, ui.activeRoomId);
+    console.info('[MazeGame:Editor] Exporting universal .cmg.json bundle:', ui.level.title);
+    const filename = JsonExporter.exportBundleToFile(ui.level);
+    ui.showToast(`📦 Exported bundle ${filename} with integrity checksum!`, 'success');
   });
 
   document.getElementById('btn-copy-json')?.addEventListener('click', async () => {
@@ -235,7 +245,7 @@ export function initUI(ui) {
     ui.quickSaveProject();
   });
 
-  // Import file
+  // Import file (.json or .cmg.json universal bundle)
   const fileInput = document.getElementById('editor-file-input');
   document.getElementById('btn-import-json')?.addEventListener('click', () => fileInput?.click());
   fileInput?.addEventListener('change', async (e) => {
@@ -243,10 +253,13 @@ export function initUI(ui) {
     if (!file) return;
     try {
       console.info(`[MazeGame:Editor] Importing file "${file.name}"...`);
-      const imported = await JsonExporter.importFromFile(file);
+      const { level: imported, isBundle, bundleMeta } = await JsonExporter.importBundleFromFile(file);
       ui.loadLevel(imported);
-      console.info(`[MazeGame:Editor] File "${file.name}" imported successfully as "${imported.title}"`);
-      ui.showToast('Labyrinth loaded successfully!', 'success');
+      console.info(`[MazeGame:Editor] File "${file.name}" imported successfully as "${imported.title}" (bundle=${isBundle})`);
+      const msg = isBundle
+        ? `CMG bundle loaded (${bundleMeta?.roomCount || 1} room(s), checksum verified)!`
+        : 'Labyrinth loaded successfully!';
+      ui.showToast(msg, 'success');
     } catch (err) {
       console.error('[MazeGame:Editor] File import error:', err);
       alert(err.message);

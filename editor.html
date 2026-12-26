@@ -77,10 +77,11 @@
         </div>
 
         <div class="toolbar-group">
-          <button id="btn-import-json" class="btn btn-secondary btn-sm" title="Load Level from JSON File">📂 Import</button>
-          <input type="file" id="editor-file-input" accept=".json" style="display: none;" />
+          <button id="btn-import-json" class="btn btn-secondary btn-sm" title="Load Level (.json or .cmg.json bundle)">📂 Import</button>
+          <input type="file" id="editor-file-input" accept=".json,.cmg.json" style="display: none;" />
           <button id="btn-copy-json" class="btn btn-secondary btn-sm" title="Copy Level JSON to Clipboard">📋 Copy</button>
           <button id="btn-export-json" class="btn btn-secondary btn-sm" title="Download Level JSON File">💾 Export</button>
+          <button id="btn-export-bundle" class="btn btn-secondary btn-sm" title="Download Universal .cmg.json Bundle with Checksum (BL-144)">📦 Bundle</button>
           <button id="btn-clear" class="btn btn-secondary btn-sm" title="Reset canvas grid to empty">🗑 Clear</button>
         </div>
 
@@ -129,6 +130,20 @@
         <div class="layer-tabs">
           <button type="button" class="layer-tab active" id="tab-layer-ground" title="Ground Floor Layer (Z = 0) [1]">Ground (Z=0)</button>
           <button type="button" class="layer-tab" id="tab-layer-overhead" title="Overhead Walkway & Bridge Layer (Z = 1) [2]">Overhead (Z=1)</button>
+        </div>
+      </div>
+
+      <!-- Multi-Room Story Authoring Bar (BL-49) -->
+      <div class="rooms-bar" id="editor-rooms-bar">
+        <div class="rooms-bar-header">
+          <span class="sidebar-section-title" style="margin:0;">Story Rooms</span>
+          <span class="rooms-count-badge" id="editor-room-count">1 room</span>
+        </div>
+        <select id="editor-room-select" class="select-field" style="font-size:0.78rem; padding:0.3rem 0.45rem;" title="Switch active room in multi-room story"></select>
+        <div class="rooms-bar-actions">
+          <button type="button" id="btn-add-room" class="btn btn-secondary btn-sm" title="Add a new room to this story">+ Room</button>
+          <button type="button" id="btn-link-room" class="btn btn-secondary btn-sm" title="Link current room exit to another room" disabled>Link</button>
+          <button type="button" id="btn-delete-room" class="btn btn-secondary btn-sm" title="Delete active room" disabled>Del</button>
         </div>
       </div>
 

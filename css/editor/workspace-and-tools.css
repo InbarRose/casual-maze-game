@@ -614,3 +614,41 @@
   border-radius: var(--radius-sm);
   letter-spacing: 0.04em;
 }
+
+/* Multi-Room Story Authoring Bar (BL-49) */
+.rooms-bar {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  padding: 0.55rem;
+  background: rgba(15, 23, 42, 0.45);
+  border: 1px solid var(--card-border);
+  border-radius: 8px;
+}
+
+.rooms-bar-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.4rem;
+}
+
+.rooms-count-badge {
+  font-size: 0.68rem;
+  font-weight: 600;
+  color: var(--accent, #38bdf8);
+  background: rgba(56, 189, 248, 0.12);
+  padding: 0.1rem 0.4rem;
+  border-radius: 999px;
+}
+
+.rooms-bar-actions {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.3rem;
+}
+
+.rooms-bar-actions .btn {
+  padding: 0.25rem 0.35rem;
+  font-size: 0.72rem;
+}

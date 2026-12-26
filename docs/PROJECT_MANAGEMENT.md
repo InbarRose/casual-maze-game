@@ -4,6 +4,13 @@ This document tracks project milestones, current release status, active developm
 
 ---
 
+### Active Milestone: `v1.42.0` — Wave 7C: Universal `.cmg.json` Bundles & Multi-Room Story Authoring (Completed & Verified)
+
+- [x] **Universal `.cmg.json` Bundle Codec (`BL-144`, `GAP-02`, `ADR-0066`)**: Added `js/editor/bundle-codec.js` (pure-JS FNV-1a 64-bit checksummed `cmg.level.bundle` export/import), extended `JsonExporter` with backward-compatible legacy `.json` support, added `#btn-export-bundle` and `accept=".json,.cmg.json"` in `editor.html`, and added `tests/unit/editor/bundle-codec.test.mjs`.
+- [x] **Multi-Room Story Authoring in Map Editor (`BL-49`, `GAP-01`, `ADR-0066`)**: Added `js/editor/ui/multi-room-manager.js` (`ensureRooms`, `snapshotActiveRoom`, `addRoom`, `switchRoom`, `renameRoom`, `deleteRoom`, `linkRooms`) and compact `#editor-rooms-bar` in `editor.html` / `workspace-and-tools.css`, with unit tests in `tests/unit/editor/multi-room-manager.test.mjs`.
+
+---
+
 ### Active Milestone: `v1.41.1` — Wave 7B: Concealed Floor-Corner Items & Secret Bonus Vaults (Completed & Verified)
 
 - [x] **Concealed Corner Bonus Items (`BL-198`, `GAP-04`)**: Added `concealed`/`revealed`/`clueText` support on `Collectible` (invisible until adjacent discovery emits `secret:clue` + sparkle FX) and deployed 3 concealed relics in `L4, L12, L24` via per-level packages.
