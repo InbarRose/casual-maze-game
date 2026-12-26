@@ -5,6 +5,7 @@
 
 import { describe, it, assert, assertEqual } from '../../harness/index.mjs';
 import { CAMPAIGN_LEVELS } from '../../../js/levels/default-levels.js';
+import { getStoryChapter } from '../../../js/stories/storylines.js';
 import { LevelValidator } from '../../../js/editor/level-validator.js';
 import { solveLevel } from '../../../js/engine/solver.js';
 import { Lever } from '../../../js/entities/lever.js';
@@ -114,5 +115,34 @@ describe('Levels > Wave 5 Campaign 3D Verticality & floor_plate Traps (BL-194, B
     handleCellArrival(mockLoop);
     assertEqual(plateEntity.state, true, 'floor_plate stays ON after second step');
     assertEqual(levelClone.layers.ground[target.y][target.x], 0, 'Target tile remains 0 after second step');
+  });
+
+  it('enforces rigor, 3D verticality, and calibrated par across Story Guardians 1–3 (BL-194, DISC-05)', () => {
+    for (let ch = 1; ch <= 3; ch++) {
+      const lvl = getStoryChapter('relics_of_the_guardians', ch);
+      assert(lvl !== null, `story_guardians_${ch} exists`);
+      const m = auditLevelMetrics(lvl);
+      assertEqual(m.deadSpace4x4Count, 0, `${lvl.id} has 0 dead 4x4 blocks`);
+      assert(m.corridorInertiaPercent >= 70, `${lvl.id} inertia >= 70% (got ${m.corridorInertiaPercent}%)`);
+      assert(m.total3DElements >= 3, `${lvl.id} has >= 3 3D elements (got ${m.total3DElements})`);
+      assert(m.parRatio !== null && m.parRatio <= 1.25, `${lvl.id} par/opt <= 1.25x (got ${m.parRatio}x)`);
+      assert(solveLevel(lvl) !== null, `${lvl.id} is solvable`);
+    }
+  });
+
+  it('enforces explicit exitStyle, rigor, and 3D verticality across all 3 Citadel rooms (BL-194, BL-199, DISC-12)', () => {
+    const citadel = getStoryChapter('the_whispering_citadel', 1);
+    assert(citadel !== null && citadel.rooms !== undefined, 'story_citadel_1 rooms exist');
+    const expectedExitStyles = { courtyard: 'stairs', catacombs: 'stairs', high_spire: 'portal' };
+
+    for (const [roomId, expectedStyle] of Object.entries(expectedExitStyles)) {
+      const room = citadel.rooms[roomId];
+      assert(room !== undefined, `Citadel room ${roomId} exists`);
+      assertEqual(room.exitStyle, expectedStyle, `Citadel room ${roomId} sets explicit exitStyle="${expectedStyle}"`);
+      const m = auditLevelMetrics(room);
+      assertEqual(m.deadSpace4x4Count, 0, `Citadel room ${roomId} has 0 dead 4x4 blocks`);
+      assert(m.corridorInertiaPercent >= 70, `Citadel room ${roomId} inertia >= 70% (got ${m.corridorInertiaPercent}%)`);
+      assert(m.total3DElements >= 3, `Citadel room ${roomId} has >= 3 3D elements (got ${m.total3DElements})`);
+    }
   });
 });
