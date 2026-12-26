@@ -59,7 +59,7 @@ export function createMockCanvas() {
 export function simulateCampaignLevelPlaythrough(level) {
   // 1. Assert mandatory chokepoints: level cannot be solved if obstacles are bypassed
   const hasDoors = (level.entities || []).some(e => e.type === ENTITY_TYPES.DOOR);
-  const hasLevers = (level.entities || []).some(e => e.type === ENTITY_TYPES.LEVER);
+  const hasLevers = (level.entities || []).some(e => e.type === ENTITY_TYPES.LEVER && e.style !== 'floor_plate');
   const hasPuzzles = (level.entities || []).some(e => e.type === ENTITY_TYPES.PUZZLE_GATE);
   const hasTeleporters = (level.entities || []).some(e => e.type === ENTITY_TYPES.TELEPORTER);
 

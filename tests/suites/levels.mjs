@@ -28,5 +28,6 @@ import '../unit/levels/chapter-9.test.mjs';
 import '../unit/levels/chapter-10.test.mjs';
 import '../unit/levels/package-architecture.test.mjs';
 import '../unit/levels/level-scoring-framework.test.mjs';
+import '../unit/levels/wave5-verticality-and-traps.test.mjs';
 
 await run();
