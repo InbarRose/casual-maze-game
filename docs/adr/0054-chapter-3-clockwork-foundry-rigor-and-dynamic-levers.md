@@ -4,7 +4,7 @@
 Accepted
 
 ## Context
-Following the completion of Chapter 1 (ADR-0049) and Chapter 2 (ADR-0053) rigor overhauls, the Game-Wide Rigor Master Plan ([`master_rigor_art_and_codex_overhaul_plan.md`](../master_rigor_art_and_codex_overhaul_plan.md), `BL-180`) progresses to Chapter 3 ("Shifting Clockwork", Levels 9–12: "The Iron Lever", "Clockwork Gates", "Shifting Foundations", "Master of Wheels").
+Following the completion of Chapter 1 (ADR-0049) and Chapter 2 (ADR-0053) rigor overhauls, the Game-Wide Rigor Master Plan (``master_rigor_art_and_codex_overhaul_plan.md`` *(tracked in [PROJECT_MANAGEMENT.md](../PROJECT_MANAGEMENT.md))*, `BL-180`) progresses to Chapter 3 ("Shifting Clockwork", Levels 9–12: "The Iron Lever", "Clockwork Gates", "Shifting Foundations", "Master of Wheels").
 
 Chapter 3 introduces the dynamic mechanical lever and wall-state modification system of the engine:
 - Levers (`lever`) with customizable target coordinate modifications (`targets: [{ x, y, tile: 0 }]` or toggling between open/closed barriers).

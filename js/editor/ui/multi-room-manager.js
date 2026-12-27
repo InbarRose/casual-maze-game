@@ -5,6 +5,7 @@
  */
 
 import { TILES } from '../../core/constants.js';
+import { DIAGNOSTIC_CODES, DiagnosticError } from '../../core/diagnostics.js';
 import { LevelLoader } from '../../levels/level-loader.js';
 
 function deepClone(val) {
@@ -108,7 +109,13 @@ export class MultiRoomManager {
    */
   static applyRoomToTopLevel(level, roomId) {
     const room = level.rooms?.[roomId];
-    if (!room) throw new Error(`Room "${roomId}" does not exist.`);
+    if (!room) {
+      throw new DiagnosticError(
+        DIAGNOSTIC_CODES.ROOM_NOT_FOUND,
+        `Room "${roomId}" does not exist.`,
+        { remediation: 'Select an existing room ID from MultiRoomManager.listRooms(level).', context: { roomId } }
+      );
+    }
 
     level.dimensions = deepClone(room.dimensions);
     level.spawn = deepClone({
@@ -179,7 +186,11 @@ export class MultiRoomManager {
   static switchRoom(level, fromRoomId, toRoomId) {
     this.ensureRooms(level);
     if (!level.rooms[toRoomId]) {
-      throw new Error(`Cannot switch to unknown room "${toRoomId}".`);
+      throw new DiagnosticError(
+        DIAGNOSTIC_CODES.ROOM_NOT_FOUND,
+        `Cannot switch to unknown room "${toRoomId}".`,
+        { remediation: 'Add the room first or select an existing room from the Story Rooms dropdown.', context: { roomId: toRoomId } }
+      );
     }
     this.snapshotActiveRoom(level, fromRoomId);
     this.applyRoomToTopLevel(level, toRoomId);
@@ -188,7 +199,13 @@ export class MultiRoomManager {
 
   static renameRoom(level, roomId, newTitle) {
     this.ensureRooms(level);
-    if (!level.rooms[roomId]) throw new Error(`Room "${roomId}" does not exist.`);
+    if (!level.rooms[roomId]) {
+      throw new DiagnosticError(
+        DIAGNOSTIC_CODES.ROOM_NOT_FOUND,
+        `Room "${roomId}" does not exist.`,
+        { remediation: 'Select an existing room ID before renaming.', context: { roomId } }
+      );
+    }
     const clean = String(newTitle ?? '').trim();
     if (clean) level.rooms[roomId].title = clean;
     return level.rooms[roomId].title;
@@ -198,10 +215,22 @@ export class MultiRoomManager {
     this.ensureRooms(level);
     const ids = Object.keys(level.rooms);
     if (ids.length <= 1) {
-      return { deleted: false, activeRoomId: activeRoomId || ids[0], reason: 'Cannot delete the last remaining room.' };
+      return {
+        deleted: false,
+        activeRoomId: activeRoomId || ids[0],
+        code: DIAGNOSTIC_CODES.ROOM_DELETE_LAST,
+        reason: 'Cannot delete the last remaining room.',
+        remediation: 'Add another room before deleting this one.',
+      };
     }
     if (!level.rooms[roomId]) {
-      return { deleted: false, activeRoomId: activeRoomId || ids[0], reason: `Room "${roomId}" not found.` };
+      return {
+        deleted: false,
+        activeRoomId: activeRoomId || ids[0],
+        code: DIAGNOSTIC_CODES.ROOM_NOT_FOUND,
+        reason: `Room "${roomId}" not found.`,
+        remediation: 'Select an existing room ID before deleting.',
+      };
     }
 
     delete level.rooms[roomId];
@@ -235,8 +264,20 @@ export class MultiRoomManager {
     this.ensureRooms(level);
     const src = level.rooms[fromRoomId];
     const dst = level.rooms[toRoomId];
-    if (!src || !dst) throw new Error('Both source and target rooms must exist.');
-    if (fromRoomId === toRoomId) throw new Error('Cannot link a room to itself.');
+    if (!src || !dst) {
+      throw new DiagnosticError(
+        DIAGNOSTIC_CODES.ROOM_NOT_FOUND,
+        'Both source and target rooms must exist.',
+        { remediation: 'Verify both room IDs exist in level.rooms before linking.', context: { fromRoomId, toRoomId } }
+      );
+    }
+    if (fromRoomId === toRoomId) {
+      throw new DiagnosticError(
+        DIAGNOSTIC_CODES.ROOM_SELF_LINK,
+        'Cannot link a room to itself.',
+        { remediation: 'Choose a distinct destination room ID when creating an exit link.', context: { fromRoomId, toRoomId } }
+      );
+    }
 
     const targetSpawn = options.targetSpawn
       ? deepClone(options.targetSpawn)

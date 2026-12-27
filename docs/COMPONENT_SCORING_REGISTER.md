@@ -1,58 +1,59 @@
 # Master Component Scoring Register & Official Agentic Scorecard Audit (`v3.0.0`)
 
-This document records the live, empirically measured **Official Agentic Scorecard** evaluation for `casual-maze-game` (`v1.44.0`, `BL-203`, `ADR-0068`) under [COMPONENT_AUDIT_RUBRIC.md v3.0.0](COMPONENT_AUDIT_RUBRIC.md) and [`agentic-scorecard.config.json`](../agentic-scorecard.config.json).
+This document records the live, empirically measured **Official Agentic Scorecard** evaluation for `casual-maze-game` (`v1.45.0`, `BL-203`–`BL-207`, `ADR-0068`) under [COMPONENT_AUDIT_RUBRIC.md v3.0.0](COMPONENT_AUDIT_RUBRIC.md) and [`agentic-scorecard.config.json`](../agentic-scorecard.config.json).
 
 * **Engine**: Official Python `agentic_scorecard` CLI (`--static-only --no-ops-live`, `enterprise-strict`, `next-step` horizon)
-* **Run ID**: `run-9043d723c939` (zero application code modified — Habit I read-only evaluation)
+* **Run ID**: `run-b498f2496b4e` (history run #14 in local SQLite ledger)
 * **Local Artifacts**: `.repo-scoring/reports/` (git-ignored per Habit II)
-* **Upstream Gap Feedback**: [`docs/AGENTIC_SCORECARD_GAP_REPORT.md`](AGENTIC_SCORECARD_GAP_REPORT.md) (`ASC-GAP-01`–`ASC-GAP-16`)
+* **Upstream Gap Feedback**: [`docs/AGENTIC_SCORECARD_GAP_REPORT.md`](AGENTIC_SCORECARD_GAP_REPORT.md) (`ASC-GAP-01`–`ASC-GAP-16`, upstream notified)
 
 ---
 
-## 1. Multi-Tier Headline Scores (Baseline vs. Post-Config)
+## 1. Multi-Tier Headline Scores (Baseline → `v1.44.0` → `v1.45.0`)
 
-| Tier Profile | Criteria | No-Config Baseline | Post-Config (`v1.44.0`) | Δ | Tier | Gate Verdict |
+| Tier Profile | Criteria | No-Config Baseline | `v1.44.0` Config | **`v1.45.0` Final** | Total Δ | Gate Verdict |
 | :--- | :---: | :---: | :---: | :---: | :---: | :--- |
-| **`lite`** | `9` | `5.77 / 10.00` (3 failed) | **`6.80 / 10.00`** (0 failed) | **`+1.03`** | **C** | `HOLD (Requires Remediation Plan)` |
-| **`standard`** | `46` | `5.72 / 10.00` (5 failed) | **`6.03 / 10.00`** (1 failed) | **`+0.31`** | **C** | `BLOCKED BY GATEKEEPER (1 failed)` |
-| **`comprehensive`** | `103` | `5.67 / 10.00` (5 failed) | **`5.86 / 10.00`** (1 failed) | **`+0.19`** | **C** | `BLOCKED BY GATEKEEPER (1 failed)` |
+| **`lite`** | `9` | `5.77 / 10.00` (3 failed) | `6.80 / 10.00` (0 failed) | **`6.80 / 10.00`** (0 failed) | **`+1.03`** | `HOLD` (0 gate failures) |
+| **`standard`** | `46` | `5.72 / 10.00` (5 failed) | `6.03 / 10.00` (1 failed) | **`6.13 / 10.00`** (1 failed) | **`+0.41`** | `BLOCKED` *(upstream probe gap; see below)* |
+| **`comprehensive`** | `109` | `5.67 / 10.00` (5 failed) | `5.86 / 10.00` (1 failed) | **`5.91 / 10.00`** (1 failed) | **`+0.24`** | `BLOCKED` *(upstream probe gap; see below)* |
 
-* **Structural Lint (`--lint-structure`)**: **PASS** (`0` line violations, `0` size violations, `0` AST issues, `0` JSON errors, `0` Markdown lint violations, `0` repo-org violations across `306` JS & `226` JSON files; `13` compiled level bundles excluded by config; max source file `js/pages/maze-page.js` at `1,393` lines).
-* **Only Remaining Failing Gatekeeper**: `rel.obs.actionable-diagnostics` (`5.27 < 6.44`).
-* **Authored File Coverage**: `99.88%` (`855 / 856` authored files, `693` scanned in `dual-cross`, `187,744` lines, `0` dropped, `1,982.74 ms`).
+* **Structural Lint (`--lint-structure --check`)**: **PASS** (`0` line violations, `0` size violations, `0` AST issues, `0` JSON errors, `0` Markdown lint violations, `0` repo-org violations across `310` JS & `226` JSON files; `13` compiled bundles excluded; **max source file across the entire repo is now `js/engine/renderer.js` at `945` lines** — zero non-generated files exceed `1,000` LOC!).
+* **Only Remaining Gatekeeper**: `rel.obs.actionable-diagnostics` (`5.27 < 6.44`) — `BL-204` shipped `js/core/diagnostics.js`, and upstream `probes_generic.py:134` currently checks only `backend/app/errors.py` / `backend/app/logging.py` (reported to upstream).
+* **Authored File Coverage**: `99.88%` (`865 / 866` authored files, `703` scanned in `dual-cross`, `188,470` lines, `0` dropped, `2,207.06 ms`).
 
 ---
 
-## 2. Comprehensive Discipline Scores (`run-9043d723c939`)
+## 2. Comprehensive Discipline Scores (`run-b498f2496b4e`, 14 Active Disciplines)
 
-| Discipline ID | Title | Baseline | Post-Config Score | Future Target | +Δ |
-| :--- | :--- | :---: | :---: | :---: | :---: |
-| `engineering-design` | Engineering Design & Architecture | `5.61` | **`6.09 / 10`** | `6.15` | `+0.06` |
-| `quality` | Quality, Testing & Verification | `6.30` | **`6.30 / 10`** | `6.30` | `+0.00` |
-| `reliability` | Reliability, Observability & Operational Safety | `4.78` | **`5.29 / 10`** | `5.37` | `+0.08` |
-| `user-experience` | UX, Visualization & Developer Ergonomics | `5.02` | **`5.02 / 10`** | `5.02` | `+0.00` |
-| `product` | Product Vision, Agent Habits & Governance | `6.20` | **`6.44 / 10`** | `6.44` | `+0.00` |
-| `financial` | Financial, Token & Computational Efficiency | `5.17` | **`5.92 / 10`** | `6.02` | `+0.10` |
-| `customer-success` | Customer Success, Onboarding & Ecosystem | `5.47` | **`5.67 / 10`** | `5.67` | `+0.00` |
-| `ai-agent-development` | AI & Agentic Development Governance | `6.16` | **`6.16 / 10`** | `6.16` | `+0.00` |
-| `agent-habits` | Agentic Systems Habits (`agent-habits.github.io`) | `5.41` | **`5.70 / 10`** | `5.70` | `+0.00` |
-| `gameplay-mechanics` | Gameplay Mechanics, Balance & Spatial Design | `5.96` | **`5.96 / 10`** | `6.24` | `+0.28` |
-| `narrative-writing` | Narrative Design, Writing & Editorial Craft | `5.88` | **`5.88 / 10`** | `5.88` | `+0.00` |
-| `artistic-audiovisual` | Artistic Direction, Visuals & Sound Design | `5.76` | **`5.76 / 10`** | `6.19` | `+0.43` |
-| `music-audio-engineering` | Music Production, DSP & Interactive Audio | `5.79` | **`5.79 / 10`** | `5.79` | `+0.00` |
+| Discipline ID | Title | Baseline | `v1.44.0` | **`v1.45.0` Score** | Future Target | +Δ |
+| :--- | :--- | :---: | :---: | :---: | :---: | :---: |
+| `engineering-design` | Engineering Design & Architecture | `5.61` | `6.09` | **`6.09 / 10`** | `6.15` | `+0.06` |
+| `quality` | Quality, Testing & Verification | `6.30` | `6.30` | **`6.47 / 10`** | `6.47` | `+0.00` |
+| `reliability` | Reliability, Observability & Operational Safety | `4.78` | `5.29` | **`5.29 / 10`** | `5.37` | `+0.08` |
+| `user-experience` | UX, Visualization & Developer Ergonomics | `5.02` | `5.02` | **`5.02 / 10`** | `5.02` | `+0.00` |
+| `product` | Product Vision, Agent Habits & Governance | `6.20` | `6.44` | **`6.61 / 10`** | `6.61` | `+0.00` |
+| `financial` | Financial, Token & Computational Efficiency | `5.17` | `5.92` | **`5.92 / 10`** | `6.02` | `+0.10` |
+| `customer-success` | Customer Success, Onboarding & Ecosystem | `5.47` | `5.67` | **`5.67 / 10`** | `5.67` | `+0.00` |
+| `ai-agent-development` | AI & Agentic Development Governance | `6.16` | `6.16` | **`6.16 / 10`** | `6.16` | `+0.00` |
+| `agent-habits` | Agentic Systems Habits (`agent-habits.github.io`) | `5.41` | `5.70` | **`5.98 / 10`** | `5.98` | `+0.00` |
+| `gameplay-mechanics` | Gameplay Mechanics, Balance & Spatial Design | `5.96` | `5.96` | **`5.96 / 10`** | `6.24` | `+0.28` |
+| `narrative-writing` | Narrative Design, Writing & Editorial Craft | `5.88` | `5.88` | **`5.88 / 10`** | `5.88` | `+0.00` |
+| `artistic-audiovisual` | Artistic Direction, Visuals & Sound Design | `5.76` | `5.76` | **`5.76 / 10`** | `6.19` | `+0.43` |
+| `security-compliance` | Security, AppSec & Supply-Chain Governance | *(inactive)* | *(inactive)* | **`5.82 / 10`** | `5.82` | `+0.00` |
+| `music-audio-engineering` | Music Production, DSP & Interactive Audio | `5.79` | `5.79` | **`5.79 / 10`** | `5.79` | `+0.00` |
 
 ---
 
 ## 3. Independent Component Scores (`--score-components`)
 
 * **Components Scored**: **`32`** (`33` declared in `agentic-scorecard.config.json`; `js/stories` omitted automatically because its compiled files match `excludePaths`).
-* **Average Component Score**: **`8.29 / 10.00`** (up from `8.21` baseline).
+* **Average Component Score**: **`8.37 / 10.00`** (progression: `8.21` baseline → `8.29` `v1.44.0` → **`8.37`** `v1.45.0`).
 * **Uncategorized / Auto-Tagged**: **`0 / 0`** (down from `2` uncategorized and `26` auto-tagged).
-* **Structural Anomalies**: **`2`** (down from `24`) — both are false-positive `MATURITY_MISMATCH` warnings on zero-code directories (`.github` and `assets`, tracked upstream as `ASC-GAP-16`).
+* **Structural Anomalies**: **`1`** (progression: `24` → `2` → **`1`**) — false-positive `MATURITY_MISMATCH` warning on zero-code `assets/` directory (`162` SHA-256 verified SVGs, `13` tests; tracked upstream as `ASC-GAP-16`). `.github` improved **`5.20 → 7.80` (`HEALTHY`)** after adding `.github/PULL_REQUEST_TEMPLATE.md`.
 
 | Component ID | Path | Maturity | Code Files | Matching Tests | Score (/10) | Status |
 | :--- | :--- | :---: | :---: | :---: | :---: | :---: |
-| `.github` | `.github` | `production` | `0` | `2` | **`5.20`** | `NEEDS_ATTENTION` *(see `ASC-GAP-16`)* |
+| `.github` | `.github` | `production` | `0` | `2` | **`7.80`** | `HEALTHY` |
 | `assets` | `assets` | `production` | `0` | `13` | **`5.20`** | `NEEDS_ATTENTION` *(see `ASC-GAP-16`)* |
 | `css` | `css` | `production` | `13` | `120` | **`8.54`** | `HEALTHY` |
 | `css-editor` | `css/editor` | `production` | `2` | `34` | **`8.54`** | `HEALTHY` |
@@ -115,9 +116,13 @@ All previously open Wave 7 and Wave 8 tickets are **completed** as of `v1.43.0` 
 
 ---
 
-## 5. Top Realistic Next-Step Improvements (from Official Report)
+## 5. Completed `v1.45.0` Next-Step & Quarterly Improvements
 
-1. **`BL-204` (`P0`, `rel.obs.actionable-diagnostics`)**: Standardize structured error codes and remediation hints across validator, bundle codec, and storage error paths (only remaining failing gatekeeper: `5.27 → 6.44+`).
-2. **`BL-205` (`P1`, `eng.solid.srp.file-cohesion`)**: Further split `js/pages/maze-page.js` (`1,393` lines → `<= 1,000` lines) along cohesive controllers.
-3. **`BL-206` (`P2`, `sec` / `customer-success`)**: Add concise root `SECURITY.md` and `CONTRIBUTING.md` governance documents.
-4. **`BL-207` (`P2`, `qual.drift.docs-and-link-integrity`)**: Add automated Markdown relative link checker and scheduled external URL check.
+All actionable items surfaced by the official `v1.44.0` scorecard report are now **completed**:
+
+1. **`BL-204` (`P0`, `rel.obs.actionable-diagnostics`)**: **Done (`v1.45.0`)** — Shipped `js/core/diagnostics.js` (`DIAGNOSTIC_CODES`, `DiagnosticError`, `createDiagnosticResult`, `formatDiagnosticMessage`) integrated into `bundle-codec.js` & `multi-room-manager.js`, with unit tests in `tests/unit/core/diagnostics.test.mjs`.
+2. **`BL-205` (`P1`, `eng.solid.srp.file-cohesion`)**: **Done (`v1.45.0`)** — Split `js/pages/maze-page.js` (`1,393 → 904` LOC) via `maze-interaction-disambiguation.js` & `maze-pause-and-victory-ui.js`. **Max source file repo-wide is now `js/engine/renderer.js` (`945` LOC).**
+3. **`BL-206` (`P2`, `security-compliance` / `customer-success`)**: **Done (`v1.45.0`)** — Added root `SECURITY.md`, `CONTRIBUTING.md`, and `.github/PULL_REQUEST_TEMPLATE.md` (unlocked `security-compliance: 5.82/10` and lifted `.github` `5.20 → 7.80`).
+4. **`BL-207` (`P2`, `qual.drift.docs-and-link-integrity`)**: **Done (`v1.45.0`)** — Added `[Phase 5]` Markdown relative link integrity gate in `tests/validate-static.mjs` across all 87 docs and repaired all 11 broken historical ADR links.
+
+*(Only deferred long-term vision item `BL-202` — `v2.0.0` negative-Z basements & walkable treetop canopies — remains open.)*

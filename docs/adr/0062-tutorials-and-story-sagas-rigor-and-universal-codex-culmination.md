@@ -4,7 +4,7 @@
 Accepted
 
 ## Context
-Following the completion of Chapter 10 (ADR-0061), work concludes on Phase 11 of the Game-Wide Rigor Master Plan ([`master_rigor_art_and_codex_overhaul_plan.md`](../master_rigor_art_and_codex_overhaul_plan.md), `BL-187`).
+Following the completion of Chapter 10 (ADR-0061), work concludes on Phase 11 of the Game-Wide Rigor Master Plan (``master_rigor_art_and_codex_overhaul_plan.md`` *(tracked in [PROJECT_MANAGEMENT.md](../PROJECT_MANAGEMENT.md))*, `BL-187`).
 
 Across the Casual Maze Game platform, the complete level catalog consists of exactly 53 official levels:
 - **Campaign (40 Levels)**: Chapters 1 to 10 (Levels 1–40), completely overhauled in ADR-0048 through ADR-0061.

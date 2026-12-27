@@ -4,7 +4,7 @@
 Accepted
 
 ## Context
-Following the successful completion and merging of Chapter 1 (ADR-0049), Chapter 2 (ADR-0053), Chapter 3 (ADR-0054), and Chapter 4 (ADR-0055), work advances to Phase 6 of the Game-Wide Rigor Master Plan ([`master_rigor_art_and_codex_overhaul_plan.md`](../master_rigor_art_and_codex_overhaul_plan.md), `BL-182`).
+Following the successful completion and merging of Chapter 1 (ADR-0049), Chapter 2 (ADR-0053), Chapter 3 (ADR-0054), and Chapter 4 (ADR-0055), work advances to Phase 6 of the Game-Wide Rigor Master Plan (``master_rigor_art_and_codex_overhaul_plan.md`` *(tracked in [PROJECT_MANAGEMENT.md](../PROJECT_MANAGEMENT.md))*, `BL-182`).
 
 Chapter 5 ("Molten Gauntlet", Levels 17–20: "The Fire Vents", "The Molten Sentinels", "The Crucible Crossing", "The Caldera Gauntlet") introduces the engine's active hazard, patrolling sentinel, and checkpoint recovery mechanics in the Volcano biome:
 - Periodic flame vents (`hazard`) spewing geysers of fire requiring rhythmic timing.

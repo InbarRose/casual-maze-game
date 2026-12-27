@@ -4,7 +4,7 @@
 Accepted
 
 ## Context
-Following the implementation of the Architect's Codex system (ADR-0050, ADR-0051) and the visual diversity multi-variant biome rendering system (ADR-0052), work proceeded to Phase 3 of the Game-Wide Rigor Master Plan ([`master_rigor_art_and_codex_overhaul_plan.md`](../master_rigor_art_and_codex_overhaul_plan.md), `BL-179`).
+Following the implementation of the Architect's Codex system (ADR-0050, ADR-0051) and the visual diversity multi-variant biome rendering system (ADR-0052), work proceeded to Phase 3 of the Game-Wide Rigor Master Plan (``master_rigor_art_and_codex_overhaul_plan.md`` *(tracked in [PROJECT_MANAGEMENT.md](../PROJECT_MANAGEMENT.md))*, `BL-179`).
 
 Chapter 2 ("The Vertical Dimension", Levels 5–8: "The Canopy Bridge", "Canopy Crossings", "The Sunken Chasm", "Citadel of the Two Horizons") introduces the 3D elevation mechanics of the engine:
 - Directional ramps (`R_N`, `R_S`, `R_E`, `R_W`) connecting ground elevation $Z=0$ to bridge deck elevation $Z=1$.

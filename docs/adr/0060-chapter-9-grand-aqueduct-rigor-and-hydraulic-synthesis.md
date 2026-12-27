@@ -4,7 +4,7 @@
 Accepted
 
 ## Context
-Following the completion of Chapter 8 (ADR-0059), work advances to Phase 10 of the Game-Wide Rigor Master Plan ([`master_rigor_art_and_codex_overhaul_plan.md`](../master_rigor_art_and_codex_overhaul_plan.md), `BL-186`).
+Following the completion of Chapter 8 (ADR-0059), work advances to Phase 10 of the Game-Wide Rigor Master Plan (``master_rigor_art_and_codex_overhaul_plan.md`` *(tracked in [PROJECT_MANAGEMENT.md](../PROJECT_MANAGEMENT.md))*, `BL-186`).
 
 Chapter 9 ("The Sunken Aqueducts", Levels 33–36: "The Sluice Gate", "Submerged Crossings", "The Pressure Basin", "Grand Aqueduct Reservoir") represents the campaign's hydrodynamic macro-labyrinth gauntlet in the Aqueduct biome:
 - Sluice gate water barriers regulating cistern flumes.

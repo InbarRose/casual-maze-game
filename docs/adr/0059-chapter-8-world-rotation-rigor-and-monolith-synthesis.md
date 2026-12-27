@@ -4,7 +4,7 @@
 Accepted
 
 ## Context
-Following the successful completion and merging of Chapter 1 (ADR-0049), Chapter 2 (ADR-0053), Chapter 3 (ADR-0054), Chapter 4 (ADR-0055), Chapter 5 (ADR-0056), Chapter 6 (ADR-0057), and Chapter 7 (ADR-0058), work advances to Phase 9 of the Game-Wide Rigor Master Plan ([`master_rigor_art_and_codex_overhaul_plan.md`](../master_rigor_art_and_codex_overhaul_plan.md), `BL-185`).
+Following the successful completion and merging of Chapter 1 (ADR-0049), Chapter 2 (ADR-0053), Chapter 3 (ADR-0054), Chapter 4 (ADR-0055), Chapter 5 (ADR-0056), Chapter 6 (ADR-0057), and Chapter 7 (ADR-0058), work advances to Phase 9 of the Game-Wide Rigor Master Plan (``master_rigor_art_and_codex_overhaul_plan.md`` *(tracked in [PROJECT_MANAGEMENT.md](../PROJECT_MANAGEMENT.md))*, `BL-185`).
 
 Chapter 8 ("The Shifting Monolith & World Rotation", Levels 29–32: "The Cardinal Needle", "The Hidden Underpass", "The Four-Faced Pillar", "The Prismatic Spire") introduces full 4-way camera rotation (`allowRotation: true`), allowing the explorer to rotate the world by 90° increments using `[Q]` and `[R]`:
 - Level 29: Introduces camera rotation across long cardinal needle corridors where occluding pillars block line of sight unless viewed from adapted angles.
