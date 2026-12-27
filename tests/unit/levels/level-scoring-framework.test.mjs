@@ -142,5 +142,13 @@ describe('Levels > Ground-Truth Empirical Level Scoring Framework & Rubric v5.0.
       const id = `ASC-GAP-${String(i).padStart(2, '0')}`;
       assert(gapReport.includes(id), `Gap report documents ${id}`);
     }
+
+    // BL-204..BL-207 completion invariants (v1.45.0)
+    assert(fs.existsSync(path.join(rootDir, 'SECURITY.md')), 'SECURITY.md exists (BL-206)');
+    assert(fs.existsSync(path.join(rootDir, 'CONTRIBUTING.md')), 'CONTRIBUTING.md exists (BL-206)');
+    assert(fs.existsSync(path.join(rootDir, '.github', 'PULL_REQUEST_TEMPLATE.md')), 'PR template exists (BL-206)');
+    assert(fs.existsSync(path.join(rootDir, 'js', 'core', 'diagnostics.js')), 'diagnostics.js exists (BL-204)');
+    const mazePageLines = fs.readFileSync(path.join(rootDir, 'js', 'pages', 'maze-page.js'), 'utf8').split('\n').length;
+    assert(mazePageLines <= 1000, `js/pages/maze-page.js <= 1,000 LOC (actual: ${mazePageLines}, BL-205)`);
   });
 });

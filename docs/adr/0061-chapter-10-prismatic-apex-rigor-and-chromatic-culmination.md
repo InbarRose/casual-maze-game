@@ -4,7 +4,7 @@
 Accepted
 
 ## Context
-Following the completion of Chapter 9 (ADR-0060), work advances to Phase 10B of the Game-Wide Rigor Master Plan ([`master_rigor_art_and_codex_overhaul_plan.md`](../master_rigor_art_and_codex_overhaul_plan.md), `BL-186`).
+Following the completion of Chapter 9 (ADR-0060), work advances to Phase 10B of the Game-Wide Rigor Master Plan (``master_rigor_art_and_codex_overhaul_plan.md`` *(tracked in [PROJECT_MANAGEMENT.md](../PROJECT_MANAGEMENT.md))*, `BL-186`).
 
 Chapter 10 ("The Prismatic Labyrinth", Levels 37–40: "The Spectral Gate", "Concentric Trestles", "Harmonic Mirror Seals", "Heart of the Prism") represents the climax and grand finale of the 40-level main campaign in the Prismatic biome:
 - Chromatic refraction barriers and dual spectral keys (Amber & Violet).

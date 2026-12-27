@@ -4,7 +4,17 @@ This document tracks project milestones, current release status, active developm
 
 ---
 
-### Active Milestone: `v1.44.0` — Official Agentic Scorecard Migration & Upstream Gap Report (In PR Review)
+### Active Milestone: `v1.45.0` — Complete Next-Step & Quarterly Scorecard Remediation (`BL-204`–`BL-207`)
+
+- [x] **Structured Diagnostics (`BL-204`)**: Added `js/core/diagnostics.js` (`DIAGNOSTIC_CODES`, `DiagnosticError`, `createDiagnosticResult`, `formatDiagnosticMessage`) wired into `bundle-codec.js` and `multi-room-manager.js`, with unit tests in `tests/unit/core/diagnostics.test.mjs`.
+- [x] **`maze-page.js` Decomposition Below 1,000 LOC (`BL-205`)**: Extracted `maze-interaction-disambiguation.js` and `maze-pause-and-victory-ui.js`, shrinking `js/pages/maze-page.js` from `1,393` → `904` LOC. Max source file repo-wide is now `js/engine/renderer.js` (`945` LOC).
+- [x] **Root Governance Docs (`BL-206`)**: Added `SECURITY.md`, `CONTRIBUTING.md`, and `.github/PULL_REQUEST_TEMPLATE.md` (unlocked `security-compliance: 5.82/10`, lifted `.github` `5.20 → 7.80`).
+- [x] **Markdown Relative Link Gate (`BL-207`)**: Added `[Phase 5]` relative link checker in `tests/validate-static.mjs` across 87 Markdown docs and repaired all 11 broken historical ADR links.
+- [x] **Official Agentic Scorecard Rescore (`run-b498f2496b4e`)**: `lite` `6.80`, `standard` `6.13` (`Static Analyzers: 4 PASS`), `comprehensive` `5.91` (`14` disciplines / `109` criteria), avg component **`8.37/10`**, anomalies `24 → 2 → 1`.
+
+---
+
+### Active Milestone: `v1.44.0` — Official Agentic Scorecard Migration & Upstream Gap Report (Completed & Merged)
 
 - [x] **Scorecard Config & Git-Ignored Workspace (`BL-203`, `ADR-0068`)**: Added [`agentic-scorecard.config.json`](../agentic-scorecard.config.json) (14 disciplines, 33 declared components, 10 `moduleScopes`, compiled bundle exclusions matching `validate-static.mjs`), root `.gitignore` ignoring `.repo-scoring/`, and advisory `.github/workflows/agentic-scorecard.yml` (`--lint-structure --check` passes `0` violations).
 - [x] **Empirical Rescore & Docs Migration (`v3.0.0`)**: Migrated `COMPONENT_AUDIT_RUBRIC.md` & `COMPONENT_SCORING_REGISTER.md` to `v3.0.0` (`lite` `5.77→6.80`, `standard` `5.72→6.03`, `comprehensive` `5.67→5.86`, avg component `8.29/10`, anomalies `24→2`) with zero app code edits (Habit I).

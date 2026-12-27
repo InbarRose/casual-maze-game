@@ -4,7 +4,7 @@
 Accepted
 
 ## Context
-Following the successful completion and merging of Chapter 1 (ADR-0049), Chapter 2 (ADR-0053), Chapter 3 (ADR-0054), Chapter 4 (ADR-0055), Chapter 5 (ADR-0056), and Chapter 6 (ADR-0057), work advances to Phase 8 of the Game-Wide Rigor Master Plan ([`master_rigor_art_and_codex_overhaul_plan.md`](../master_rigor_art_and_codex_overhaul_plan.md), `BL-184`).
+Following the successful completion and merging of Chapter 1 (ADR-0049), Chapter 2 (ADR-0053), Chapter 3 (ADR-0054), Chapter 4 (ADR-0055), Chapter 5 (ADR-0056), and Chapter 6 (ADR-0057), work advances to Phase 8 of the Game-Wide Rigor Master Plan (``master_rigor_art_and_codex_overhaul_plan.md`` *(tracked in [PROJECT_MANAGEMENT.md](../PROJECT_MANAGEMENT.md))*, `BL-184`).
 
 Chapter 7 ("Grand Synthesis & Citadel Trials", Levels 25–28: "The Sovereign Rampart", "The Frostfire Conduit", "The Prismatic Bastion", "The Sovereign's Ascent") represents the campaign's penultimate macro-synthesis in the Glacial Citadel / Snow biome:
 - High viaduct ramparts at $Z=1$ connected via directional ramps (`R_*`), overlooking lower snow ditches and frozen canals at $Z=0$.

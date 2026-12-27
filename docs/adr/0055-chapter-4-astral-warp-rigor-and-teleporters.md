@@ -4,7 +4,7 @@
 Accepted
 
 ## Context
-Following the successful completion and merging of Chapter 1 (ADR-0049), Chapter 2 (ADR-0053), and Chapter 3 (ADR-0054), work advances to Phase 5 of the Game-Wide Rigor Master Plan ([`master_rigor_art_and_codex_overhaul_plan.md`](../master_rigor_art_and_codex_overhaul_plan.md), `BL-181`).
+Following the successful completion and merging of Chapter 1 (ADR-0049), Chapter 2 (ADR-0053), and Chapter 3 (ADR-0054), work advances to Phase 5 of the Game-Wide Rigor Master Plan (``master_rigor_art_and_codex_overhaul_plan.md`` *(tracked in [PROJECT_MANAGEMENT.md](../PROJECT_MANAGEMENT.md))*, `BL-181`).
 
 Chapter 4 ("Astral Warp", Levels 13–16: "The First Rift", "Twinned Portals", "Dimensional Warp", "The Astral Nexus") introduces the engine's non-Euclidean spatial teleporter network mechanics:
 - Teleporters (`teleporter`) linking disjoint labyrinth sectors instantaneously.

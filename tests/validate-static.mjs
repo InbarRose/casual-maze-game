@@ -3,8 +3,8 @@
  * Verifies critical static assets, manifest consistency, and ensures zero production runtime dependencies.
  */
 
-import { existsSync, readFileSync, readdirSync } from 'fs';
-import { join } from 'path';
+import { existsSync, readFileSync, readdirSync, statSync } from 'fs';
+import { dirname, join, resolve } from 'path';
 
 const ROOT_DIR = process.cwd();
 
@@ -114,6 +114,58 @@ check(
   `All ${auditedSourceFiles.length} non-generated source files are <= ${MAX_SOURCE_LINES} LOC` +
     (oversizedFiles.length ? ` — offending: ${oversizedFiles.join(', ')}` : ''),
   oversizedFiles.length === 0
+);
+
+// 5. Markdown Relative Link Integrity Gate (BL-207)
+console.log('\n[Phase 5] Checking Markdown Relative Link Integrity...');
+function walkMarkdownFiles(dir) {
+  let results = [];
+  if (!existsSync(dir)) return results;
+  for (const entry of readdirSync(dir, { withFileTypes: true })) {
+    const full = join(dir, entry.name);
+    if (entry.isDirectory()) {
+      results = results.concat(walkMarkdownFiles(full));
+    } else if (/\.md$/i.test(entry.name)) {
+      results.push(full);
+    }
+  }
+  return results;
+}
+const mdFiles = [
+  ...['README.md', 'AGENTS.md', 'SECURITY.md', 'CONTRIBUTING.md']
+    .map(f => join(ROOT_DIR, f))
+    .filter(p => existsSync(p)),
+  ...walkMarkdownFiles(join(ROOT_DIR, 'docs')),
+];
+const brokenLinks = [];
+const linkRe = /\[[^\]]*\]\(([^)]+)\)/g;
+for (const mdPath of mdFiles) {
+  const raw = readFileSync(mdPath, 'utf8').replace(/```[\s\S]*?```/g, '');
+  let m;
+  while ((m = linkRe.exec(raw)) !== null) {
+    const target = m[1].trim().split(/\s+/)[0].replace(/^<|>$/g, '');
+    if (
+      !target ||
+      target.startsWith('#') ||
+      /^(https?:|mailto:|file:|data:|javascript:|conversation:)/i.test(target)
+    ) {
+      continue;
+    }
+    const cleanRel = decodeURIComponent(target.split('#')[0].split('?')[0]);
+    if (!cleanRel) continue;
+    const resolved = cleanRel.startsWith('/')
+      ? join(ROOT_DIR, cleanRel.slice(1))
+      : resolve(dirname(mdPath), cleanRel);
+    if (!existsSync(resolved) || (!statSync(resolved).isFile() && !statSync(resolved).isDirectory())) {
+      const relMd = mdPath.replace(ROOT_DIR, '').replace(/^[\\/]/, '').replace(/\\/g, '/');
+      brokenLinks.push(`${relMd} -> ${target}`);
+    }
+  }
+}
+check(
+  `All relative Markdown links valid across ${mdFiles.length} doc files` +
+    (brokenLinks.length ? ` — broken (${brokenLinks.length}): ${brokenLinks.slice(0, 10).join(', ')}` : ''),
+  brokenLinks.length === 0
 );
 
 console.log('\n----------------------------------------');

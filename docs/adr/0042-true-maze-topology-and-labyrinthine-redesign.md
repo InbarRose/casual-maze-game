@@ -18,7 +18,7 @@ During earlier dead-space elimination efforts (BL-149, ADR-0039), level generato
 
 ## Decision
 1. **Labyrinth Generation Paradigm & Topology Standard (`buildLabyrinthSector`)**:
-   - Implemented a specialized, deterministic organic labyrinth carver in [`scripts/redesign-chapter-10.mjs`](../../scripts/redesign-chapter-10.mjs):
+   - Implemented a specialized, deterministic organic labyrinth carver in ``scripts/redesign-chapter-10.mjs`` *(retired in BL-191)*:
      - **Directional Inertia ($\ge 70\%$)**: Corridors persist in their current direction before turning, generating long winding corridors (5 to 11 tiles) with deliberate 90-degree elbows and S-curves.
      - **Branching Decision Forks & Dead Ends**: Introduces non-trivial T-junctions and deep dead-end spurs that force exploration and spatial orientation.
      - **Controlled Braid Factor ($15\text{--}20\%$)**: Selectively carves dead-end walls into loops, allowing flanking routes and circuit traversal while preserving authentic dead ends.

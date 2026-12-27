@@ -4,7 +4,7 @@
 Accepted
 
 ## Context
-Following the successful completion and merging of Chapter 1 (ADR-0049), Chapter 2 (ADR-0053), Chapter 3 (ADR-0054), Chapter 4 (ADR-0055), and Chapter 5 (ADR-0056), work advances to Phase 7 of the Game-Wide Rigor Master Plan ([`master_rigor_art_and_codex_overhaul_plan.md`](../master_rigor_art_and_codex_overhaul_plan.md), `BL-183`).
+Following the successful completion and merging of Chapter 1 (ADR-0049), Chapter 2 (ADR-0053), Chapter 3 (ADR-0054), Chapter 4 (ADR-0055), and Chapter 5 (ADR-0056), work advances to Phase 7 of the Game-Wide Rigor Master Plan (``master_rigor_art_and_codex_overhaul_plan.md`` *(tracked in [PROJECT_MANAGEMENT.md](../PROJECT_MANAGEMENT.md))*, `BL-183`).
 
 Chapter 6 ("Arcane Enigmas", Levels 21–24: "The Rune Lock", "The Cipher Dials", "The Entangled Wards", "The Grand Archive") introduces the engine's interactive minigame puzzle gates in the Crypt/Arcane biome:
 - Rune Memory puzzle gates (`puzzleType: "rune_memory"`): sequence-matching ancient glyphs.

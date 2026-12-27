@@ -6,6 +6,7 @@
  */
 
 import { ENGINE_VERSION } from '../core/version.js';
+import { DIAGNOSTIC_CODES, DiagnosticError } from '../core/diagnostics.js';
 import { LevelLoader } from '../levels/level-loader.js';
 
 export const BUNDLE_FORMAT = 'cmg.level.bundle';
@@ -74,16 +75,37 @@ export function parseLevelBundle(rawInput, options = {}) {
   try {
     parsed = typeof rawInput === 'string' ? JSON.parse(rawInput) : rawInput;
   } catch (err) {
-    throw new Error('Invalid JSON format: ' + err.message);
+    throw new DiagnosticError(
+      DIAGNOSTIC_CODES.BUNDLE_INVALID_JSON,
+      'Invalid JSON format: ' + err.message,
+      {
+        remediation: 'Verify the file is valid UTF-8 JSON without trailing commas or truncated braces.',
+        context: { reason: err.message },
+      }
+    );
   }
 
   if (!parsed || typeof parsed !== 'object') {
-    throw new Error('Invalid level payload: expected a JSON object.');
+    throw new DiagnosticError(
+      DIAGNOSTIC_CODES.BUNDLE_INVALID_PAYLOAD,
+      'Invalid level payload: expected a JSON object.',
+      {
+        remediation: 'Export the level using Map Editor Export or Bundle to produce a valid object.',
+        context: { receivedType: typeof parsed },
+      }
+    );
   }
 
   if (parsed.format === BUNDLE_FORMAT) {
     if (!parsed.level || typeof parsed.level !== 'object') {
-      throw new Error('Corrupt CMG bundle: missing "level" payload.');
+      throw new DiagnosticError(
+        DIAGNOSTIC_CODES.BUNDLE_MISSING_LEVEL,
+        'Corrupt CMG bundle: missing "level" payload.',
+        {
+          remediation: 'Re-export the .cmg.json bundle from the Map Editor so it includes the "level" field.',
+          context: { format: parsed.format },
+        }
+      );
     }
 
     const expectedChecksum = computeBundleChecksum(JSON.stringify(parsed.level));
@@ -91,8 +113,13 @@ export function parseLevelBundle(rawInput, options = {}) {
     const checksumValid = hasChecksum ? parsed.checksum === expectedChecksum : true;
 
     if (verifyChecksum && hasChecksum && !checksumValid) {
-      throw new Error(
-        `CMG bundle integrity check failed (expected ${parsed.checksum}, got ${expectedChecksum}).`
+      throw new DiagnosticError(
+        DIAGNOSTIC_CODES.BUNDLE_CHECKSUM_MISMATCH,
+        `CMG bundle integrity check failed (expected ${parsed.checksum}, got ${expectedChecksum}).`,
+        {
+          remediation: 'Re-download an unmodified bundle or re-export from the Map Editor to refresh the FNV-1a checksum.',
+          context: { expectedChecksum: parsed.checksum, actualChecksum: expectedChecksum },
+        }
       );
     }
 

@@ -144,9 +144,9 @@
       "id": "js/pages",
       "path": "js/pages",
       "ownerRole": "Page Controller & Orchestration Lead",
-      "maxFileLines": 1500,
+      "maxFileLines": 1000,
       "requiredDocs": ["docs/ARCHITECTURE.md"],
-      "customInstructions": "Keep page entry controllers <= 1,500 lines (maze-page.js currently 1,393 lines — target further decomposition <= 1,000)."
+      "customInstructions": "Keep page entry controllers <= 1,000 lines with interactive subsystems extracted under js/pages/maze/ and js/pages/test-lab/."
     },
     {
       "id": "css",

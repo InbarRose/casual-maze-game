@@ -3,6 +3,7 @@
 * **Prepared For**: [`agent-habits/agentic-scorecard`](https://github.com/agent-habits/agentic-scorecard) maintainers & rubric curators
 * **Source Repository**: `casual-maze-game` (`v1.44.0`, pure static HTML5/CSS3/ES6/Canvas 2D game, 53 levels, 160 test files, 160 SHA-256 SVGs)
 * **Date**: 2026-12-27
+* **Status**: **Upstream notified** (2026-12-27) — see §1 post-remediation `v1.45.0` scan row below.
 * **Governing Migration ADR**: [`docs/adr/0068-official-agentic-scorecard-migration.md`](adr/0068-official-agentic-scorecard-migration.md)
 * **Config File**: [`agentic-scorecard.config.json`](../agentic-scorecard.config.json)
 
@@ -16,12 +17,10 @@ Both scans were executed read-only with the official Python engine (`python -m a
 | :--- | :---: | :---: | :---: |
 | **`lite` Tier (9 criteria)** | `5.77 / 10.00` (3 gate failures) | **`6.80 / 10.00`** (0 gate failures) | **`+1.03`** |
 | **`standard` Tier (46 criteria)** | `5.72 / 10.00` (5 gate failures) | **`6.03 / 10.00`** (1 gate failure) | **`+0.31`** |
-| **`comprehensive` Tier (103 criteria, 13 active disciplines)** | `5.67 / 10.00` (5 gate failures) | **`5.86 / 10.00`** (1 gate failure) | **`+0.19`** |
-| **Discovered / Declared Components** | 26 (2 uncategorized, 26 auto-tagged) | **32** (**0 uncategorized, 0 auto-tagged**) | **-26 tagging anomalies** |
-| **Average Component Score** | `8.21 / 10.00` | **`8.29 / 10.00`** | **`+0.08`** |
-| **Component Structural Anomalies** | 24 | **2** (`MATURITY_MISMATCH` on `.github` & `assets` — see `ASC-GAP-16`) | **`-22`** |
-| **Oversized Source Files (`> hardCeilingLines`)** | 14 (13 compiled bundles + `maze-page.js`) | **0** (`--lint-structure` PASS across 306 JS / 226 JSON) | **`-14`** |
-| **Only Remaining Failing Gatekeeper** | 5 gatekeepers | `rel.obs.actionable-diagnostics` (`5.27 < 6.44`) | **`-4`** |
+| **`comprehensive` Tier** | `5.67 / 10.00` (5 failed, 103) | `5.86 / 10.00` (1 failed, 103) | **`+0.19`** (`v1.45.0`: **`5.91 / 10.00`**, 109 criteria / 14 disciplines) |
+| **Discovered / Declared Components** | 26 (2 uncategorized, 26 auto-tagged) | 32 (0 uncat, 0 auto-tag) | **`v1.45.0`: 32**, avg **`8.37 / 10.00`**, anomalies **`1`** (`assets` only) |
+| **Oversized Source Files (`> hardCeilingLines`)** | 14 (13 compiled bundles + `maze-page.js`) | 0 (max `1,393` LOC) | **`v1.45.0`: 0** (max repo-wide `js/engine/renderer.js` at **`945` LOC**) |
+| **Only Remaining Failing Gatekeeper** | 5 gatekeepers | `rel.obs.actionable-diagnostics` (`5.27 < 6.44`) | `probes_generic.py:134` hardcodes `backend/app/errors.py` (ignores `js/core/diagnostics.js`) |
 
 ---
 
