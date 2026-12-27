@@ -1,0 +1,12 @@
+# Agentic Scorecard local workspace (Habit II)
+.repo-scoring/
+
+# Local tooling, caches & secrets
+node_modules/
+.test-cache.json
+.env
+.env.local
+.env.*.local
+*.log
+.DS_Store
+Thumbs.db

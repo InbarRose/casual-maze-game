@@ -319,6 +319,19 @@ This document serves as the authoritative, prioritized master backlog for all fe
 | **BL-200** | **Deploy `floor_plate` Single-Fire Trap Encounters in Campaign (`DISC-11`)** | **P2** | `v1.40.0` | Deployed 7 validated single-fire `floor_plate` trap entities (`plate_trap_{10,18,22,26,31,35,38}`) in campaign level packages opening dead-end alcoves without altering optimal paths or bypass gating; verified live step & single-fire semantics in `wave5-verticality-and-traps.test.mjs`. | **Completed** (`BL-200`) |
 | **BL-201** | **Governance Doc & Static Purity Hygiene (`DISC-10`, `DISC-12`)** | **P3** | `v1.37.4` | Archived `docs/GAP_ANALYSIS_AND_IMPROVEMENT_PLAN.md` (`v1.19` banner), updated `"Download save backup"` tooltip/label in `js/ui/profile-modal.js:172` to `"Save Game Progress"`, disambiguated `BL-186a`/`BL-186b` in `PROJECT_MANAGEMENT.md`, and replaced external Google Fonts CDN links with a zero-CDN native system font stack enforced in `tests/validate-static.mjs`. | **Completed** (`BL-201`) |
 | **BL-202** | **Future 3D Vision: Walkable Treetop Canopies & Negative-Z Basements (`GAP-08`)** | **P3** | `v2.0.0` | Deferred long-term design ideas from `d9aa1a98 #30` & `#31`: jungle treetop canopy layer (looks like decor from Z=0, walkable floor from Z=1) and >2 elevation / negative-Z basement levels. | Planned (Deferred) |
+| **BL-203** | **Migrate Scoring, Components & Governance Planning to Official Agentic Scorecard** | **P0** | `v1.44.0` | Added `agentic-scorecard.config.json` (14 disciplines, 33 declared components, 10 module scopes), root `.gitignore` for `.repo-scoring/`, advisory `.github/workflows/agentic-scorecard.yml`, migrated `COMPONENT_AUDIT_RUBRIC.md` & `COMPONENT_SCORING_REGISTER.md` to `v3.0.0`, rescored (`lite 6.80`, `standard 6.03`, `comprehensive 5.86`, avg component `8.29`), and documented 16 upstream gaps in `docs/AGENTIC_SCORECARD_GAP_REPORT.md`. | **Completed** (ADR-0068) |
+| **BL-204** | **Standardize Structured Error Codes & Remediation Hints (`rel.obs.actionable-diagnostics`)** | **P0** | `next-step` | Unify structured error codes & actionable remediation hints across validator, bundle codec, and storage error paths to clear the final failing Agentic Scorecard gatekeeper (`5.27 → 6.44+`). | Planned |
+| **BL-205** | **Further Decompose `js/pages/maze-page.js` Below 1,000 LOC (`eng.solid.srp.file-cohesion`)** | **P1** | `next-step` | Split remaining coordinator logic in `js/pages/maze-page.js` (`1,393` LOC) under `<= 1,000` LOC (within ADR-007 coordinator target). | Planned |
+| **BL-206** | **Add Root `SECURITY.md` & `CONTRIBUTING.md` (`security-compliance` / `customer-success`)** | **P2** | `quarterly` | Add concise static-site security disclosure policy and contributor workflow guide referencing `AGENTS.md` and `npm test`. | Planned |
+| **BL-207** | **Automated Markdown Link Integrity & Scheduled External URL Check (`qual.drift.docs-and-link-integrity`)** | **P2** | `quarterly` | Add relative Markdown link validation to `tests/validate-static.mjs` and an optional scheduled external URL health workflow. | Planned |
+
+### Agentic Scorecard Planning Horizons (`agentic-scorecard.config.json` — `enterprise-strict`)
+
+| Horizon | Tickets | Primary Discipline / Domain | Target Outcome |
+| :--- | :--- | :--- | :--- |
+| **`next-step`** *(Active)* | `BL-204`, `BL-205` | `reliability / rel.obs.actionable-diagnostics`, `engineering-design / eng.solid.srp.file-cohesion` | Clear last failing gatekeeper (`standard >= 6.50`), shrink max source file `<= 1,000` LOC |
+| **`quarterly`** | `BL-206`, `BL-207` | `customer-success / cs.examples`, `quality / qual.drift.docs-and-link-integrity` | Complete governance docs & automated link hygiene |
+| **`aaa-north-star`** | `BL-202` | `gameplay-mechanics / game.spatial-and-level-architecture` | Negative-Z basements & walkable jungle treetop canopies (`v2.0.0`) |
 
 
 ---

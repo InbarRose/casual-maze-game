@@ -1,0 +1,37 @@
+name: Agentic Scorecard PR Gate
+
+on:
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  scorecard:
+    name: Agentic Scorecard Advisory Audit
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Fetch Official Agentic Scorecard
+        run: |
+          git clone --depth 1 https://github.com/agent-habits/agentic-scorecard.git /tmp/agentic-scorecard
+
+      - name: Run Structural Lint Check
+        run: |
+          PYTHONPATH=/tmp/agentic-scorecard/src/python \
+            python -m agentic_scorecard --target . --lint-structure --check
+
+      - name: Run Standard Scorecard Audit (Advisory)
+        # Advisory until upstream external-repo gaps documented in
+        # docs/AGENTIC_SCORECARD_GAP_REPORT.md and local BL-204..207 are resolved.
+        run: |
+          PYTHONPATH=/tmp/agentic-scorecard/src/python \
+            python -m agentic_scorecard --target . --profile standard --static-only --no-ops-live || true

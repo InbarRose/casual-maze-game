@@ -1,0 +1,184 @@
+{
+  "extends": "comprehensive",
+  "projectName": "casual-maze-game",
+  "primaryLanguage": "javascript",
+  "scoringStrictness": "enterprise-strict",
+  "planningHorizon": "next-step",
+  "minimumPassScore": 6.5,
+  "blockOnRegression": true,
+  "commitPostureSnapshot": false,
+  "postureSnapshotPath": ".repo-scoring/reports",
+  "disciplines": [
+    "engineering-design",
+    "quality",
+    "reliability",
+    "user-experience",
+    "product",
+    "financial",
+    "customer-success",
+    "ai-agent-development",
+    "agent-habits",
+    "gameplay-mechanics",
+    "artistic-audiovisual",
+    "music-audio-engineering",
+    "narrative-writing",
+    "mobile-client-apps"
+  ],
+  "ownerDocsToFollow": [
+    "AGENTS.md",
+    "docs/ARCHITECTURE.md",
+    "docs/LEVEL_SCHEMA.md",
+    "docs/TESTING_PLAN.md",
+    "docs/PROJECT_MANAGEMENT.md",
+    "docs/BACKLOG.md"
+  ],
+  "ownerBestPractices": [
+    "Pure static GitHub Pages architecture: Vanilla HTML5, CSS3, ES6 browser modules, Canvas 2D, zero runtime npm dependencies, zero external CDN links.",
+    "ADR-007 SOLID file limits for non-generated code: <= 500 lines ideal, <= 1,000 coordinator target, <= 1,500 hard CI ceiling (enforced in tests/validate-static.mjs Phase 4).",
+    "Dual semver sync (package.json == js/core/version.js), 100% test suite parity (tests/run-all.mjs == tests/suites/*.mjs), and zero-drift SHA-256 asset & level manifests."
+  ],
+  "sourceDirs": [
+    "js",
+    "css",
+    "scripts",
+    "levels"
+  ],
+  "ignoreDirs": [
+    ".repo-scoring",
+    "node_modules"
+  ],
+  "excludePaths": [
+    ".repo-scoring/**",
+    "js/levels/campaign-ch*.js",
+    "js/levels/tutorials.js",
+    "js/stories/storylines.js",
+    "js/stories/sunken-vaults.js"
+  ],
+  "standards": {
+    "idealFileLines": 500,
+    "hardCeilingLines": 1500,
+    "maxSourceFileBytes": 262144,
+    "maxJsonBytes": 524288
+  },
+  "versionMigrations": {
+    "renamedCriteria": {},
+    "deprecatedCriteria": []
+  },
+  "components": [
+    { "id": ".github", "path": ".github", "maturity": "production", "tags": ["infra-ci"], "scoreIndependently": true, "allowScoreDip": false },
+    { "id": "assets", "path": "assets", "maturity": "production", "tags": ["assets", "creative-visual"], "scoreIndependently": true, "allowScoreDip": false },
+    { "id": "docs", "path": "docs", "maturity": "production", "tags": ["docs", "governance"], "scoreIndependently": true, "allowScoreDip": false },
+    { "id": "levels", "path": "levels", "maturity": "production", "tags": ["game-interactive", "level-packages"], "scoreIndependently": true, "allowScoreDip": false },
+    { "id": "scripts", "path": "scripts", "maturity": "production", "tags": ["scripts", "automation"], "scoreIndependently": true, "allowScoreDip": false },
+    { "id": "test", "path": "test", "maturity": "production", "tags": ["ui-web", "redirect-entrypoint"], "scoreIndependently": true, "allowScoreDip": false },
+    { "id": "tests", "path": "tests", "maturity": "production", "tags": ["tests", "qa"], "scoreIndependently": true, "allowScoreDip": false },
+    { "id": "css", "path": "css", "maturity": "production", "tags": ["ui-web", "styles"], "scoreIndependently": true, "allowScoreDip": false },
+    { "id": "css-main", "path": "css/main", "maturity": "production", "tags": ["ui-web", "styles"], "scoreIndependently": true, "allowScoreDip": false },
+    { "id": "css-game", "path": "css/game", "maturity": "production", "tags": ["ui-web", "game-interactive", "styles"], "scoreIndependently": true, "allowScoreDip": false },
+    { "id": "css-editor", "path": "css/editor", "maturity": "production", "tags": ["ui-web", "editor-studio", "styles"], "scoreIndependently": true, "allowScoreDip": false },
+    { "id": "js", "path": "js", "maturity": "production", "tags": ["core-engine", "game-interactive"], "scoreIndependently": true, "allowScoreDip": false },
+    { "id": "js-core", "path": "js/core", "maturity": "production", "tags": ["core-engine"], "scoreIndependently": true, "allowScoreDip": false },
+    { "id": "js-core-constants", "path": "js/core/constants", "maturity": "production", "tags": ["core-engine"], "scoreIndependently": true, "allowScoreDip": false },
+    { "id": "js-core-storage", "path": "js/core/storage", "maturity": "production", "tags": ["core-engine", "persistence"], "scoreIndependently": true, "allowScoreDip": false },
+    { "id": "js-engine", "path": "js/engine", "maturity": "production", "tags": ["core-engine", "game-interactive"], "scoreIndependently": true, "allowScoreDip": false },
+    { "id": "js-engine-loop", "path": "js/engine/loop", "maturity": "production", "tags": ["core-engine", "game-interactive"], "scoreIndependently": true, "allowScoreDip": false },
+    { "id": "js-engine-render", "path": "js/engine/render", "maturity": "production", "tags": ["core-engine", "creative-visual"], "scoreIndependently": true, "allowScoreDip": false },
+    { "id": "js-engine-minimap", "path": "js/engine/minimap", "maturity": "production", "tags": ["core-engine", "ui-web"], "scoreIndependently": true, "allowScoreDip": false },
+    { "id": "js-engine-replay", "path": "js/engine/replay", "maturity": "production", "tags": ["core-engine", "qa"], "scoreIndependently": true, "allowScoreDip": false },
+    { "id": "js-entities", "path": "js/entities", "maturity": "production", "tags": ["core-engine", "game-interactive"], "scoreIndependently": true, "allowScoreDip": false },
+    { "id": "js-editor", "path": "js/editor", "maturity": "production", "tags": ["ui-web", "editor-studio"], "scoreIndependently": true, "allowScoreDip": false },
+    { "id": "js-editor-canvas", "path": "js/editor/canvas", "maturity": "production", "tags": ["ui-web", "editor-studio"], "scoreIndependently": true, "allowScoreDip": false },
+    { "id": "js-editor-inspector", "path": "js/editor/inspector", "maturity": "production", "tags": ["ui-web", "editor-studio"], "scoreIndependently": true, "allowScoreDip": false },
+    { "id": "js-editor-ui", "path": "js/editor/ui", "maturity": "production", "tags": ["ui-web", "editor-studio"], "scoreIndependently": true, "allowScoreDip": false },
+    { "id": "js-editor-validator", "path": "js/editor/validator", "maturity": "production", "tags": ["core-engine", "editor-studio"], "scoreIndependently": true, "allowScoreDip": false },
+    { "id": "js-ui", "path": "js/ui", "maturity": "production", "tags": ["ui-web"], "scoreIndependently": true, "allowScoreDip": false },
+    { "id": "js-ui-audio", "path": "js/ui/audio", "maturity": "production", "tags": ["ui-web", "music-audio"], "scoreIndependently": true, "allowScoreDip": false },
+    { "id": "js-ui-profile", "path": "js/ui/profile", "maturity": "production", "tags": ["ui-web", "progression"], "scoreIndependently": true, "allowScoreDip": false },
+    { "id": "js-ui-settings", "path": "js/ui/settings", "maturity": "production", "tags": ["ui-web", "accessibility"], "scoreIndependently": true, "allowScoreDip": false },
+    { "id": "js-pages", "path": "js/pages", "maturity": "production", "tags": ["ui-web", "game-interactive"], "scoreIndependently": true, "allowScoreDip": false },
+    { "id": "js-levels", "path": "js/levels", "maturity": "production", "tags": ["game-interactive", "level-packages"], "scoreIndependently": true, "allowScoreDip": false },
+    { "id": "js-stories", "path": "js/stories", "maturity": "production", "tags": ["game-interactive", "worldbuilding-narrative"], "scoreIndependently": true, "allowScoreDip": false }
+  ],
+  "moduleScopes": [
+    {
+      "id": "js/core",
+      "path": "js/core",
+      "ownerRole": "Core Infrastructure & Storage Architect",
+      "maxFileLines": 700,
+      "requiredDocs": ["docs/ARCHITECTURE.md"],
+      "customInstructions": "Pure browser ES6 modules; zero runtime dependencies; keep constants and storage submodules acyclic."
+    },
+    {
+      "id": "js/engine",
+      "path": "js/engine",
+      "ownerRole": "Game Engine & Rendering Architect",
+      "maxFileLines": 1000,
+      "requiredDocs": ["docs/ARCHITECTURE.md"],
+      "customInstructions": "Maintain decoupled GameLoop/GamePresenter and Canvas 2D sub-renderers with topdown blueprint parity."
+    },
+    {
+      "id": "js/entities",
+      "path": "js/entities",
+      "ownerRole": "Domain Entity & Mechanics Engineer",
+      "maxFileLines": 800,
+      "requiredDocs": ["docs/ARCHITECTURE.md", "docs/LEVEL_SCHEMA.md"],
+      "customInstructions": "Extend BaseEntity polymorphically; keep sprite rendering separated from domain behavior."
+    },
+    {
+      "id": "js/editor",
+      "path": "js/editor",
+      "ownerRole": "Map Editor Studio Lead",
+      "maxFileLines": 850,
+      "requiredDocs": ["docs/LEVEL_SCHEMA.md"],
+      "customInstructions": "Keep canvas tools, UI modals, inspector forms, validators, and bundle codecs cleanly separated."
+    },
+    {
+      "id": "js/ui",
+      "path": "js/ui",
+      "ownerRole": "UI, Audio & Accessibility Lead",
+      "maxFileLines": 700,
+      "requiredDocs": ["docs/ARCHITECTURE.md"],
+      "customInstructions": "Preserve zero-CDN typography, keyboard/touch/gamepad parity, reduced-motion checks, and pure Web Audio synthesis."
+    },
+    {
+      "id": "js/pages",
+      "path": "js/pages",
+      "ownerRole": "Page Controller & Orchestration Lead",
+      "maxFileLines": 1500,
+      "requiredDocs": ["docs/ARCHITECTURE.md"],
+      "customInstructions": "Keep page entry controllers <= 1,500 lines (maze-page.js currently 1,393 lines — target further decomposition <= 1,000)."
+    },
+    {
+      "id": "css",
+      "path": "css",
+      "ownerRole": "Visual Styling & Responsive Layout Lead",
+      "maxFileLines": 850,
+      "requiredDocs": ["docs/ARCHITECTURE.md"],
+      "customInstructions": "Use modular @import entry points preserving exact CSS cascade order and zero external font CDNs."
+    },
+    {
+      "id": "scripts",
+      "path": "scripts",
+      "ownerRole": "Content Pipeline & Audit Tooling Engineer",
+      "maxFileLines": 600,
+      "requiredDocs": ["docs/LEVEL_SCHEMA.md"],
+      "customInstructions": "Maintain only active compiler, manifest, and telemetry scripts; zero one-off level patch scripts."
+    },
+    {
+      "id": "tests",
+      "path": "tests",
+      "ownerRole": "QA & Test Harness Engineer",
+      "maxFileLines": 600,
+      "requiredDocs": ["docs/TESTING_PLAN.md"],
+      "customInstructions": "Maintain 100% parity between tests/run-all.mjs and tests/suites/*.mjs; zero external test frameworks."
+    },
+    {
+      "id": "docs",
+      "path": "docs",
+      "ownerRole": "Governance & Architecture Documentation Steward",
+      "maxFileLines": 2000,
+      "requiredDocs": ["AGENTS.md"],
+      "customInstructions": "Keep ADRs, backlog, project management, and scoring registers synchronized with live code and telemetry."
+    }
+  ]
+}

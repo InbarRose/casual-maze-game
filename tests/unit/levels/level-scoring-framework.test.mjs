@@ -113,15 +113,34 @@ describe('Levels > Ground-Truth Empirical Level Scoring Framework & Rubric v5.0.
     assert(distinctScores.size >= 15, `At least 15 distinct individualized level scores (got ${distinctScores.size})`);
   });
 
-  it('verifies Component Audit Rubric & Register v2.0.0 calibration and factual accuracy (BL-195, DISC-07)', () => {
+  it('verifies Official Agentic Scorecard config, .gitignore, v3.0.0 rubric/register & upstream gap report (BL-203, ADR-0068)', () => {
+    const configPath = path.join(rootDir, 'agentic-scorecard.config.json');
+    assert(fs.existsSync(configPath), 'agentic-scorecard.config.json exists');
+    const cfg = JSON.parse(fs.readFileSync(configPath, 'utf8'));
+    assertEqual(cfg.projectName, 'casual-maze-game', 'Config targets casual-maze-game');
+    assertEqual(cfg.extends, 'comprehensive', 'Config extends comprehensive');
+    assert(Array.isArray(cfg.disciplines) && cfg.disciplines.length >= 13, 'Declares core + extended disciplines');
+    assert(Array.isArray(cfg.components) && cfg.components.length >= 25, 'Declares >= 25 explicit components');
+    assert(Array.isArray(cfg.moduleScopes) && cfg.moduleScopes.length >= 5, 'Declares moduleScopes');
+    assert(cfg.excludePaths.includes('.repo-scoring/**'), 'Excludes .repo-scoring/**');
+
+    const gitignorePath = path.join(rootDir, '.gitignore');
+    assert(fs.existsSync(gitignorePath), '.gitignore exists');
+    assert(fs.readFileSync(gitignorePath, 'utf8').includes('.repo-scoring/'), '.gitignore ignores .repo-scoring/');
+
     const rubric = fs.readFileSync(path.join(rootDir, 'docs', 'COMPONENT_AUDIT_RUBRIC.md'), 'utf8');
-    assert(rubric.includes('2.0.0'), 'Component rubric defines Version 2.0.0');
-    assert(rubric.includes('5 (MSP)'), 'Component rubric anchors Score 5 to MSP');
-    assert(rubric.includes('10 (AAA)'), 'Component rubric anchors Score 10 to AAA');
+    assert(rubric.includes('3.0.0'), 'Component rubric defines Version 3.0.0 (Official Agentic Scorecard)');
+    assert(rubric.includes('Agentic Scorecard'), 'Component rubric references Agentic Scorecard');
 
     const register = fs.readFileSync(path.join(rootDir, 'docs', 'COMPONENT_SCORING_REGISTER.md'), 'utf8');
-    assert(register.includes('v2.0.0'), 'Component register uses Rubric v2.0.0');
+    assert(register.includes('v3.0.0'), 'Component register uses v3.0.0');
     assert(!register.includes('X / 32 Levels Conquered'), 'Component register removes stale 32-level counter');
-    assert(register.includes('**CMP-08**') && register.includes('**Open**: Multi-room authoring (`BL-49`)'), 'CMP-08 marks BL-49 honestly as Open');
+    assert(!register.includes('**Open**: Multi-room authoring (`BL-49`)'), 'BL-49 no longer listed as Open');
+
+    const gapReport = fs.readFileSync(path.join(rootDir, 'docs', 'AGENTIC_SCORECARD_GAP_REPORT.md'), 'utf8');
+    for (let i = 1; i <= 16; i++) {
+      const id = `ASC-GAP-${String(i).padStart(2, '0')}`;
+      assert(gapReport.includes(id), `Gap report documents ${id}`);
+    }
   });
 });

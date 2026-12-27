@@ -64,10 +64,12 @@ Detailed architectural specifications and schemas are maintained in `docs/`:
 * **[Testing Plan & Quality Assurance](docs/TESTING_PLAN.md)**: Zero-dependency test harness, subsystem coverage matrices, user journeys, future activity templates, and CI gating.
 * **[Subsystem Architecture & File Map](docs/ARCHITECTURE.md)**: Engine loops, camera math, 2D raycasting LoS, multi-elevation bridges (`B_EW`, `B_NS`), directional ramps (`R_*`), and complete directory tree.
 * **[Level Schema Reference](docs/LEVEL_SCHEMA.md)**: Canonical JSON level format, entity definitions (`key`, `door`, `lever`), and configuration flags.
-* **[Component Audit Rubric](docs/COMPONENT_AUDIT_RUBRIC.md)**: 6-Chair simulated expert panel evaluation standard for all platform components and subsystems.
-* **[Component Scoring Register](docs/COMPONENT_SCORING_REGISTER.md)**: Master quality scores, gap analysis, and directives across all 19 application components.
-* **[Level Audit Rubric](docs/LEVEL_AUDIT_RUBRIC.md)**: 6-Chair expert panel evaluation standard for campaign levels and story chapters.
-* **[Level Scoring Register](docs/LEVEL_SCORING_REGISTER.md)**: Master quality scores across all 42 official levels.
+* **[Agentic Scorecard Config](agentic-scorecard.config.json)**: Official repository scoring configuration (14 disciplines, 33 declared components, 10 module scopes, `enterprise-strict`, `next-step` horizon).
+* **[Component Audit Rubric](docs/COMPONENT_AUDIT_RUBRIC.md)**: Official Agentic Scorecard `v3.0.0` governance standard and legacy 6-Chair crosswalk.
+* **[Component Scoring Register](docs/COMPONENT_SCORING_REGISTER.md)**: Live Official Agentic Scorecard results (`lite`, `standard`, `comprehensive`), discipline breakdown, and 32 independent component scores.
+* **[Agentic Scorecard Upstream Gap Report](docs/AGENTIC_SCORECARD_GAP_REPORT.md)**: 16 upstream criteria/probe/tooling gaps (`ASC-GAP-01`–`ASC-GAP-16`) ready for feedback to `agent-habits/agentic-scorecard`.
+* **[Level Audit Rubric](docs/LEVEL_AUDIT_RUBRIC.md)**: 8-Chair empirical expert panel evaluation standard (`v5.0.0`) for campaign levels, tutorials, and story chapters.
+* **[Level Scoring Register](docs/LEVEL_SCORING_REGISTER.md)**: Live-telemetry quality scores across all 53 official levels (per-level companion register).
 * **[Project Management & Backlog](docs/PROJECT_MANAGEMENT.md)**: Active roadmap, completed milestone history, and TODO backlog ([`docs/BACKLOG.md`](docs/BACKLOG.md)).
 * **[User Prompt Ledger & Gap Audit](docs/USER_PROMPT_LEDGER.md)**: Authoritative register of all 183 historical user prompts mapped against live repo status, discrepancies (`DISC-01`–`DISC-12`), and remaining gaps (`GAP-01`–`GAP-08`).
 * **[Architectural Decision Records (ADRs)](docs/adr/)**: Architectural records and rationale.

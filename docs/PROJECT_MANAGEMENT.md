@@ -4,6 +4,15 @@ This document tracks project milestones, current release status, active developm
 
 ---
 
+### Active Milestone: `v1.44.0` — Official Agentic Scorecard Migration & Upstream Gap Report (In PR Review)
+
+- [x] **Scorecard Config & Git-Ignored Workspace (`BL-203`, `ADR-0068`)**: Added [`agentic-scorecard.config.json`](../agentic-scorecard.config.json) (14 disciplines, 33 declared components, 10 `moduleScopes`, compiled bundle exclusions matching `validate-static.mjs`), root `.gitignore` ignoring `.repo-scoring/`, and advisory `.github/workflows/agentic-scorecard.yml` (`--lint-structure --check` passes `0` violations).
+- [x] **Empirical Rescore & Docs Migration (`v3.0.0`)**: Migrated `COMPONENT_AUDIT_RUBRIC.md` & `COMPONENT_SCORING_REGISTER.md` to `v3.0.0` (`lite` `5.77→6.80`, `standard` `5.72→6.03`, `comprehensive` `5.67→5.86`, avg component `8.29/10`, anomalies `24→2`) with zero app code edits (Habit I).
+- [x] **Upstream Gap Report**: Authored [`docs/AGENTIC_SCORECARD_GAP_REPORT.md`](AGENTIC_SCORECARD_GAP_REPORT.md) detailing 16 upstream gaps (`ASC-GAP-01`–`ASC-GAP-16`), 18+24 criterion crosswalks, and proposed YAML criteria for `agent-habits/agentic-scorecard`.
+- [x] **Next-Step Horizon Queued**: Logged `BL-204` (`rel.obs.actionable-diagnostics`), `BL-205` (`maze-page.js <= 1,000`), `BL-206` (`SECURITY.md` / `CONTRIBUTING.md`), and `BL-207` (Markdown link check).
+
+---
+
 ### Active Milestone: `v1.43.0` — Wave 8: Biome Reverb Acoustics, Weather Particles & Branching Dialogue (Completed & Verified)
 
 - [x] **Procedural Web Audio Biome Reverb (`BL-171`, `GAP-07`, `ADR-0067`)**: Added `js/ui/audio/audio-reverb.js` with deterministic stereo decaying noise impulse responses across 5 biomes (`dungeon`, `temple`, `glacial`, `jungle`, `magma`) wired into `audio-ambience.js`.
