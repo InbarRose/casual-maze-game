@@ -1,60 +1,123 @@
-# Master Component Scoring Register & Subsystem Audit
+# Master Component Scoring Register & Official Agentic Scorecard Audit (`v3.0.0`)
 
-This document records the honest, calibrated baseline evaluations for all **19 platform components and subsystems** in the **Casual Maze Game** under [Component Audit Rubric v2.0.0](COMPONENT_AUDIT_RUBRIC.md) (`BL-195`, `DISC-07`, `v1.40.2`).
+This document records the live, empirically measured **Official Agentic Scorecard** evaluation for `casual-maze-game` (`v1.44.0`, `BL-203`, `ADR-0068`) under [COMPONENT_AUDIT_RUBRIC.md v3.0.0](COMPONENT_AUDIT_RUBRIC.md) and [`agentic-scorecard.config.json`](../agentic-scorecard.config.json).
 
-* **Audit Standard**: 6-Chair Expert Panel Review (`v2.0.0` — Column-Anchored 1–10 AAA Benchmark Edition)
-* **Calibration Philosophy**: **Score 5 = MSP**, **Score 10 = AAA Best-In-Class**. Zero credit is given for *Planned* or unbuilt backlog tickets (`BL-49`, `BL-144`, `BL-171–173`, `BL-197`, `BL-198`, `BL-199` editor assistant).
-* **Portfolio Average (Post-Wave 5)**: **40.27 / 60.00 (67.1% — B Tier)** — honest commercial-indie foundation with clearly tracked Wave 7–8 polish gaps.
-
----
-
-## 1. Master Component Quality League Table
-
-| ID | Component / Subsystem | C1 (Juice) | C2 (Static) | C3 (UI/UX) | C4 (Mechanics) | C5 (Progress) | C6 (Access/DX) | Master (/60) | Tier | Key Open Gaps |
-| :---: | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :--- |
-| **CMP-01** | **Universal App Shell & Global Navigation** | 6.33 | 9.00 | 7.33 | 5.67 | 6.67 | 6.67 | **41.67** (69.5%) | **B** | Zero-CDN system fonts (`BL-201`) & dynamic 40/10/53 Hub counts (`BL-193`) live |
-| **CMP-02** | **2.5D Canvas Rendering & Visual FX Engine** | 7.33 | 8.67 | 7.00 | 7.33 | 5.33 | 6.33 | **42.00** (70.0%) | **B+** | Weather particles (`BL-172`) & Blueprint hover tooltip (`BL-197`) open |
-| **CMP-03** | **Core Gameplay Loop & State Machine** | 6.33 | 9.00 | 6.67 | 7.67 | 6.00 | 7.67 | **43.33** (72.2%) | **B+** | `game-loop.js` split (`3,064→815 LOC`, `BL-60`); ADR-007 CI guard live |
-| **CMP-04** | **Controls, Input Handling & Multi-Input Parity** | 6.33 | 8.67 | 7.33 | 7.67 | 5.00 | 7.00 | **42.00** (70.0%) | **B+** | Blueprint tile inspect tooltip (`BL-197`) open |
-| **CMP-05** | **Minimap & Tactical Navigation** | 6.00 | 8.67 | 6.67 | 6.67 | 5.33 | 6.33 | **39.67** (66.1%) | **B** | Split `minimap.js` (`BL-141`); richer room-link minimap polish open |
-| **CMP-06** | **In-Game HUD & Contextual Action Feedback** | 6.67 | 8.67 | 7.33 | 6.67 | 5.67 | 7.00 | **42.00** (70.0%) | **B+** | `maze-page.js` split into `js/pages/maze/` (`DISC-03`) |
-| **CMP-07** | **In-Game Menus & Overlays (Pause, Victory)** | 6.67 | 8.67 | 7.67 | 6.67 | 6.00 | 7.33 | **43.00** (71.7%) | **B+** | Multi-branch dialogue modal support (`BL-173`) open |
-| **CMP-08** | **Map Editor Studio: Canvas & Editing Tools** | 6.00 | 8.67 | 6.67 | 6.33 | 4.67 | 6.33 | **38.67** (64.5%) | **B** | **Open**: Multi-room authoring (`BL-49`), `.cmg.json` bundles (`BL-144`), placement auto-prompt (`BL-199`) |
-| **CMP-09** | **Map Editor Studio: History Stack & Prefabs** | 5.67 | 8.67 | 6.67 | 6.67 | 5.00 | 6.33 | **39.00** (65.0%) | **B** | **Open**: `.cmg.json` bundle archive import/export (`BL-144`) |
-| **CMP-10** | **Map Editor Studio: Diagnostics, Auto-Fix & Layer HUD** | 5.67 | 8.67 | 7.00 | 7.00 | 5.00 | 6.67 | **40.00** (66.7%) | **B** | **Open**: Placement auto-suggestion prompt (`BL-199`); validator split (`BL-135`) done |
-| **CMP-11** | **Vector SVG Asset Pipeline & Thematic Styling** | 6.67 | 9.00 | 7.00 | 6.00 | 5.33 | 6.33 | **40.33** (67.2%) | **B** | 160 SHA-256 verified SVGs; future treetop canopy layer deferred (`BL-202`) |
-| **CMP-12** | **Web Audio FX & Procedural Ambience Engine** | 6.00 | 8.67 | 5.67 | 6.00 | 4.33 | 5.67 | **36.33** (60.6%) | **B** | Split `audio-ambience.js` (`BL-138`); **Open**: biome reverb/echo (`BL-171`) |
-| **CMP-13** | **Storage, Save State & Persistence Engine** | 4.67 | 9.00 | 6.33 | 6.67 | 6.33 | 6.00 | **39.00** (65.0%) | **B** | Split `js/core/storage/` (`BL-134`); **Open**: `.cmg.json` level bundles (`BL-144`) |
-| **CMP-14** | **Player Profile, Medals & Prestige Progression** | 6.67 | 8.67 | 7.33 | 6.33 | 7.00 | 6.67 | **42.67** (71.1%) | **B+** | **Open**: Unlockable secret bonus levels & concealed corner items (`BL-198`) |
-| **CMP-15** | **Settings & Configuration System** | 5.67 | 8.67 | 7.33 | 6.67 | 5.33 | 7.33 | **41.00** (68.3%) | **B** | Split `js/ui/settings/` (`BL-136`); weather particle toggle pending (`BL-172`) |
-| **CMP-16** | **Help, Onboarding & Architect Handbook** | 5.33 | 8.67 | 6.67 | 6.00 | 5.00 | 7.00 | **38.67** (64.5%) | **B** | Interactive blueprint hover legend (`BL-197`) open |
-| **CMP-17** | **Diagnostic Lab, Replay Theater & QA Harness** | 6.67 | 9.00 | 7.00 | 7.67 | 5.33 | 8.33 | **44.00** (73.3%) | **B+** | 5 parallel CI jobs (Node 22.x), 163 suites / 813 tests, stale runner path fixed |
-| **CMP-18** | **Community Feedback & Bug Reporting Channels** | 4.67 | 8.67 | 6.67 | 6.33 | 5.00 | 7.00 | **38.33** (63.9%) | **B** | Pure static GitHub issue routing; zero backend |
-| **CMP-19** | **Accessibility & Sensory Inclusivity** | 4.67 | 9.00 | 6.33 | 5.67 | 4.67 | 7.33 | **37.67** (62.8%) | **B** | Colorblind shapes, high-contrast, reduced-motion checks; keyboard audit polish open |
+* **Engine**: Official Python `agentic_scorecard` CLI (`--static-only --no-ops-live`, `enterprise-strict`, `next-step` horizon)
+* **Run ID**: `run-9043d723c939` (zero application code modified — Habit I read-only evaluation)
+* **Local Artifacts**: `.repo-scoring/reports/` (git-ignored per Habit II)
+* **Upstream Gap Feedback**: [`docs/AGENTIC_SCORECARD_GAP_REPORT.md`](AGENTIC_SCORECARD_GAP_REPORT.md) (`ASC-GAP-01`–`ASC-GAP-16`)
 
 ---
 
-## 2. Key Corrections vs. Rubric v1.0.0 (`DISC-07`)
+## 1. Multi-Tier Headline Scores (Baseline vs. Post-Config)
 
-* **`CMP-01` (Universal App Shell)**: Removed stale hardcoded 32-level counter claim. Reflects live dynamic counts (**40 Campaign / 10 Chapters / 53 Total Levels**, `BL-193`) and zero-CDN system font stack (`BL-201`).
-* **`CMP-03` (Core Gameplay Loop)**: Reflects true `v1.38.2` decomposition of `js/engine/game-loop.js` (**3,064 → 815 LOC**) into 6 acyclic modules under `js/engine/loop/` plus `GamePresenter` (`BL-60`, `BL-192a`, `DISC-02`) and the `v1.39.3` CI `[Phase 4]` ADR-007 1,500-LOC guardrail (`DISC-03`).
-* **`CMP-08` (Map Editor Studio Canvas & Editing Tools)**: Removed inaccurate credit for Planned **`BL-49`** (multi-room story authoring remains **open** for Wave 7). Reflects completed `v1.39.0` modularization of `editor-canvas.js` (**1,868 → 669 LOC**) and `editor-ui.js` (**1,504 → 311 LOC**) (`BL-58`, `BL-132`).
-* **`CMP-12` (Web Audio FX)**: Notes shadowed duplicate `playMove()` cleanup and `audio-ambience.js` extraction (`BL-138`); keeps procedural reverb/echo (`BL-171`) honestly unscored until shipped.
-* **`CMP-17` (Diagnostic Lab & QA Harness)**: Reflects Node 22.x 5-job parallel CI matrix (`BL-196`, `DISC-09`), `test-lab-page.js` split, fixed `tests/browser-test-runner.js` dynamic import path, and 163 suites / 813 passing tests (incl. Headless E2E).
+| Tier Profile | Criteria | No-Config Baseline | Post-Config (`v1.44.0`) | Δ | Tier | Gate Verdict |
+| :--- | :---: | :---: | :---: | :---: | :---: | :--- |
+| **`lite`** | `9` | `5.77 / 10.00` (3 failed) | **`6.80 / 10.00`** (0 failed) | **`+1.03`** | **C** | `HOLD (Requires Remediation Plan)` |
+| **`standard`** | `46` | `5.72 / 10.00` (5 failed) | **`6.03 / 10.00`** (1 failed) | **`+0.31`** | **C** | `BLOCKED BY GATEKEEPER (1 failed)` |
+| **`comprehensive`** | `103` | `5.67 / 10.00` (5 failed) | **`5.86 / 10.00`** (1 failed) | **`+0.19`** | **C** | `BLOCKED BY GATEKEEPER (1 failed)` |
+
+* **Structural Lint (`--lint-structure`)**: **PASS** (`0` line violations, `0` size violations, `0` AST issues, `0` JSON errors, `0` Markdown lint violations, `0` repo-org violations across `306` JS & `226` JSON files; `13` compiled level bundles excluded by config; max source file `js/pages/maze-page.js` at `1,393` lines).
+* **Only Remaining Failing Gatekeeper**: `rel.obs.actionable-diagnostics` (`5.27 < 6.44`).
+* **Authored File Coverage**: `99.88%` (`855 / 856` authored files, `693` scanned in `dual-cross`, `187,744` lines, `0` dropped, `1,982.74 ms`).
 
 ---
 
-## 3. Granular Component Notes & Remaining Directives
+## 2. Comprehensive Discipline Scores (`run-9043d723c939`)
 
-* **Wave 7 Completed (`v1.41.0`–`v1.42.0`, `ADR-0066`)**:
-  * `BL-197` (`CMP-02`, `CMP-04`, `CMP-16`): Interactive Top-Down Blueprint hover/click tile tooltip — **Done**.
-  * `BL-199` (`CMP-08`, `CMP-10`): Editor canvas auto-prompt & architecture suggestion assistant on spawn/exit placement — **Done**.
-  * `BL-198` (`CMP-14`): Concealed invisible floor-corner bonus items + 2 unlockable secret bonus levels — **Done**.
-  * `BL-144` (`CMP-08`, `CMP-09`, `CMP-13`): Universal `.cmg.json` level bundle export/import with FNV-1a checksum — **Done**.
-  * `BL-49` (`CMP-08`): Multi-room Story authoring bar inside Map Editor — **Done**.
-* **Wave 8 Completed (`v1.43.0`, `ADR-0067`)**:
-  * `BL-171` (`CMP-12`): Procedural Web Audio biome reverb/echo convolution node — **Done**.
-  * `BL-172` (`CMP-02`, `CMP-15`): Toggleable canvas weather particles obeying ADR-0064 decor cap and `prefers-reduced-motion` — **Done**.
-  * `BL-173` (`CMP-07`): Multi-branch NPC/lectern dialogue nodes — **Done**.
-* **Deferred (`v2.0.0`)**:
-  * `BL-202` (`CMP-11`): Walkable jungle treetop canopies & negative-Z basements.
+| Discipline ID | Title | Baseline | Post-Config Score | Future Target | +Δ |
+| :--- | :--- | :---: | :---: | :---: | :---: |
+| `engineering-design` | Engineering Design & Architecture | `5.61` | **`6.09 / 10`** | `6.15` | `+0.06` |
+| `quality` | Quality, Testing & Verification | `6.30` | **`6.30 / 10`** | `6.30` | `+0.00` |
+| `reliability` | Reliability, Observability & Operational Safety | `4.78` | **`5.29 / 10`** | `5.37` | `+0.08` |
+| `user-experience` | UX, Visualization & Developer Ergonomics | `5.02` | **`5.02 / 10`** | `5.02` | `+0.00` |
+| `product` | Product Vision, Agent Habits & Governance | `6.20` | **`6.44 / 10`** | `6.44` | `+0.00` |
+| `financial` | Financial, Token & Computational Efficiency | `5.17` | **`5.92 / 10`** | `6.02` | `+0.10` |
+| `customer-success` | Customer Success, Onboarding & Ecosystem | `5.47` | **`5.67 / 10`** | `5.67` | `+0.00` |
+| `ai-agent-development` | AI & Agentic Development Governance | `6.16` | **`6.16 / 10`** | `6.16` | `+0.00` |
+| `agent-habits` | Agentic Systems Habits (`agent-habits.github.io`) | `5.41` | **`5.70 / 10`** | `5.70` | `+0.00` |
+| `gameplay-mechanics` | Gameplay Mechanics, Balance & Spatial Design | `5.96` | **`5.96 / 10`** | `6.24` | `+0.28` |
+| `narrative-writing` | Narrative Design, Writing & Editorial Craft | `5.88` | **`5.88 / 10`** | `5.88` | `+0.00` |
+| `artistic-audiovisual` | Artistic Direction, Visuals & Sound Design | `5.76` | **`5.76 / 10`** | `6.19` | `+0.43` |
+| `music-audio-engineering` | Music Production, DSP & Interactive Audio | `5.79` | **`5.79 / 10`** | `5.79` | `+0.00` |
+
+---
+
+## 3. Independent Component Scores (`--score-components`)
+
+* **Components Scored**: **`32`** (`33` declared in `agentic-scorecard.config.json`; `js/stories` omitted automatically because its compiled files match `excludePaths`).
+* **Average Component Score**: **`8.29 / 10.00`** (up from `8.21` baseline).
+* **Uncategorized / Auto-Tagged**: **`0 / 0`** (down from `2` uncategorized and `26` auto-tagged).
+* **Structural Anomalies**: **`2`** (down from `24`) — both are false-positive `MATURITY_MISMATCH` warnings on zero-code directories (`.github` and `assets`, tracked upstream as `ASC-GAP-16`).
+
+| Component ID | Path | Maturity | Code Files | Matching Tests | Score (/10) | Status |
+| :--- | :--- | :---: | :---: | :---: | :---: | :---: |
+| `.github` | `.github` | `production` | `0` | `2` | **`5.20`** | `NEEDS_ATTENTION` *(see `ASC-GAP-16`)* |
+| `assets` | `assets` | `production` | `0` | `13` | **`5.20`** | `NEEDS_ATTENTION` *(see `ASC-GAP-16`)* |
+| `css` | `css` | `production` | `13` | `120` | **`8.54`** | `HEALTHY` |
+| `css-editor` | `css/editor` | `production` | `2` | `34` | **`8.54`** | `HEALTHY` |
+| `css-game` | `css/game` | `production` | `4` | `120` | **`8.54`** | `HEALTHY` |
+| `css-main` | `css/main` | `production` | `3` | `33` | **`8.54`** | `HEALTHY` |
+| `docs` | `docs` | `production` | `0` | `4` | **`7.80`** | `HEALTHY` |
+| `js` | `js` | `production` | `114` | `114` | **`8.54`** | `HEALTHY` |
+| `js-core` | `js/core` | `production` | `17` | `91` | **`8.54`** | `HEALTHY` |
+| `js-core-constants` | `js/core/constants` | `production` | `4` | `57` | **`8.54`** | `HEALTHY` |
+| `js-core-storage` | `js/core/storage` | `production` | `5` | `29` | **`8.54`** | `HEALTHY` |
+| `js-editor` | `js/editor` | `production` | `22` | `35` | **`8.54`** | `HEALTHY` |
+| `js-editor-canvas` | `js/editor/canvas` | `production` | `3` | `47` | **`8.54`** | `HEALTHY` |
+| `js-editor-inspector` | `js/editor/inspector` | `production` | `3` | `5` | **`8.54`** | `HEALTHY` |
+| `js-editor-ui` | `js/editor/ui` | `production` | `3` | `3` | **`8.54`** | `HEALTHY` |
+| `js-editor-validator` | `js/editor/validator` | `production` | `2` | `18` | **`8.54`** | `HEALTHY` |
+| `js-engine` | `js/engine` | `production` | `29` | `82` | **`8.54`** | `HEALTHY` |
+| `js-engine-loop` | `js/engine/loop` | `production` | `6` | `29` | **`8.54`** | `HEALTHY` |
+| `js-engine-minimap` | `js/engine/minimap` | `production` | `1` | `26` | **`8.54`** | `HEALTHY` |
+| `js-engine-render` | `js/engine/render` | `production` | `7` | `24` | **`8.54`** | `HEALTHY` |
+| `js-engine-replay` | `js/engine/replay` | `production` | `1` | `16` | **`8.54`** | `HEALTHY` |
+| `js-entities` | `js/entities` | `production` | `15` | `94` | **`8.54`** | `HEALTHY` |
+| `js-levels` | `js/levels` | `production` | `3` | `43` | **`8.54`** | `HEALTHY` |
+| `js-pages` | `js/pages` | `production` | `7` | `4` | **`8.54`** | `HEALTHY` |
+| `js-ui` | `js/ui` | `production` | `21` | `20` | **`8.54`** | `HEALTHY` |
+| `js-ui-audio` | `js/ui/audio` | `production` | `2` | `12` | **`8.54`** | `HEALTHY` |
+| `js-ui-profile` | `js/ui/profile` | `production` | `1` | `14` | **`8.54`** | `HEALTHY` |
+| `js-ui-settings` | `js/ui/settings` | `production` | `2` | `12` | **`8.54`** | `HEALTHY` |
+| `levels` | `levels` | `production` | `0` | `43` | **`7.80`** | `HEALTHY` |
+| `scripts` | `scripts` | `production` | `6` | `3` | **`8.54`** | `HEALTHY` |
+| `test` | `test` | `production` | `1` | `120` | **`8.54`** | `HEALTHY` |
+| `tests` | `tests` | `production` | `185` | `120` | **`8.54`** | `HEALTHY` |
+
+---
+
+## 4. Legacy `CMP-01`–`CMP-19` Functional Subsystem Mapping (Waves 7 & 8 Complete)
+
+All previously open Wave 7 and Wave 8 tickets are **completed** as of `v1.43.0` (`#153`–`#156`):
+
+| Legacy ID | Subsystem | Agentic Scorecard Component(s) | Completed Features (`v1.41.0`–`v1.43.0`) | Remaining Deferred |
+| :---: | :--- | :--- | :--- | :--- |
+| **CMP-01** | App Shell & Navigation | `js-pages`, `css-main` | Dynamic 40/10/53 Hub counts (`BL-193`), zero-CDN fonts (`BL-201`) | — |
+| **CMP-02** | 2.5D Canvas & Visual FX | `js-engine-render` | Blueprint tooltip (`BL-197`), weather particles (`BL-172`) | — |
+| **CMP-03** | Core Gameplay Loop | `js-engine-loop` | `game-loop.js` split (`BL-60`), `GamePresenter`, ADR-007 guard | — |
+| **CMP-04** | Controls & Multi-Input | `js-engine`, `js-ui` | Blueprint hover/click inspect (`BL-197`) | — |
+| **CMP-05** | Minimap & Radar | `js-engine-minimap` | Modular `minimap-renderer.js` (`BL-141`) | — |
+| **CMP-06** | HUD & Action Feedback | `js-pages`, `css-game` | Modular `maze-hud-and-feed.js` (`DISC-03`) | — |
+| **CMP-07** | Pause, Victory & Dialogue | `js-pages`, `js-ui` | Multi-branch `DialogueTreeSession` (`BL-173`) | — |
+| **CMP-08** | Map Editor Canvas & Tools | `js-editor`, `js-editor-canvas`, `js-editor-ui` | Multi-room authoring (`BL-49`), `.cmg.json` bundles (`BL-144`), portal assistant (`BL-199`) | — |
+| **CMP-09** | Editor History & Prefabs | `js-editor`, `js-editor-ui` | `.cmg.json` FNV-1a bundle codec (`BL-144`) | — |
+| **CMP-10** | Editor Diagnostics & Layer HUD | `js-editor-validator`, `js-editor-inspector` | Shared `architecture-assistant.js` (`BL-199`) | — |
+| **CMP-11** | Vector SVG Asset Pipeline | `assets`, `scripts` | 160 SHA-256 verified SVGs | `BL-202` (`v2.0.0`) |
+| **CMP-12** | Web Audio & Ambience | `js-ui-audio` | Procedural biome convolution reverb (`BL-171`) | — |
+| **CMP-13** | Storage & Persistence | `js-core-storage` | Modular storage facade (`BL-134`), bundle codec (`BL-144`) | — |
+| **CMP-14** | Profile, Medals & Secrets | `js-ui-profile`, `js-levels` | Concealed relics (`L4, L12, L24`) + 2 unlockable 3D bonus vaults (`BL-198`) | — |
+| **CMP-15** | Settings System | `js-ui-settings` | `#setting-weather-particles` toggle (`BL-172`) | — |
+| **CMP-16** | Help & Architect Handbook | `docs`, `js-ui` | Blueprint legend/tooltip (`BL-197`) | — |
+| **CMP-17** | Diagnostic Lab & QA | `js-engine-replay`, `tests`, `.github` | 5 parallel CI jobs + Agentic Scorecard workflow (`v1.44.0`) | — |
+| **CMP-18** | Feedback & Bug Reporting | `js-ui` | Static GitHub issue routing | — |
+| **CMP-19** | Accessibility & Inclusivity | `js-ui`, `css` | Colorblind shapes, high-contrast, `prefers-reduced-motion` weather suppression | — |
+
+---
+
+## 5. Top Realistic Next-Step Improvements (from Official Report)
+
+1. **`BL-204` (`P0`, `rel.obs.actionable-diagnostics`)**: Standardize structured error codes and remediation hints across validator, bundle codec, and storage error paths (only remaining failing gatekeeper: `5.27 → 6.44+`).
+2. **`BL-205` (`P1`, `eng.solid.srp.file-cohesion`)**: Further split `js/pages/maze-page.js` (`1,393` lines → `<= 1,000` lines) along cohesive controllers.
+3. **`BL-206` (`P2`, `sec` / `customer-success`)**: Add concise root `SECURITY.md` and `CONTRIBUTING.md` governance documents.
+4. **`BL-207` (`P2`, `qual.drift.docs-and-link-integrity`)**: Add automated Markdown relative link checker and scheduled external URL check.
